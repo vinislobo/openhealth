@@ -52,7 +52,11 @@ window.OH_DATA = {
   /* Histórico */
   historicoConsultas: [
     { dia: '18', mes: 'DEZ', esp: 'Endocrinologia · retorno', prof: 'Dra. Helena Prado · Clínica Aurora', extra: 'Hoje', atual: true },
+    { dia: '11', mes: 'DEZ', esp: 'Psicologia', prof: 'Dra. Renata Alves · psicóloga, CRP', extra: 'Quinzenal', privado: true },
+    { dia: '27', mes: 'NOV', esp: 'Psicologia', prof: 'Dra. Renata Alves · psicóloga, CRP', extra: 'Quinzenal', privado: true },
+    { dia: '13', mes: 'NOV', esp: 'Psicologia', prof: 'Dra. Renata Alves · psicóloga, CRP', extra: 'Quinzenal', privado: true },
     { dia: '12', mes: 'NOV', esp: 'Endocrinologia', prof: 'Dra. Helena Prado · Clínica Aurora', extra: '2 pedidos de exame' },
+    { dia: '30', mes: 'OUT', esp: 'Psicologia', prof: 'Dra. Renata Alves · psicóloga, CRP', extra: 'Primeira sessão', privado: true },
     { dia: '28', mes: 'OUT', esp: 'Nutrição', prof: 'Lucas Andrade · Espaço Vital', extra: '' },
     { dia: '10', mes: 'JUN', esp: 'Endocrinologia', prof: 'Dra. Helena Prado · Clínica Aurora', extra: '1 receita' },
     { dia: '15', mes: 'MAR', esp: 'Clínica geral', prof: 'Dr. Rafael Moura · Centro Médico Lago', extra: 'Encaminhamento para endocrinologia' },
@@ -65,6 +69,10 @@ window.OH_DATA = {
     { data: '20/08', nome: 'Ultrassom de tireoide', lab: 'Centro Médico Lago', tipo: 'IMAGEM' },
     { data: '06/06', nome: 'TSH', lab: 'Laboratório Horizonte', tipo: 'LAB' }
   ],
+
+  /* Saúde mental: privada por padrão (R1.8). Só entra num compartilhamento
+     se a paciente incluir; nunca aparece na carteira de emergência. */
+  saudeMental: { profissional: 'Dra. Renata Alves', tipo: 'Psicóloga · CRP', frequencia: 'Quinzenal', desde: '30/10' },
 
   /* Detalhe do exame: TSH (4 medições) */
   tsh: [

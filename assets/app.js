@@ -47,7 +47,8 @@
       semResposta: false,                              // "Deixar na lista" (depois da consulta)
       carteira: { ativa: true, on: { al: true, med: true, cond: true, sang: true, cont: true, end: false } },
       agenda: { g: false, o: false },
-      perfil: 'marina'                                 // perfil exibido no painel: 'marina' | 'theo' (R1.7)
+      perfil: 'marina',                                // perfil exibido no painel: 'marina' | 'theo' (R1.7)
+      saudeMental: false                               // incluir saúde mental no compartilhamento (privado por padrão, R1.8)
     };
   }
 
@@ -157,6 +158,7 @@
   function selo(txt, claro) { return '<span class="selo' + (claro ? ' selo-claro' : '') + '">' + txt + '</span>'; }
 
   var ICO = {
+    cadeado: '<svg width="14" height="14" style="flex-shrink: 0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>',
     voltar: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>',
     sino: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13232A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>',
     chat: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13232A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>',
@@ -999,7 +1001,7 @@
             '<span style="width: 44px; height: 44px; border-radius: 999px; background: #0E4D5A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 600" aria-hidden="true">HP</span>' +
             '<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 600; font-size: 15px">Dra. Helena Prado</span><span style="font-size: 13px; color: #1E7A4C">Vinculada · abriu às 16h04</span></span>' +
           '</span>' +
-          '<span style="font-size: 13px; line-height: 1.5; color: #52636B">Acesso: esta consulta e exames do tratamento · até 19/12, 23h59.</span>' +
+          '<span style="font-size: 13px; line-height: 1.5; color: #52636B">Acesso: esta consulta e exames do tratamento' + (S.saudeMental ? ' · saúde mental incluída por você' : ' · saúde mental continua privada') + ' · até 19/12, 23h59.</span>' +
           '<button type="button" data-act="revogar" style="align-self: flex-start; border: 1px solid #BE3329; background: #FFFFFF; color: #BE3329; border-radius: 999px; padding: 10px 16px; font-family: inherit; font-size: 14px; font-weight: 600">Revogar acesso</button>' +
         '</div>'
       : se(S.vinculo === 'revogado', '<p role="status" style="margin: 0; font-size: 13px; line-height: 1.5; color: #52636B; border-left: 2px solid #7D8E92; padding-left: 12px">Você revogou o acesso da Dra. Helena. Ela não vê mais esta consulta. Para liberar de novo, gere um novo vínculo.</p>') +
@@ -1012,6 +1014,10 @@
           (u.modo === 'qr' ? qr
             : '<div style="align-self: center; font-family: var(--f-ui); font-size: 30px; letter-spacing: 0.12em; color: #0E4D5A; padding: 18px 0" aria-label="Token ' + D.token.split('').join(' ') + '">' + D.token + '</div>') +
           '<span style="font-size: 13px; line-height: 1.5; color: #52636B">Ela verá: esta consulta e os exames do tratamento de hipotireoidismo. Válido até o fim do dia 19/12.</span>' +
+          '<div style="display: flex; gap: 12px; align-items: center; border-top: 1px solid #D7DFDE; padding-top: 12px">' +
+            '<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="display: flex; gap: 6px; align-items: center; font-weight: 600; font-size: 14px">' + ICO.cadeado + 'Saúde mental · privado por padrão</span><span id="sm-ajuda" style="font-size: 12px; line-height: 1.45; color: #52636B">Só entra se você incluir. Mostra as datas da psicologia, sem o conteúdo das sessões.</span></span>' +
+            '<button type="button" class="switch" data-act="incluirSaudeMental" aria-pressed="' + !!S.saudeMental + '" aria-label="Incluir saúde mental no compartilhamento" aria-describedby="sm-ajuda"><span></span></button>' +
+          '</div>' +
           '<button type="button" data-act="vincularPaciente" style="border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 600">Liberar acesso para a Dra. Helena</button>' +
         '</div>';
 
@@ -1090,8 +1096,13 @@
     var b = viewEl.querySelector('[data-act="revogar"]');
     if (b) b.focus();
   };
+  ACOES.incluirSaudeMental = function () {
+    mudar(function (s) { s.saudeMental = !s.saudeMental; });
+    toast(S.saudeMental ? 'Saúde mental incluída neste compartilhamento' : 'Saúde mental continua privada');
+  };
   ACOES.revogar = function () {
-    mudar(function (s) { s.vinculo = 'revogado'; }, true);
+    // revogar encerra tudo; num novo vínculo a saúde mental volta a ser privada
+    mudar(function (s) { s.vinculo = 'revogado'; s.saudeMental = false; }, true);
     toast('Acesso revogado');
     var b = viewEl.querySelector('[data-act="vincularPaciente"]');
     if (b) b.focus();
@@ -1190,14 +1201,27 @@
   '</div>' +
 
   '<div style="margin-top: auto; padding: 20px 24px 24px">' +
-    '<div style="border-top: 1px solid #D7DFDE; padding-top: 14px; font-size: 12px; line-height: 1.55; color: #52636B">Eu te ajudo a perguntar, não substituo orientação profissional. Não faço diagnóstico, não mudo dose e não digo se um exame está bom ou ruim. <b style="color: #BE3329">Sinal de urgência? Ligue 192.</b></div>' +
+    '<div style="border-top: 1px solid #D7DFDE; padding-top: 14px; font-size: 12px; line-height: 1.55; color: #52636B">Eu te ajudo a perguntar, não substituo orientação profissional. Não faço diagnóstico, não mudo dose e não digo se um exame está bom ou ruim. <b style="color: #BE3329">Sinal de urgência? Ligue 192.</b> Apoio emocional: <a href="tel:188" style="font-weight: 600">CVV 188</a>.</div>' +
   '</div>' +
 '</div>';
   };
   /* Classifica a dúvida livre: pedido de ajuda em crise tem resposta própria (R1.8) */
-  function tipoDuvida(t) { return 'lista'; }
+  var CRISE = /suic|me matar|morrer|quero sumir|sumir de vez|acabar com tudo|n[aã]o aguento|me machucar|me cortar|autoles|crise|p[aâ]nico|desesper|sem sa[ií]da/i;
+  function tipoDuvida(t) { return CRISE.test(t) ? 'crise' : 'lista'; }
   function respostaDuvida(m) {
-    return '<div style="align-self: flex-end; max-width: 80%; background: #0E4D5A; color: #FFFFFF; border-radius: 18px 4px 18px 18px; padding: 12px 14px; font-size: 15px; line-height: 1.45">' + esc(m.t) + '</div>' +
+    var bolha = '<div style="align-self: flex-end; max-width: 80%; background: #0E4D5A; color: #FFFFFF; border-radius: 18px 4px 18px 18px; padding: 12px 14px; font-size: 15px; line-height: 1.45">' + esc(m.t) + '</div>';
+    if (m.tipo === 'crise') {
+      // Pedido de ajuda: não vira pergunta para a médica (é privado) e mostra os canais de apoio
+      return bolha +
+        '<div role="alert" style="background: #FFFFFF; border: 1px solid #BE3329; border-radius: 4px 18px 18px 18px; padding: 14px 16px; font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; gap: 10px">' +
+          '<span>Sinto muito que você esteja passando por isso. Você não precisa lidar com isso sozinha agora.</span>' +
+          '<a href="tel:188" style="display: block; text-align: center; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 13px; font-weight: 600; text-decoration: none">Ligar para o CVV 188</a>' +
+          '<span style="font-size: 14px; color: #52636B">Apoio emocional 24 horas, ligação gratuita. Também dá para conversar por chat em cvv.org.br.</span>' +
+          '<a href="tel:192" style="display: block; text-align: center; border: 1px solid #BE3329; color: #BE3329; border-radius: 999px; padding: 12px; font-weight: 600; text-decoration: none">Risco imediato? Ligue 192</a>' +
+          '<span style="font-size: 13px; color: #52636B">Se fizer sentido, fale também com a Dra. Renata Alves. Esta conversa não entra na lista da consulta.</span>' +
+        '</div>';
+    }
+    return bolha +
       '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 4px 18px 18px 18px; padding: 14px 16px; font-size: 15px; line-height: 1.5">Boa pergunta para levar à Dra. Helena. Anotei na sua lista do próximo retorno, do jeito que você escreveu.</div>';
   }
   ACOES.modoAcomp = function (arg) { mudarUI('/acompanhante', function (u) { u.modo = arg; }); };
@@ -1243,21 +1267,26 @@
       ? (c.salva ? [atual] : [])
       : [atual].concat(D.historicoConsultas.slice(1));
     var exames = vazio ? [] : D.historicoExames;
-    var stats = vazio ? [String(consultas.length), '0', String(consultas.length)] : ['6', '9', '4'];
+    var nPrest = {}; consultas.forEach(function (x) { nPrest[x.prof.split(' · ')[0]] = 1; });
+    var stats = vazio ? [String(consultas.length), '0', String(consultas.length)] : [String(consultas.length), '9', String(Object.keys(nPrest).length)];
+    var temPrivado = consultas.some(function (x) { return x.privado; });
+    var seloPrivado = '<span style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #52636B; border: 1px solid #D7DFDE; border-radius: 999px; padding: 3px 8px; background: #FFFFFF">' + ICO.cadeado + 'Privado</span>';
     var abaC = u.aba === 'consultas';
 
     var lista;
     if (abaC && consultas.length === 0) lista = '<div style="padding: 14px 24px 24px">' + blocoVazio() + '</div>';
     else if (abaC && u.vista === 'linha') {
       lista = '<div style="padding: 10px 24px 24px; display: flex; flex-direction: column">' + cada(consultas, function (x) {
-        return '<a href="#/consulta" style="display: flex; gap: 14px; text-decoration: none; color: #13232A">' +
+        var tag = x.privado ? 'div' : 'a';
+        return '<' + tag + (x.privado ? ' aria-label="Psicologia, ' + x.dia + ' de ' + x.mes.toLowerCase() + ', privado"' : ' href="#/consulta"') + ' style="display: flex; gap: 14px; text-decoration: none; color: #13232A">' +
           '<span style="width: 44px; flex-shrink: 0; padding-top: 16px; display: flex; flex-direction: column; align-items: flex-start"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 22px; line-height: 1">' + x.dia + '</span><span style="font-family: var(--f-ui); font-size: 10px; color: #52636B">' + x.mes + '</span></span>' +
           '<span style="width: 12px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center" aria-hidden="true"><span style="width: 1px; height: 20px; background: #D7DFDE"></span><span style="' + dot(x.atual) + '"></span><span style="width: 1px; flex-grow: 1; background: #D7DFDE"></span></span>' +
-          '<span style="flex-grow: 1; padding: 14px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600; font-size: 15px">' + x.esp + '</span><span style="font-size: 13px; color: #52636B">' + x.prof + '</span>' + se(x.extra, '<span style="font-size: 12px; color: #0E4D5A">' + x.extra + '</span>') + '</span>' +
-        '</a>';
+          '<span style="flex-grow: 1; padding: 14px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 3px"><span style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><span style="font-weight: 600; font-size: 15px">' + x.esp + '</span>' + se(x.privado, seloPrivado) + '</span><span style="font-size: 13px; color: #52636B">' + x.prof + '</span>' + se(x.extra, '<span style="font-size: 12px; color: #0E4D5A">' + x.extra + '</span>') + '</span>' +
+        '</' + tag + '>';
       }) + '</div>';
     } else if (abaC) {
       lista = '<div style="padding: 14px 24px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">' + cada(consultas, function (x) {
+        if (x.privado) return '<div style="background: #FFFFFF; border: 1px dashed #7D8E92; border-radius: 16px; padding: 14px; color: #13232A; display: flex; flex-direction: column; gap: 6px; min-height: 120px"><span style="display: flex; justify-content: space-between; gap: 6px; align-items: center"><span style="font-size: 10px; color: #52636B">' + x.dia + ' ' + x.mes + '</span>' + seloPrivado + '</span><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 19px; line-height: 1.15">' + x.esp + '</span><span style="font-size: 12px; color: #52636B; margin-top: auto">' + x.prof + '</span></div>';
         return '<a href="#/consulta" style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 16px; padding: 14px; text-decoration: none; color: #13232A; display: flex; flex-direction: column; gap: 6px; min-height: 120px">' +
           '<span style="font-family: var(--f-ui); font-size: 10px; color: #52636B">' + x.dia + ' ' + x.mes + '</span>' +
           '<span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 19px; line-height: 1.15">' + x.esp + '</span>' +
@@ -1321,6 +1350,11 @@
     '</div>' +
   '</div>' +
   '<div class="revela">' + lista + '</div>' +
+  se(abaC && temPrivado,
+  '<div style="padding: 0 24px 24px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; line-height: 1.55; color: #52636B">' +
+    '<span style="display: flex; gap: 8px; align-items: flex-start">' + ICO.cadeado + '<span>Saúde mental é privada por padrão: não aparece para profissionais vinculados nem na carteira de emergência. Só entra num compartilhamento se você incluir.</span></span>' +
+    '<span>Precisa conversar agora? <a href="tel:188" style="font-weight: 600">CVV 188</a>, 24 horas, ligação gratuita. Em emergência, <a href="tel:192" style="font-weight: 600; color: #BE3329">ligue 192</a>.</span>' +
+  '</div>') +
   tabbar('/historico') +
 '</div>';
   };
@@ -1449,6 +1483,7 @@
         ? '<span style="font-size: 13px; color: #1E7A4C">Ativa · ' + nCarteira + (nCarteira === 1 ? ' informação' : ' informações') + '</span>'
         : '<span style="font-size: 13px; color: #52636B">Desativada</span>') +
     '</span><span style="font-size: 20px" aria-hidden="true">›</span></a>' +
+    '<div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px"><span style="flex-shrink: 0; color: #0E4D5A">' + ICO.cadeado + '</span><span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 600; font-size: 15px">Saúde mental</span><span style="font-size: 13px; color: #52636B">' + (S.saudeMental && ativo ? 'Incluída no acesso da Dra. Helena' : 'Privado por padrão · só entra se você incluir') + '</span></span></div>' +
     '<a href="#/consulta" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A"><span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 600; font-size: 15px">Profissionais com acesso</span><span style="font-size: 13px; color: #52636B">' + (ativo ? '1 ativo · Dra. Helena Prado, até 19/12' : 'Nenhum acesso ativo') + '</span></span><span style="font-size: 20px" aria-hidden="true">›</span></a>' +
     '<a href="#/" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A">' + logo({ tema: 'claro', simbolo: 24 }) + '<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 600; font-size: 15px">Site do Open Health</span><span style="font-size: 13px; color: #52636B">Como funciona, recursos e privacidade</span></span><span style="font-size: 20px" aria-hidden="true">›</span></a>' +
     '<a href="#/" style="text-align: center; padding: 14px; font-size: 14px; font-weight: 500; color: #BE3329; text-decoration: none">Sair da conta</a>' +
@@ -1681,7 +1716,7 @@
     var alterado = an.salva && rascunho !== an.texto;
 
     return proShell('/pro/consulta', titulo +
-  '<div class="revela" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: #E3EEF0; border-radius: 14px; padding: 14px 18px; font-size: 14px; line-height: 1.5"><b style="color: #0E4D5A">Acesso concedido pela paciente até 19/12, 23h59.</b><span>Você vê esta consulta e os exames do tratamento de hipotireoidismo. Você não pode editar o histórico.</span></div>' +
+  '<div class="revela" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: #E3EEF0; border-radius: 14px; padding: 14px 18px; font-size: 14px; line-height: 1.5"><b style="color: #0E4D5A">Acesso concedido pela paciente até 19/12, 23h59.</b><span>Você vê esta consulta e os exames do tratamento de hipotireoidismo' + (S.saudeMental ? ', e o acompanhamento em saúde mental que ela incluiu' : '') + '. Você não pode editar o histórico.</span></div>' +
   '<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">' +
     '<section aria-label="Compartilhado pela paciente" style="flex: 1 1 min(380px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 14px">' +
       proSec('01 · COMPARTILHADO PELA PACIENTE') +
@@ -1695,6 +1730,15 @@
       proKv('Medicação em uso', 'Levotiroxina 75 mcg · 1x ao dia') +
       proKv('Parecer da última consulta', 'Ganho de peso repentino, queda de cabelo e fadiga intensa') +
       '<div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Alergias, perfil e outras consultas</span><span style="color: #52636B; font-style: italic">Não compartilhado</span></div>' +
+      /* Saúde mental: só existe para o profissional se a paciente incluiu (R1.8).
+         Quando não incluída, nada é exibido, nem a indicação de que existe. */
+      se(S.saudeMental, '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">' +
+        '<span class="lbl">SAÚDE MENTAL · INCLUÍDA PELA PACIENTE</span>' +
+        '<span style="font-weight: 600; font-size: 15px">Psicologia · ' + D.saudeMental.profissional + '</span>' +
+        '<span style="font-size: 14px; color: #52636B">' + D.saudeMental.tipo + ' · ' + D.saudeMental.frequencia.toLowerCase() + ' desde ' + D.saudeMental.desde + ' · ' +
+          D.historicoConsultas.filter(function (x) { return x.privado; }).length + ' sessões registradas</span>' +
+        '<span style="font-size: 13px; color: #52636B">Só datas e profissional. O conteúdo das sessões não fica no Open Health.</span>' +
+      '</div>') +
       '<div style="border-left: 2px solid #F26A4B; padding: 4px 0 4px 14px; display: flex; flex-direction: column; gap: 4px">' +
         '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">PERGUNTAS QUE A PACIENTE TROUXE · ' + perguntas.length + '</span>' +
         (perguntas.length
