@@ -6,3 +6,9 @@ Decisões D01–D16 estão no Product Plan v0.2 (`docs/`). Novas decisões a par
 |---|---|---|---|---|
 | D17 | 2026-12-18 | Time de três agentes (PM, Designer, Eng) com gates de aprovação do fundador, conforme `WORKFLOW.md` | Setup | Fundador |
 | D18 | 2026-12-18 | Protótipo em HTML estático publicado via GitHub Pages, repositório `openhealth` (resolve parte de D08) | Setup | Fundador |
+| D19 | 2026-12-18 | Escopo v1 (`deliverables/01-produto/escopo-v1.md`) substitui PRD/wireframe do Product Plan v0.2 | 0 | Fundador |
+| D20 | 2026-12-18 | Jornada principal funcional; demais telas navegáveis | 0 | Fundador |
+| D21 | 2026-12-18 | Painel financeiro enxuto | 0 | Fundador |
+| D22 | 2026-12-18 | Médico vinculado lê e anota; nunca edita o histórico | 0 | Fundador |
+| D23 | 2026-12-18 | IA (conselheiro, transcrição, receita) simulada com roteiro, sem envio externo | 0 | Fundador |
+| D24 | 2026-12-18 | Login, agendas e notificações simulados | 0 | Proposta — pendente gate de escopo |
