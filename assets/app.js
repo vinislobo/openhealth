@@ -91,8 +91,13 @@
   var S = carregar();
   function persistir() { armazem.gravar(JSON.stringify(S)); }
 
+  /* Microinteração: blocos com a classe "revela" só aparecem com fade quando
+     a mudança troca o conteúdo (aba, modo, vínculo); nos demais redesenhos
+     a classe é removida para nada "piscar". */
+  var revelarAgora = false;
+
   /** Altera o estado, salva e redesenha a tela atual */
-  function mudar(fn) { fn(S); persistir(); render(false); }
+  function mudar(fn, animar) { fn(S); persistir(); revelarAgora = !!animar; render(false); }
 
   /* Estado de interface (não persistido): abas, modos, rascunhos */
   var UI = {};
@@ -100,7 +105,7 @@
     if (!UI[rota]) UI[rota] = padrao ? JSON.parse(JSON.stringify(padrao)) : {};
     return UI[rota];
   }
-  function mudarUI(rota, fn) { fn(ui(rota)); render(false); }
+  function mudarUI(rota, fn) { fn(ui(rota)); revelarAgora = true; render(false); }
 
   /* ------------------------------------------------------------------------
      Toast
@@ -178,7 +183,7 @@
   /** Estado vazio (primeiro uso) */
   function blocoVazio() {
     return '<div class="vazio">' +
-      '<p style="margin: 0; font-size: 15px; line-height: 1.5"><span style="display: block; font-family: \'Gloock\', serif; font-size: 24px; line-height: 1.15; margin-bottom: 6px">Nada por aqui ainda.</span>Comece pela última consulta: uma foto da receita já resolve.</p>' +
+      '<p style="margin: 0; font-size: 15px; line-height: 1.5"><span style="display: block; font-family: \'Gloock\', serif; font-size: 24px; line-height: 1.15; margin-bottom: 6px">Nada por aqui ainda.</span> Comece pela última consulta: uma foto da receita já resolve.</p>' +
       '<a href="#/consulta/nova" class="btn-primario" data-act="novaConsulta" data-arg="foto" style="font-size: 15px; padding: 14px">+ Nova consulta</a>' +
       '</div>';
   }
@@ -711,7 +716,7 @@
 '</div>';
   };
   ACOES.dataRevisao = function (arg) {
-    mudar(function (s) { s.revisao.data = arg; });
+    mudar(function (s) { s.revisao.data = arg; }, true);
     // o foco vai para o botão que acabou de ser liberado
     var b = viewEl.querySelector('[data-act="confirmarRevisao"]');
     if (b) b.focus();
@@ -827,13 +832,13 @@
   };
   ACOES.modoVinculo = function (arg) { mudarUI('/consulta', function (u) { u.modo = arg; }); };
   ACOES.vincularPaciente = function () {
-    mudar(function (s) { s.vinculo = 'ativo'; });
+    mudar(function (s) { s.vinculo = 'ativo'; }, true);
     toast('Dra. Helena vinculada');
     var b = viewEl.querySelector('[data-act="revogar"]');
     if (b) b.focus();
   };
   ACOES.revogar = function () {
-    mudar(function (s) { s.vinculo = 'revogado'; });
+    mudar(function (s) { s.vinculo = 'revogado'; }, true);
     toast('Acesso revogado');
     var b = viewEl.querySelector('[data-act="vincularPaciente"]');
     if (b) b.focus();
@@ -1464,7 +1469,7 @@
       return;
     }
     u.erro = ''; u.novoToken = false;
-    mudar(function (s) { s.vinculo = 'ativo'; });
+    mudar(function (s) { s.vinculo = 'ativo'; }, true);
     toast(arg === 'qr' ? 'QR lido (simulado) · paciente vinculada' : 'Paciente vinculada');
   };
   ACOES.novoTokenPro = function () {
@@ -1610,6 +1615,7 @@
     var seletorFoco = trocouTela ? null : chaveFoco(document.activeElement);
 
     appEl.className = 'layout-' + rota.layout;
+    document.body.setAttribute('data-layout', rota.layout);
     var fn = TELAS[rota.tela];
     var conteudo;
     try {
@@ -1620,6 +1626,11 @@
       conteudo = '<div class="screen" style="padding: 24px"><h1 style="font-family: \'Gloock\', serif; font-weight: 400">Algo saiu do roteiro.</h1><p>Use "Reiniciar demo" na barra de demonstração.</p></div>';
     }
     viewEl.innerHTML = conteudo;
+    if (!trocouTela && (!revelarAgora || reduzMovimento)) {
+      var rv = viewEl.querySelectorAll('.revela');
+      for (var k = 0; k < rv.length; k++) rv[k].classList.remove('revela');
+    }
+    revelarAgora = false;
 
     if (trocouTela) {
       rotaRenderizada = caminho;
@@ -1805,7 +1816,7 @@
 
     // Duas abas abertas (paciente e profissional): o estado se sincroniza
     window.addEventListener('storage', function (e) {
-      if (e.key === CHAVE) { S = carregar(); render(false); }
+      if (e.key === CHAVE) { S = carregar(); render(false); toast('Sincronizado'); }
     });
 
     render(true);
