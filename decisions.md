@@ -26,3 +26,4 @@ Decisões D01–D16 estão no Product Plan v0.2 (`docs/`). Novas decisões a par
 | D36 | 2026-12-18 | 🔒 Arquitetura aprovada (`deliverables/03-prototipo/arquitetura.md`): SPA estática, rotas por hash, estado compartilhado em localStorage, moldura de celular no desktop, GitHub Pages | 3 | Fundador |
 | D37 | 2026-12-18 | v1 mantém cadastro e vínculo simulados (só Marina). **Próxima versão (backlog):** cadastro local no navegador (conta nova começa vazia) + aba Pacientes do profissional com "+ Incluir paciente" (token ou manual), sem backend | 3 | Fundador |
 | D38 | 2026-12-18 | Build v1 concluído (184 verificações automáticas, 0 falhas); revisão visual e aceite funcional internos OK; publicado no GitHub Pages | 4–5 | PM / Designer |
+| D39 | 2026-12-18 | Mapa de funcionalidades (banner 1920×1080) e PRD final v1 criados para a banca | 5 | PM / Designer |
