@@ -381,7 +381,914 @@
   ACOES.modoEntrar = function (arg) { mudarUI('/entrar', function (u) { u.modo = arg; }); };
   ACOES.papelEntrar = function (arg) { mudarUI('/entrar', function (u) { u.papel = arg; }); };
 
-  /* @@TELAS_PACIENTE@@ */
+  /* ---------------------------- 03 · Painel ------------------------------ */
+  TELAS.painel = function () {
+    var u = ui('/painel', { aba: 'consultas' });
+    var vazio = S.seed === 'vazio';
+    var c = consultaAtual();
+
+    var cabecalho = '' +
+  '<div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 18px">' +
+    '<div style="display: flex; justify-content: space-between; align-items: center">' +
+      logoSimbolo(28, '#0E4D5A') +
+      '<div style="display: flex; align-items: center; gap: 10px">' +
+        selo('DEMO · FICTÍCIO') +
+        '<button type="button" data-act="notificacoes" aria-label="Notificações' + (vazio ? '' : ' · 1 nova') + '" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #D7DFDE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; position: relative">' + ICO.sino +
+          se(!vazio, '<span style="position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 999px; background: #F26A4B"></span>') +
+        '</button>' +
+        '<a href="#/perfil" aria-label="Perfil" style="width: 44px; height: 44px; border-radius: 999px; background: #0E4D5A; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px">ME</a>' +
+      '</div>' +
+    '</div>' +
+    '<div style="display: flex; flex-direction: column; gap: 4px">' +
+      '<span class="lbl">' + D.hoje.curto + '</span>' +
+      '<h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 36px; line-height: 1.05">Olá, Marina.</h1>' +
+    '</div>' +
+    se(!vazio,
+    '<a href="#/consulta" style="background: #0E4D5A; color: #FFFFFF; border-radius: 16px; padding: 16px; display: flex; gap: 14px; align-items: center; text-decoration: none">' +
+      '<span style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.12); display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 9px; letter-spacing: 0.08em; color: #C9D8DA">HOJE</span><span style="font-family: \'Gloock\', serif; font-size: 18px; line-height: 1">16h</span></span>' +
+      '<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1">' +
+        '<span style="font-weight: 700; font-size: 15px">Retorno · Endocrinologia</span>' +
+        '<span style="font-size: 13px; color: #C9D8DA">Dra. Helena Prado · Clínica Aurora</span>' +
+      '</span>' +
+      '<span aria-hidden="true" style="font-size: 22px; padding: 6px">›</span><span class="sr-only">Ver consulta</span>' +
+    '</a>') +
+  '</div>';
+
+    /* Primeiro uso: estado vazio, com a consulta salva aparecendo se a Marina já fez a jornada */
+    if (vazio) {
+      return '<div class="screen">' + cabecalho +
+        '<div style="padding: 28px 24px 0; display: flex; flex-direction: column; gap: 14px">' +
+          '<div class="sec"><span class="lbl">01 · TRATAMENTO ATUAL</span></div>' +
+          (c.salva
+            ? '<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #52636B">Sua primeira consulta já está registrada. O tratamento aparece aqui conforme você reúne consultas, receitas e exames.</p>'
+            : blocoVazio()) +
+        '</div>' +
+        se(c.salva,
+        '<div style="padding: 32px 24px 0; display: flex; flex-direction: column; gap: 14px">' +
+          '<div class="sec"><span class="lbl">02 · SEU HISTÓRICO</span></div>' +
+          '<div style="display: flex; flex-direction: column">' +
+            '<a href="#/consulta" style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid #D7DFDE; text-decoration: none; color: #13232A">' +
+              '<span style="width: 52px; flex-shrink: 0; font-family: \'Spline Sans Mono\', monospace; font-size: 12px; color: #52636B; padding-top: 2px">' + c.dataCurta.slice(0, 5) + '</span>' +
+              '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 15px">Endocrinologia</span><span style="font-size: 13px; color: #52636B">Dra. Helena Prado · Clínica Aurora</span></span>' +
+            '</a>' +
+          '</div>' +
+          '<a href="#/consulta/nova" class="btn-primario" data-act="novaConsulta" data-arg="foto" style="font-size: 15px; padding: 14px">+ Nova consulta</a>' +
+        '</div>') +
+        tabbar('/painel') + '</div>';
+    }
+
+    var abaC = u.aba === 'consultas';
+    return '<div class="screen">' + cabecalho +
+
+  '<div style="padding: 28px 24px 0; display: flex; flex-direction: column; gap: 14px">' +
+    '<div class="sec" style="display: flex; justify-content: space-between; align-items: baseline">' +
+      '<span class="lbl">01 · TRATAMENTO ATUAL</span>' +
+      '<a href="#/historico" style="font-size: 13px; font-weight: 500; text-decoration: none">Ver tudo</a>' +
+    '</div>' +
+    '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 18px; position: relative">' +
+      '<div style="position: absolute; top: 0; right: 22px; width: 12px; height: 30px; background: #F26A4B" aria-hidden="true"></div>' +
+      '<div style="display: flex; flex-direction: column; gap: 4px; padding-right: 28px">' +
+        '<span style="font-family: \'Gloock\', serif; font-size: 26px; line-height: 1.1">Hipotireoidismo</span>' +
+        '<span style="font-size: 14px; color: #52636B">Endocrinologia · desde mar/2026</span>' +
+      '</div>' +
+      '<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #D7DFDE; border-bottom: 1px solid #D7DFDE">' +
+        '<div style="padding: 12px 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: \'Gloock\', serif; font-size: 26px; line-height: 1">5</span><span style="font-size: 12px; color: #52636B">consultas</span></div>' +
+        '<div style="padding: 12px 0 12px 12px; border-left: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 2px"><span style="font-family: \'Gloock\', serif; font-size: 26px; line-height: 1">12/11</span><span style="font-size: 12px; color: #52636B">última visita</span></div>' +
+        '<div style="padding: 12px 0 12px 12px; border-left: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 2px"><span style="font-family: \'Gloock\', serif; font-size: 26px; line-height: 1">4</span><span style="font-size: 12px; color: #52636B">exames</span></div>' +
+      '</div>' +
+      '<a href="#/exame" style="display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: #13232A">' +
+        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.12em; color: #52636B">EVOLUÇÃO · TSH</span>' +
+        '<span style="display: flex; align-items: flex-end; gap: 14px">' +
+          '<span style="display: flex; flex-direction: column"><span style="font-family: \'Gloock\', serif; font-size: 44px; line-height: 1; color: #0E4D5A">2,8</span><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 11px; color: #52636B">mUI/L · 12/11</span></span>' +
+          '<svg width="170" height="56" viewBox="0 0 170 56" aria-hidden="true"><rect x="0" y="26" width="170" height="24" fill="#0E4D5A" opacity="0.07"></rect><polyline points="6,6 58,20 112,30 162,36" fill="none" stroke="#0E4D5A" stroke-width="1.5"></polyline><circle cx="6" cy="6" r="2.5" fill="#0E4D5A"></circle><circle cx="58" cy="20" r="2.5" fill="#0E4D5A"></circle><circle cx="112" cy="30" r="2.5" fill="#0E4D5A"></circle><circle cx="162" cy="36" r="4.5" fill="#F26A4B"></circle></svg>' +
+        '</span>' +
+        '<span style="font-size: 12px; color: #52636B">4 medições desde março · faixa do laudo sombreada</span>' +
+      '</a>' +
+      '<div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #D7DFDE; padding-top: 14px">' +
+        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.12em; color: #52636B">MEDICAÇÃO</span>' +
+        '<span style="font-size: 15px; font-weight: 500">Levotiroxina 75 mcg</span>' +
+        '<span style="font-size: 13px; color: #52636B">1x ao dia, em jejum · conforme receita de 12/11</span>' +
+      '</div>' +
+      '<div style="display: flex; flex-wrap: wrap; gap: 8px">' +
+        '<span style="font-size: 13px; border: 1px solid #D7DFDE; border-radius: 999px; padding: 6px 12px">TSH</span>' +
+        '<span style="font-size: 13px; border: 1px solid #D7DFDE; border-radius: 999px; padding: 6px 12px">T4 livre</span>' +
+        '<span style="font-size: 13px; border: 1px solid #D7DFDE; border-radius: 999px; padding: 6px 12px">Ultrassom de tireoide</span>' +
+      '</div>' +
+    '</div>' +
+    '<a href="#/acompanhante" style="display: flex; gap: 14px; align-items: center; text-decoration: none; color: #13232A; border: 1px solid #13232A; border-radius: 16px; padding: 16px">' +
+      '<span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 999px; background: #F26A4B; display: flex; align-items: center; justify-content: center">' + ICO.chat + '</span>' +
+      '<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 700; font-size: 15px">Separei 4 perguntas para hoje</span><span style="font-size: 13px; color: #52636B">Seu acompanhante para o retorno das 16h</span></span>' +
+      '<span style="font-size: 22px" aria-hidden="true">›</span>' +
+    '</a>' +
+  '</div>' +
+
+  '<div style="padding: 32px 24px 0; display: flex; flex-direction: column; gap: 14px">' +
+    '<div class="sec"><span class="lbl">02 · SEU HISTÓRICO</span></div>' +
+    pilulas([
+      { rotulo: 'Consultas', act: 'abaPainel', arg: 'consultas', on: abaC },
+      { rotulo: 'Exames', act: 'abaPainel', arg: 'exames', on: !abaC }
+    ]) +
+    '<div class="revela" style="display: flex; flex-direction: column; gap: 14px">' +
+    (abaC
+      ? '<div style="display: flex; flex-direction: column">' + cada(D.painelConsultas, function (x) {
+          return '<a href="#/consulta" style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid #D7DFDE; text-decoration: none; color: #13232A">' +
+            '<span style="width: 52px; flex-shrink: 0; font-family: \'Spline Sans Mono\', monospace; font-size: 12px; color: #52636B; padding-top: 2px">' + x.data + '</span>' +
+            '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 15px">' + x.esp + '</span><span style="font-size: 13px; color: #52636B">' + x.prof + '</span></span></a>';
+        }) + '</div>' +
+        '<a href="#/consulta/nova" class="btn-primario" data-act="novaConsulta" data-arg="foto" style="font-size: 15px; padding: 14px">+ Nova consulta</a>'
+      : '<div style="display: flex; flex-direction: column">' + cada(D.painelExames, function (x) {
+          return '<a href="#/exame" style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid #D7DFDE; text-decoration: none; color: #13232A; align-items: baseline">' +
+            '<span style="width: 52px; flex-shrink: 0; font-family: \'Spline Sans Mono\', monospace; font-size: 12px; color: #52636B">' + x.data + '</span>' +
+            '<span style="flex-grow: 1; font-weight: 700; font-size: 15px">' + x.nome + '</span>' +
+            '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 13px; color: #0E4D5A">' + x.valor + '</span></a>';
+        }) + '</div>' +
+        '<a href="#/historico" data-act="historicoExames" class="btn-contorno">Ver evolução dos exames</a>') +
+    '</div>' +
+  '</div>' +
+
+  '<div style="padding: 32px 24px 24px; display: flex; flex-direction: column; gap: 4px">' +
+    '<div class="sec" style="margin-bottom: 6px"><span class="lbl">03 · PRÓXIMAS CONSULTAS</span></div>' +
+    '<div style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #D7DFDE; align-items: center">' +
+      '<span style="width: 52px; flex-shrink: 0; display: flex; flex-direction: column"><span style="font-family: \'Gloock\', serif; font-size: 24px; line-height: 1">08</span><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; color: #52636B">JAN · 9H</span></span>' +
+      '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 15px">Nutrição</span><span style="font-size: 13px; color: #52636B">Lucas Andrade · encaminhamento</span></span>' +
+    '</div>' +
+    '<div style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #D7DFDE; align-items: center">' +
+      '<span style="width: 52px; flex-shrink: 0; display: flex; flex-direction: column"><span style="font-family: \'Gloock\', serif; font-size: 24px; line-height: 1">22</span><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; color: #52636B">JAN · 7H</span></span>' +
+      '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 15px">Coleta · TSH e T4 livre</span><span style="font-size: 13px; color: #52636B">Laboratório Horizonte · pedido de 12/11</span></span>' +
+    '</div>' +
+  '</div>' +
+  tabbar('/painel') +
+'</div>';
+  };
+  ACOES.abaPainel = function (arg) { mudarUI('/painel', function (u) { u.aba = arg; }); };
+  ACOES.notificacoes = function () {
+    toast(S.seed === 'vazio' ? 'Nenhuma notificação por enquanto' : 'Hoje, 16h: retorno com a Dra. Helena Prado (notificação simulada)');
+  };
+  ACOES.historicoExames = function () { ui('/historico', { aba: 'consultas', vista: 'linha' }).aba = 'exames'; ir('#/historico'); };
+  ACOES.novaConsulta = function (arg) {
+    var u = ui('/consulta/nova', { modo: 'foto', consent: false });
+    u.modo = arg || 'foto'; u.lendo = false; u.gravando = false;
+    ir('#/consulta/nova');
+  };
+
+  /* -------------------------- 04 · Nova consulta ------------------------- */
+  TELAS.novaConsulta = function () {
+    var u = ui('/consulta/nova', { modo: 'foto', consent: false });
+    var modos = [
+      { id: 'foto', tag: 'MAIS RÁPIDO', titulo: 'Foto da receita', sub: 'A gente lê e preenche' },
+      { id: 'gravar', tag: 'NA CONSULTA', titulo: 'Gravar consulta', sub: 'Com consentimento' },
+      { id: 'transcricao', tag: 'JÁ ACONTECEU', titulo: 'Enviar transcrição', sub: 'De uma consulta passada' },
+      { id: 'manual', tag: 'DO SEU JEITO', titulo: 'Preencher à mão', sub: 'Ou pré-agendar' }
+    ];
+    var base = 'text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 16px; font-family: inherit; min-height: 112px; transition: background-color 180ms ease, color 180ms ease; ';
+    var campo = 'font-family: inherit; font-size: 16px; padding: 12px; border: 1px solid #7D8E92; border-radius: 12px; background: #FFFFFF; color: #13232A';
+    var rotulo = 'display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500';
+    var cab = function (t) { return '<div class="sec lbl">' + t + '</div>'; };
+    var cantos = '' +
+      '<span style="position: absolute; left: 24px; top: 24px; width: 28px; height: 28px; border-left: 2px solid #F26A4B; border-top: 2px solid #F26A4B"></span>' +
+      '<span style="position: absolute; right: 24px; top: 24px; width: 28px; height: 28px; border-right: 2px solid #F26A4B; border-top: 2px solid #F26A4B"></span>' +
+      '<span style="position: absolute; left: 24px; bottom: 24px; width: 28px; height: 28px; border-left: 2px solid #F26A4B; border-bottom: 2px solid #F26A4B"></span>' +
+      '<span style="position: absolute; right: 24px; bottom: 24px; width: 28px; height: 28px; border-right: 2px solid #F26A4B; border-bottom: 2px solid #F26A4B"></span>';
+    var linha = function (w, cor) { return '<span style="height: 5px; width: ' + w + '; background: ' + (cor || '#D7DFDE') + '"></span>'; };
+
+    var painel = '';
+    if (u.modo === 'foto') {
+      painel = cab('FOTO DA RECEITA OU PRONTUÁRIO') +
+        '<div style="background: #13232A; border-radius: 20px; height: 300px; position: relative; display: flex; align-items: center; justify-content: center" role="img" aria-label="Receita de exemplo enquadrada pela câmera (simulação)">' +
+          '<div style="width: 190px; height: 240px; background: #FFFFFF; transform: rotate(-3deg); padding: 16px; display: flex; flex-direction: column; gap: 7px">' +
+            '<span style="font-family: \'Gloock\', serif; font-size: 13px">Clínica Aurora</span>' +
+            '<span style="height: 1px; background: #D7DFDE"></span>' + linha('80%') + linha('60%') +
+            '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 8px; color: #52636B; margin-top: 6px">USO CONTÍNUO</span>' + linha('90%', '#7D8E92') + linha('70%') +
+            '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 8px; color: #52636B; margin-top: 6px">SOLICITO</span>' + linha('75%', '#7D8E92') + linha('50%') +
+            '<span style="margin-top: auto; font-family: \'Spline Sans Mono\', monospace; font-size: 8px; color: #52636B">RECEITA FICTÍCIA</span>' +
+          '</div>' + cantos +
+        '</div>' +
+        '<span style="font-size: 13px; line-height: 1.5; color: #52636B">Na demo, usamos uma receita de exemplo. A leitura é simulada e você confere tudo antes de salvar.</span>' +
+        (u.lendo
+          ? '<button type="button" class="btn-primario" disabled aria-disabled="true" data-foco="ler"><span class="pulso">Lendo a receita…</span></button>'
+          : '<button type="button" class="btn-primario" data-act="lerReceita" data-foco="ler">Ler receita</button>');
+    } else if (u.modo === 'gravar') {
+      var pode = !!u.consent;
+      painel = cab('GRAVAR CONSULTA') +
+        '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 16px">' +
+          '<span style="font-family: \'Gloock\', serif; font-size: 22px; line-height: 1.15">Combine antes com o profissional.</span>' +
+          '<span style="font-size: 14px; line-height: 1.5; color: #52636B">Gravar só com o consentimento de todos que estão na sala. O áudio vira texto e você escolhe o que entra na consulta.</span>' +
+          '<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.45"><input type="checkbox" data-change="consentimento"' + (pode ? ' checked' : '') + ' style="width: 22px; height: 22px; accent-color: #0E4D5A; margin: 0; flex-shrink: 0">O profissional concordou com a gravação.</label>' +
+          (u.gravando
+            ? '<div role="status" style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700"><span class="pulso" style="width: 14px; height: 14px; border-radius: 999px; background: #F26A4B"></span>Gravando (simulado)</div>' +
+              '<button type="button" data-act="lerReceita" data-arg="gravacao" data-foco="gravar" style="display: flex; align-items: center; justify-content: center; gap: 10px; border: none; border-radius: 999px; padding: 15px; font-family: inherit; font-size: 16px; font-weight: 700; background: #13232A; color: #FFFFFF"><span style="width: 12px; height: 12px; background: #FFFFFF"></span>Encerrar e revisar</button>'
+            : '<button type="button" data-act="gravar" data-foco="gravar"' + (pode ? '' : ' disabled') + ' style="display: flex; align-items: center; justify-content: center; gap: 10px; border: none; border-radius: 999px; padding: 15px; font-family: inherit; font-size: 16px; font-weight: 700; ' + (pode ? 'background: #13232A; color: #FFFFFF' : 'background: #D7DFDE; color: #52636B; cursor: not-allowed') + '"><span style="width: 14px; height: 14px; border-radius: 999px; background: #F26A4B"></span>Começar a gravar</button>') +
+          '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.08em; color: #52636B">NA DEMO, NENHUM ÁUDIO É CAPTADO</span>' +
+        '</div>';
+    } else if (u.modo === 'transcricao') {
+      painel = cab('ENVIAR TRANSCRIÇÃO') +
+        '<button type="button" data-act="escolherArquivo" style="border: 1.5px dashed #7D8E92; border-radius: 20px; padding: 32px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; background: #FFFFFF; font-family: inherit; color: #13232A">' + ICO.upload +
+          '<span style="font-weight: 700; font-size: 15px">Escolher arquivo de texto</span>' +
+          '<span style="font-size: 13px; color: #52636B">.txt, .docx ou .pdf de uma consulta que já aconteceu</span>' +
+        '</button>' +
+        '<button type="button" class="btn-contorno" data-act="lerReceita" data-arg="transcricao" style="padding: 14px">Usar transcrição de exemplo</button>';
+    } else {
+      painel = cab('DADOS DA CONSULTA') +
+        '<label style="' + rotulo + '">Especialidade<select style="' + campo + '"><option>Endocrinologia</option><option>Cardiologia</option><option>Ortopedia</option><option' + se(u.preNutri, ' selected') + '>Nutrição esportiva</option><option>Nutrologia</option><option>Fisioterapia</option><option>Acupuntura</option></select></label>' +
+        '<label style="' + rotulo + '">Tipo de profissional<select style="' + campo + '"><option>Médico(a)</option><option' + se(u.preNutri, ' selected') + '>Nutricionista</option><option>Fisioterapeuta</option><option>Fonoaudiólogo(a)</option></select></label>' +
+        '<label style="' + rotulo + '">Nome do profissional<input type="text" value="' + (u.preNutri ? '' : 'Dra. Helena Prado') + '" style="' + campo + '"></label>' +
+        '<label style="' + rotulo + '"><span>Registro profissional <span style="font-weight: 400; color: #52636B">opcional</span></span><input type="text" placeholder="Ex.: CRM 000000-SP" style="' + campo + '"></label>' +
+        '<label style="' + rotulo + '">Clínica ou hospital<input type="text" value="' + (u.preNutri ? '' : 'Clínica Aurora') + '" style="' + campo + '"></label>' +
+        '<label style="' + rotulo + '">Endereço<input type="text" value="' + (u.preNutri ? '' : 'Rua das Acácias, 120 · São Paulo') + '" style="' + campo + '"></label>' +
+        '<label style="' + rotulo + '">Data e hora<input type="datetime-local" value="' + (u.preNutri ? '2027-01-08T09:00' : '2026-12-18T16:00') + '" style="' + campo + '"></label>' +
+        '<label style="' + rotulo + '">Informações adicionais<textarea rows="3" placeholder="Motivo, sintomas, o que você quer perguntar…" style="' + campo + '; resize: vertical">' + (u.preNutri ? 'Encaminhamento da Dra. Helena Prado' : '') + '</textarea></label>' +
+        '<button type="button" class="btn-primario" data-act="salvarManual">Salvar consulta</button>';
+    }
+
+    return '' +
+'<div class="screen">' +
+  topoVoltar('#/painel', 'DEMO · FICTÍCIO') +
+  '<div style="padding: 8px 24px 0; display: flex; flex-direction: column; gap: 6px">' +
+    '<span class="lbl">NOVA CONSULTA</span>' +
+    '<h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 34px; line-height: 1.05">Como você quer começar?</h1>' +
+    '<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #52636B">Vale para consulta que já aconteceu ou para pré-agendar a próxima.</p>' +
+  '</div>' +
+  '<div style="padding: 20px 24px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px" role="group" aria-label="Modo de entrada">' +
+    cada(modos, function (m) {
+      var on = u.modo === m.id;
+      return '<button type="button" data-act="modoNova" data-arg="' + m.id + '" aria-pressed="' + on + '" style="' + base + (on ? 'background: #0E4D5A; color: #FFFFFF; border: 1px solid #0E4D5A' : 'background: #FFFFFF; color: #13232A; border: 1px solid #D7DFDE') + '">' +
+        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; opacity: 0.8">' + m.tag + '</span>' +
+        '<span style="font-weight: 700; font-size: 15px; line-height: 1.25">' + m.titulo + '</span>' +
+        '<span style="font-size: 12px; line-height: 1.4; opacity: 0.85">' + m.sub + '</span></button>';
+    }) +
+  '</div>' +
+  '<div class="revela" style="padding: 24px 24px 32px; display: flex; flex-direction: column; gap: 14px">' + painel + '</div>' +
+'</div>';
+  };
+  ACOES.modoNova = function (arg) { mudarUI('/consulta/nova', function (u) { u.modo = arg; u.lendo = false; u.gravando = false; u.preNutri = false; }); };
+  ACOES.consentimento = function (marcado) { mudarUI('/consulta/nova', function (u) { u.consent = !!marcado; if (!marcado) u.gravando = false; }); };
+  ACOES.gravar = function () { mudarUI('/consulta/nova', function (u) { u.gravando = true; }); toast('Gravação simulada: nenhum áudio é captado'); };
+  ACOES.escolherArquivo = function () { toast('Na demo, use a transcrição de exemplo'); };
+  ACOES.salvarManual = function () { toast('Salvo'); ir('#/consulta'); };
+  /* Leitura simulada (foto, gravação ou transcrição) → sempre cai na revisão */
+  ACOES.lerReceita = function (arg) {
+    S.revisao = { data: null, sel: { par: true, ex: true, enc: true, med: true }, salva: false };
+    persistir();
+    UI['/consulta/revisar'] = {};
+    var u = ui('/consulta/nova', { modo: 'foto', consent: false });
+    if (arg) { ir('#/consulta/revisar'); return; }
+    u.lendo = true;
+    render(false);
+    setTimeout(function () {
+      u.lendo = false;
+      if (caminhoAtual() === '/consulta/nova') ir('#/consulta/revisar');
+    }, reduzMovimento ? 50 : 900);
+  };
+
+  /* --------------------- 05 · Revisar dados extraídos -------------------- */
+  TELAS.revisar = function () {
+    var r = S.revisao;
+    var chip = function (ok) { return 'flex-shrink: 0; font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.08em; border-radius: 999px; padding: 4px 9px; ' + (ok ? 'background: #E3F0E9; color: #1E7A4C' : 'background: #EEF2F1; color: #52636B'); };
+    var dataVal = r.data === 'fix' ? '18/12/2026 · 16h' : r.data === 'keep' ? '18/12/2025 · 16h' : null;
+    var campos = D.camposLidos.map(function (c) { return { label: c.label, valor: c.valor, ok: false }; });
+    if (dataVal) campos.unshift({ label: 'Data da consulta', valor: dataVal, ok: true });
+    var box = function (on) { return 'flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; font-size: 18px; font-weight: 700; font-family: inherit; transition: background-color 180ms ease; ' + (on ? 'background: #0E4D5A; color: #FFFFFF; border: 1px solid #0E4D5A' : 'background: #FFFFFF; color: #52636B; border: 1px solid #7D8E92'); };
+
+    return '' +
+'<div class="screen">' +
+  topoVoltar('#/consulta/nova', 'DEMO · LEITURA SIMULADA') +
+  '<div style="padding: 8px 24px 0; display: flex; flex-direction: column; gap: 6px">' +
+    '<span class="lbl">PASSO 2 DE 2 · REVISÃO</span>' +
+    '<h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 34px; line-height: 1.05">Confira o que a gente leu.</h1>' +
+    '<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #52636B">Tudo aqui é sugestão até você confirmar. Toque em qualquer campo para editar.</p>' +
+  '</div>' +
+  '<div style="padding: 18px 24px 0">' +
+    '<div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 10px">' +
+      '<div style="width: 44px; height: 56px; background: #F6F7F4; border: 1px solid #D7DFDE; transform: rotate(-3deg); flex-shrink: 0" aria-hidden="true"></div>' +
+      '<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1; min-width: 0"><span style="font-weight: 700; font-size: 14px">receita_clinica_aurora.jpg</span><span style="font-size: 12px; color: #52636B">Documento de origem · fica anexado</span></span>' +
+      '<a href="#origem" data-toast="Na demo, o documento de origem é ilustrativo" style="font-size: 13px; font-weight: 700; text-decoration: none; padding: 8px">Ver<span class="sr-only"> documento de origem</span></a>' +
+    '</div>' +
+  '</div>' +
+
+  '<div style="padding: 22px 24px 0; display: flex; flex-direction: column">' +
+    '<div class="sec" style="padding: 12px 0 4px; display: flex; justify-content: space-between">' +
+      '<span class="lbl">01 · DADOS DA CONSULTA</span>' +
+      '<span style="font-size: 12px; color: #52636B" aria-live="polite">' + (r.data ? 'data conferida' : '1 campo para conferir') + '</span>' +
+    '</div>' +
+    se(!r.data,
+    '<div style="margin: 10px 0 4px; background: #FFF6E5; border: 1px solid #8F5C00; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px">' +
+      '<span style="display: flex; gap: 8px; align-items: center; color: #8F5C00; font-weight: 700; font-size: 13px">' + ICO.alerta + 'Confira esta data</span>' +
+      '<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 13px; color: #52636B">Data da consulta</span><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 16px; text-decoration: line-through; color: #52636B"><span class="sr-only">Data lida: </span>18/12/2025</span></span>' +
+      '<span style="font-size: 13px; line-height: 1.45">A data lida é de um ano atrás, mas a receita parece nova. Era 18/12/2026?</span>' +
+      '<div style="display: flex; gap: 8px">' +
+        '<button type="button" data-act="dataRevisao" data-arg="fix" style="flex: 1; border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 12px; font-family: inherit; font-size: 14px; font-weight: 700">Sim, corrigir</button>' +
+        '<button type="button" data-act="dataRevisao" data-arg="keep" style="flex: 1; border: 1px solid #7D8E92; background: #FFFFFF; color: #13232A; border-radius: 999px; padding: 12px; font-family: inherit; font-size: 14px; font-weight: 500">Manter 2025</button>' +
+      '</div>' +
+    '</div>') +
+    cada(campos, function (f) {
+      return '<div' + (f.ok ? ' class="revela"' : '') + ' style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #D7DFDE">' +
+        '<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 12px; color: #52636B">' + f.label + '</span><span style="font-size: 15px; font-weight: 500">' + f.valor + '</span></span>' +
+        '<span style="' + chip(f.ok) + '">' + (f.ok ? 'CONFERIDO' : 'SUGERIDO') + '</span></div>';
+    }) +
+  '</div>' +
+
+  '<div style="padding: 26px 24px 0; display: flex; flex-direction: column; gap: 10px">' +
+    '<div class="sec"><span class="lbl">02 · TAMBÉM ENCONTRAMOS</span></div>' +
+    cada(D.itensLidos, function (i) {
+      var on = !!r.sel[i.k];
+      return '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; display: flex; gap: 12px; align-items: flex-start">' +
+        '<span style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1">' +
+          '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #52636B">' + i.tipo + '</span>' +
+          '<span style="font-weight: 700; font-size: 15px">' + i.nome + '</span>' +
+          '<span style="font-size: 13px; color: #0E4D5A">' + i.destino + '</span>' +
+        '</span>' +
+        '<button type="button" data-act="itemRevisao" data-arg="' + i.k + '" aria-pressed="' + on + '" aria-label="Associar ' + esc(i.nome) + '" style="' + box(on) + '">' + (on ? '✓' : '') + '</button>' +
+      '</div>';
+    }) +
+  '</div>' +
+
+  '<div style="padding: 24px; margin-top: auto; display: flex; flex-direction: column; gap: 10px">' +
+    (r.data
+      ? '<button type="button" class="btn-primario revela" data-act="confirmarRevisao">Confirmar e salvar</button>'
+      : '<span style="background: #D7DFDE; color: #52636B; text-align: center; font-weight: 700; font-size: 16px; padding: 15px; border-radius: 999px">Confira a data para salvar</span>') +
+    '<span style="font-size: 12px; line-height: 1.5; color: #52636B; text-align: center">Revisado por você não significa validado por um profissional de saúde.</span>' +
+  '</div>' +
+'</div>';
+  };
+  ACOES.dataRevisao = function (arg) {
+    mudar(function (s) { s.revisao.data = arg; });
+    // o foco vai para o botão que acabou de ser liberado
+    var b = viewEl.querySelector('[data-act="confirmarRevisao"]');
+    if (b) b.focus();
+  };
+  ACOES.itemRevisao = function (k) { mudar(function (s) { s.revisao.sel[k] = !s.revisao.sel[k]; }); };
+  ACOES.confirmarRevisao = function () {
+    if (!S.revisao.data) return;
+    mudar(function (s) { s.revisao.salva = true; });
+    toast('Salvo');
+    ir('#/consulta');
+  };
+
+  /* ------------------------ 06 · Detalhe da consulta --------------------- */
+  TELAS.consulta = function () {
+    var u = ui('/consulta', { modo: 'qr' });
+    var c = consultaAtual();
+    var ativo = S.vinculo === 'ativo';
+    var an = S.anotacao;
+    var kv = function (k, v) { return '<div class="kv"><span>' + k + '</span><span>' + v + '</span></div>'; };
+
+    var qr = '<div style="align-self: center; width: 160px; height: 160px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; padding: 10px; border: 1px solid #D7DFDE; border-radius: 12px; background: #FFFFFF" role="img" aria-label="QR code de demonstração">' +
+      cada(D.qrConsulta.split(''), function (b) { return '<span style="background: ' + (b === '1' ? '#13232A' : 'transparent') + '; border-radius: 1px"></span>'; }) + '</div>';
+
+    var vinculo = ativo
+      ? '<div class="revela" style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px">' +
+          '<span style="display: flex; gap: 12px; align-items: center">' +
+            '<span style="width: 44px; height: 44px; border-radius: 999px; background: #0E4D5A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700" aria-hidden="true">HP</span>' +
+            '<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 700; font-size: 15px">Dra. Helena Prado</span><span style="font-size: 13px; color: #1E7A4C">Vinculada · abriu às 16h04</span></span>' +
+          '</span>' +
+          '<span style="font-size: 13px; line-height: 1.5; color: #52636B">Acesso: esta consulta e exames do tratamento · até 19/12, 23h59.</span>' +
+          '<button type="button" data-act="revogar" style="align-self: flex-start; border: 1px solid #BE3329; background: #FFFFFF; color: #BE3329; border-radius: 999px; padding: 10px 16px; font-family: inherit; font-size: 14px; font-weight: 700">Revogar acesso</button>' +
+        '</div>'
+      : se(S.vinculo === 'revogado', '<p role="status" style="margin: 0; font-size: 13px; line-height: 1.5; color: #52636B; border-left: 2px solid #7D8E92; padding-left: 12px">Você revogou o acesso da Dra. Helena. Ela não vê mais esta consulta. Para liberar de novo, gere um novo vínculo.</p>') +
+        '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px">' +
+          '<span style="font-size: 14px; line-height: 1.5">Vincule a Dra. Helena a esta consulta. Ela passa a ver só o que você liberar e pode deixar anotações para você.</span>' +
+          pilulas([
+            { rotulo: 'QR code', act: 'modoVinculo', arg: 'qr', on: u.modo === 'qr', pad: '10px' },
+            { rotulo: 'Token', act: 'modoVinculo', arg: 'token', on: u.modo === 'token', pad: '10px' }
+          ], 'background: #F6F7F4; border: none') +
+          (u.modo === 'qr' ? qr
+            : '<div style="align-self: center; font-family: \'Spline Sans Mono\', monospace; font-size: 30px; letter-spacing: 0.12em; color: #0E4D5A; padding: 18px 0" aria-label="Token ' + D.token.split('').join(' ') + '">' + D.token + '</div>') +
+          '<span style="font-size: 13px; line-height: 1.5; color: #52636B">Ela verá: esta consulta e os exames do tratamento de hipotireoidismo. Válido até o fim do dia 19/12.</span>' +
+          '<button type="button" data-act="vincularPaciente" style="border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 700">Simular leitura pela médica</button>' +
+        '</div>';
+
+    var anotacao = an.salva
+      ? '<div class="revela" style="border-left: 2px solid #0E4D5A; padding: 4px 0 4px 16px; display: flex; flex-direction: column; gap: 8px">' +
+          '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #52636B">ANOTAÇÃO DA MÉDICA · SINCRONIZADA ' + (an.hora || '16H41').toUpperCase() + '</span>' +
+          '<span style="font-family: \'Gloock\', serif; font-size: 19px; line-height: 1.35; white-space: pre-line">“' + esc(an.texto) + '”</span>' +
+          '<span style="font-size: 12px; color: #52636B">Escrita pela Dra. Helena · você não pode editar, só ela.</span>' +
+        '</div>'
+      : se(ativo, '<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #52636B; border-left: 2px solid #D7DFDE; padding-left: 14px">A Dra. Helena ainda não deixou anotação. Quando ela salvar, aparece aqui.</p>');
+
+    var temItens = c.sel.ex || c.sel.enc;
+    return '' +
+'<div class="screen">' +
+  '<div style="background: #0E4D5A; color: #FFFFFF; padding: 18px 16px 26px; display: flex; flex-direction: column; gap: 14px">' +
+    '<div style="display: flex; justify-content: space-between; align-items: center">' +
+      '<a href="#/painel" aria-label="Voltar" class="icon-btn" style="color: #FFFFFF">' + ICO.voltar + '</a>' +
+      '<span style="display: flex; gap: 10px; align-items: center">' + selo('DEMO · FICTÍCIO', true) +
+      '<a href="#/consulta/nova" data-act="editarConsulta" style="color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; border: 1px solid rgba(255,255,255,0.45); border-radius: 999px; padding: 9px 16px">Editar</a></span>' +
+    '</div>' +
+    '<div style="padding: 0 8px; display: flex; flex-direction: column; gap: 6px">' +
+      '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 11px; letter-spacing: 0.12em; color: #C9D8DA">RETORNO · ' + c.dataLonga + ' · 16H</span>' +
+      '<h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 36px; line-height: 1.05">Endocrinologia</h1>' +
+      '<span style="font-size: 15px; color: #C9D8DA">Dra. Helena Prado · Clínica Aurora</span>' +
+    '</div>' +
+  '</div>' +
+
+  '<div style="padding: 24px 24px 0; display: flex; flex-direction: column">' +
+    '<div class="sec" style="padding: 12px 0 2px"><span class="lbl">01 · DADOS</span></div>' +
+    kv('Tipo de profissional', 'Médica') +
+    kv('Registro', 'CRM 000000-SP (fictício)') +
+    kv('Endereço', 'Rua das Acácias, 120 · São Paulo') +
+    kv('Origem', 'Foto da receita · revisada por você') +
+    se(c.sel.med, kv('Medicação', 'Levotiroxina 75 mcg · manter')) +
+    se(c.sel.par, '<div style="display: flex; flex-direction: column; gap: 4px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Parecer médico</span><span style="font-weight: 500; line-height: 1.45">Paciente com ganho de peso repentino, queda de cabelo e fadiga intensa.</span></div>') +
+  '</div>' +
+
+  '<div style="padding: 26px 24px 0; display: flex; flex-direction: column; gap: 10px">' +
+    '<div class="sec"><span class="lbl">02 · PEDIDOS E ENCAMINHAMENTOS</span></div>' +
+    se(c.sel.ex,
+    '<a href="#/historico" data-act="historicoExames" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A">' +
+      '<span style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1"><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #52636B">PEDIDO DE EXAME</span><span style="font-weight: 700; font-size: 15px">TSH e T4 livre</span><span style="font-size: 13px; color: #0E4D5A">No módulo de exames · coleta até fev/2027</span></span><span style="font-size: 20px" aria-hidden="true">›</span>' +
+    '</a>') +
+    se(c.sel.enc,
+    '<a href="#/consulta/nova" data-act="preAgendar" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A">' +
+      '<span style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1"><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #52636B">ENCAMINHAMENTO</span><span style="font-weight: 700; font-size: 15px">Nutrição</span><span style="font-size: 13px; color: #8F5C00">Ainda sem data · pré-agendar</span></span><span style="font-size: 20px" aria-hidden="true">›</span>' +
+    '</a>') +
+    se(!temItens, '<p style="margin: 0; font-size: 13px; color: #52636B">Nenhum pedido associado a esta consulta.</p>') +
+    '<a href="#/consulta/nova" data-act="novaConsulta" data-arg="foto" style="text-align: center; border: 1px dashed #7D8E92; border-radius: 14px; padding: 13px; text-decoration: none; color: #0E4D5A; font-weight: 700; font-size: 14px">+ Adicionar pedido médico, exame ou encaminhamento</a>' +
+  '</div>' +
+
+  '<div style="padding: 26px 24px 0; display: flex; flex-direction: column; gap: 12px">' +
+    '<div class="sec"><span class="lbl">03 · SUA MÉDICA NO OPEN HEALTH</span></div>' +
+    vinculo + anotacao +
+  '</div>' +
+
+  '<div style="padding: 26px 24px 0; display: flex; flex-direction: column; gap: 10px">' +
+    '<div class="sec"><span class="lbl">04 · ARQUIVOS</span></div>' +
+    '<div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span>receita_clinica_aurora.jpg</span><span style="color: #52636B">origem</span></div>' +
+    '<div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span>Informações adicionais</span><span style="color: #52636B">“Cansaço à tarde”</span></div>' +
+  '</div>' +
+
+  '<div style="padding: 24px; margin-top: auto">' +
+    '<a href="#/acompanhante" data-act="abrirAcompanhante" data-arg="depois" style="display: flex; gap: 14px; align-items: center; text-decoration: none; color: #13232A; border: 1px solid #13232A; border-radius: 16px; padding: 16px">' +
+      '<span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 999px; background: #F26A4B; display: flex; align-items: center; justify-content: center">' + ICO.chat + '</span>' +
+      '<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 700; font-size: 15px">Ficou alguma dúvida?</span><span style="font-size: 13px; color: #52636B">Seu acompanhante explica e anota para o próximo retorno</span></span>' +
+      '<span style="font-size: 22px" aria-hidden="true">›</span>' +
+    '</a>' +
+  '</div>' +
+'</div>';
+  };
+  ACOES.modoVinculo = function (arg) { mudarUI('/consulta', function (u) { u.modo = arg; }); };
+  ACOES.vincularPaciente = function () {
+    mudar(function (s) { s.vinculo = 'ativo'; });
+    toast('Dra. Helena vinculada');
+    var b = viewEl.querySelector('[data-act="revogar"]');
+    if (b) b.focus();
+  };
+  ACOES.revogar = function () {
+    mudar(function (s) { s.vinculo = 'revogado'; });
+    toast('Acesso revogado');
+    var b = viewEl.querySelector('[data-act="vincularPaciente"]');
+    if (b) b.focus();
+  };
+  ACOES.editarConsulta = function () { ACOES.novaConsulta('manual'); };
+  ACOES.preAgendar = function () {
+    var u = ui('/consulta/nova', { modo: 'foto', consent: false });
+    u.modo = 'manual'; u.preNutri = true; u.lendo = false; u.gravando = false;
+    ir('#/consulta/nova');
+  };
+  ACOES.abrirAcompanhante = function (arg) { ui('/acompanhante', { modo: 'antes' }).modo = arg || 'antes'; ir('#/acompanhante'); };
+
+  /* -------------------- 07 · Acompanhante inteligente -------------------- */
+  TELAS.acompanhante = function () {
+    var u = ui('/acompanhante', { modo: 'antes' });
+    var antes = u.modo === 'antes';
+    var n = D.perguntas.filter(function (p, i) { return !!S.perguntas[i]; }).length + (S.duvidaDose ? 1 : 0);
+    var an = S.anotacao;
+    var balao = 'background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 4px 18px 18px 18px; padding: 14px 16px; font-size: 15px; line-height: 1.5';
+
+    var conteudo = antes
+      ? '<div style="' + balao + '">Olhei seu tratamento, os 4 resultados de TSH e o parecer da última consulta (ganho de peso, queda de cabelo e fadiga). Separei <b>4 perguntas</b> que costumam fazer diferença no retorno:</div>' +
+        cada(D.perguntas, function (p, i) {
+          var on = !!S.perguntas[i];
+          return '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">' +
+            '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #52636B">' + p.base + '</span>' +
+            '<span style="font-family: \'Gloock\', serif; font-size: 18px; line-height: 1.3">“' + p.texto + '”</span>' +
+            '<button type="button" data-act="marcarPergunta" data-arg="' + i + '" aria-pressed="' + on + '" style="align-self: flex-start; border-radius: 999px; padding: 9px 14px; font-family: inherit; font-size: 13px; font-weight: 700; transition: background-color 180ms ease; ' + (on ? 'background: #E3F0E9; color: #1E7A4C; border: 1px solid #E3F0E9' : 'background: #FFFFFF; color: #0E4D5A; border: 1px solid #0E4D5A') + '">' + (on ? '✓ Na lista da consulta' : '+ Levar para a consulta') + '</button>' +
+          '</div>';
+        }) +
+        '<div class="sec" style="display: flex; justify-content: space-between; align-items: center">' +
+          '<span style="font-size: 14px" aria-live="polite"><b>' + (n === 1 ? '1 pergunta' : n + ' perguntas') + '</b> na sua lista para a consulta</span>' +
+          '<a href="#/consulta" style="font-size: 14px; font-weight: 700; text-decoration: none">Ver lista</a>' +
+        '</div>'
+      : '<div style="border-left: 2px solid #0E4D5A; padding: 2px 0 2px 14px; display: flex; flex-direction: column; gap: 4px">' +
+          '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #52636B">O QUE A DRA. HELENA ANOTOU</span>' +
+          (an.salva
+            ? '<span style="font-size: 14px; line-height: 1.45; color: #52636B; white-space: pre-line">“' + esc(an.texto) + '”</span>'
+            : '<span style="font-size: 14px; line-height: 1.45; color: #52636B">A Dra. Helena ainda não deixou anotação nesta consulta. Quando ela salvar, eu te ajudo a entender.</span>') +
+        '</div>' +
+        se(an.salva,
+        '<div style="' + balao + '; line-height: 1.55; display: flex; flex-direction: column; gap: 10px">' +
+          '<span>Em outras palavras:</span>' +
+          '<span>· Continue tomando a levotiroxina como já está tomando.</span>' +
+          '<span>· O pedido de TSH e T4 livre já está em Exames, para coletar até fevereiro.</span>' +
+          '<span>· A nutrição entra antes do próximo retorno. Quer pré-agendar agora?</span>' +
+          se(an.texto.trim() !== D.anotacaoPadrao, '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.08em; color: #52636B">DEMO · EXPLICAÇÃO ROTEIRIZADA PARA A ANOTAÇÃO DE EXEMPLO</span>') +
+        '</div>') +
+        '<div style="background: #FFF6E5; border: 1px solid #8F5C00; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px">' +
+          '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #8F5C00">FICOU SEM RESPOSTA</span>' +
+          '<span style="font-size: 14px; line-height: 1.5">Você tinha marcado a pergunta sobre o cansaço à tarde, e a anotação não fala dela. Deixo na lista do próximo retorno?</span>' +
+          '<button type="button" data-act="deixarNaLista" aria-pressed="' + S.semResposta + '" style="align-self: flex-start; border-radius: 999px; padding: 11px 16px; font-family: inherit; font-size: 14px; font-weight: 700; ' + (S.semResposta ? 'background: #E3F0E9; color: #1E7A4C; border: 1px solid #E3F0E9' : 'border: none; background: #0E4D5A; color: #FFFFFF') + '">' + (S.semResposta ? '✓ Na lista do próximo retorno' : 'Deixar na lista') + '</button>' +
+        '</div>' +
+        '<a href="#/consulta/nova" data-act="preAgendar" class="btn-contorno">Pré-agendar nutrição</a>';
+
+    return '' +
+'<div class="screen">' +
+  topoVoltar('#/painel', 'DEMO · RESPOSTAS ROTEIRIZADAS') +
+  '<div style="padding: 6px 24px 0; display: flex; gap: 14px; align-items: center">' +
+    '<span style="flex-shrink: 0; width: 52px; height: 52px; border-radius: 999px; background: #F26A4B; display: flex; align-items: center; justify-content: center">' + ICO.chatGrande + '</span>' +
+    '<span style="display: flex; flex-direction: column; gap: 2px"><span class="lbl">SEU ACOMPANHANTE</span><h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 30px; line-height: 1.05">Bora chegar preparada.</h1></span>' +
+  '</div>' +
+  '<div style="padding: 18px 24px 0">' +
+    pilulas([
+      { rotulo: 'Antes do retorno', act: 'modoAcomp', arg: 'antes', on: antes, pad: '11px 6px' },
+      { rotulo: 'Depois da consulta', act: 'modoAcomp', arg: 'depois', on: !antes, pad: '11px 6px' }
+    ]) +
+  '</div>' +
+  '<div class="revela" style="padding: 20px 24px 0; display: flex; flex-direction: column; gap: 12px">' + conteudo + '</div>' +
+
+  '<div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 10px">' +
+    '<div class="sec"><span class="lbl">TEM OUTRA DÚVIDA?</span></div>' +
+    '<div aria-live="polite" style="display: flex; flex-direction: column; gap: 10px">' +
+    se(S.duvidaDose,
+      '<div style="align-self: flex-end; max-width: 80%; background: #0E4D5A; color: #FFFFFF; border-radius: 18px 4px 18px 18px; padding: 12px 14px; font-size: 15px; line-height: 1.45">Posso aumentar a dose por conta própria?</div>' +
+      '<div style="' + balao + '; display: flex; flex-direction: column; gap: 10px">' +
+        '<span>Essa é com a sua médica: a dose depende dos seus exames e de como você está se sentindo, e mudar sozinha pode atrapalhar o tratamento.</span>' +
+        '<span>Transformei sua dúvida em pergunta para o retorno:</span>' +
+        '<span style="font-family: \'Gloock\', serif; font-size: 17px; line-height: 1.3">“' + D.perguntaDose + '”</span>' +
+        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.08em; color: #1E7A4C">✓ ADICIONADA À SUA LISTA</span>' +
+      '</div>') +
+    se(u.t4,
+      '<div style="align-self: flex-end; max-width: 80%; background: #0E4D5A; color: #FFFFFF; border-radius: 18px 4px 18px 18px; padding: 12px 14px; font-size: 15px; line-height: 1.45">O que é T4 livre?</div>' +
+      '<div style="' + balao + '">É um dos hormônios produzidos pela tireoide. Seu laudo traz o valor e a faixa de referência do laboratório; o que isso significa no seu caso, quem avalia é a sua médica.</div>') +
+    '</div>' +
+    '<div style="display: flex; flex-wrap: wrap; gap: 8px">' +
+      '<button type="button" data-act="perguntarDose" style="border: 1px solid #0E4D5A; background: #FFFFFF; color: #0E4D5A; border-radius: 999px; padding: 10px 14px; font-family: inherit; font-size: 14px; font-weight: 500">Posso aumentar a dose por conta própria?</button>' +
+      '<button type="button" data-act="perguntarT4" style="border: 1px solid #D7DFDE; background: #FFFFFF; color: #13232A; border-radius: 999px; padding: 10px 14px; font-family: inherit; font-size: 14px">O que é T4 livre?</button>' +
+    '</div>' +
+    '<div style="display: flex; gap: 8px; align-items: center; background: #FFFFFF; border: 1px solid #7D8E92; border-radius: 999px; padding: 6px 6px 6px 16px">' +
+      '<label for="duvida" class="sr-only">Escreva sua dúvida</label>' +
+      '<input id="duvida" type="text" data-enter="enviarDuvida" autocomplete="off" placeholder="Escreva sua dúvida…" style="flex-grow: 1; border: none; font-family: inherit; font-size: 16px; color: #13232A; background: transparent; min-width: 0">' +
+      '<button type="button" data-act="enviarDuvida" aria-label="Enviar" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 999px; border: none; background: #0E4D5A; color: #FFFFFF; display: flex; align-items: center; justify-content: center">' + ICO.enviar + '</button>' +
+    '</div>' +
+  '</div>' +
+
+  '<div style="margin-top: auto; padding: 20px 24px 24px">' +
+    '<div style="border-top: 1px solid #D7DFDE; padding-top: 14px; font-size: 12px; line-height: 1.55; color: #52636B">Eu te ajudo a perguntar, não substituo orientação profissional. Não faço diagnóstico, não mudo dose e não digo se um exame está bom ou ruim. <b style="color: #BE3329">Sinal de urgência? Ligue 192.</b></div>' +
+  '</div>' +
+'</div>';
+  };
+  ACOES.modoAcomp = function (arg) { mudarUI('/acompanhante', function (u) { u.modo = arg; }); };
+  ACOES.marcarPergunta = function (i) {
+    var on = !S.perguntas[i];
+    mudar(function (s) { s.perguntas[i] = on; });
+    toast(on ? 'Adicionada à lista da consulta' : 'Removida da lista');
+  };
+  ACOES.perguntarDose = function () {
+    if (S.duvidaDose) { toast('Essa pergunta já está na sua lista'); return; }
+    mudar(function (s) { s.duvidaDose = true; });
+  };
+  ACOES.perguntarT4 = function () { mudarUI('/acompanhante', function (u) { u.t4 = true; }); };
+  ACOES.deixarNaLista = function () {
+    mudar(function (s) { s.semResposta = !s.semResposta; });
+    if (S.semResposta) toast('Salvo na lista do próximo retorno');
+  };
+  ACOES.enviarDuvida = function () {
+    var campo = document.getElementById('duvida');
+    if (!campo || !campo.value.trim()) { if (campo) campo.focus(); return; }
+    campo.value = '';
+    toast('Na demo, as respostas são roteirizadas. Toque numa sugestão acima.');
+  };
+
+  /* ---------------------------- 08 · Histórico --------------------------- */
+  TELAS.historico = function () {
+    var u = ui('/historico', { aba: 'consultas', vista: 'linha' });
+    var vazio = S.seed === 'vazio';
+    var c = consultaAtual();
+    var dot = function (on) { return 'width: 11px; height: 11px; border-radius: 999px; ' + (on ? 'background: #F26A4B' : 'background: #F6F7F4; border: 2px solid #0E4D5A'); };
+
+    var atual = Object.assign({}, D.historicoConsultas[0], {
+      extra: 'Hoje' + (S.vinculo === 'ativo' ? ' · médica vinculada' : ''),
+      dia: c.dataCurta.slice(0, 2), mes: 'DEZ'
+    });
+    if (c.ano === '2025') atual.extra = '18/12/2025 · data mantida por você';
+    var consultas = vazio
+      ? (c.salva ? [atual] : [])
+      : [atual].concat(D.historicoConsultas.slice(1));
+    var exames = vazio ? [] : D.historicoExames;
+    var stats = vazio ? [String(consultas.length), '0', String(consultas.length)] : ['6', '9', '4'];
+    var abaC = u.aba === 'consultas';
+
+    var lista;
+    if (abaC && consultas.length === 0) lista = '<div style="padding: 14px 24px 24px">' + blocoVazio() + '</div>';
+    else if (abaC && u.vista === 'linha') {
+      lista = '<div style="padding: 10px 24px 24px; display: flex; flex-direction: column">' + cada(consultas, function (x) {
+        return '<a href="#/consulta" style="display: flex; gap: 14px; text-decoration: none; color: #13232A">' +
+          '<span style="width: 44px; flex-shrink: 0; padding-top: 16px; display: flex; flex-direction: column; align-items: flex-start"><span style="font-family: \'Gloock\', serif; font-size: 22px; line-height: 1">' + x.dia + '</span><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; color: #52636B">' + x.mes + '</span></span>' +
+          '<span style="width: 12px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center" aria-hidden="true"><span style="width: 1px; height: 20px; background: #D7DFDE"></span><span style="' + dot(x.atual) + '"></span><span style="width: 1px; flex-grow: 1; background: #D7DFDE"></span></span>' +
+          '<span style="flex-grow: 1; padding: 14px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 700; font-size: 15px">' + x.esp + '</span><span style="font-size: 13px; color: #52636B">' + x.prof + '</span>' + se(x.extra, '<span style="font-size: 12px; color: #0E4D5A">' + x.extra + '</span>') + '</span>' +
+        '</a>';
+      }) + '</div>';
+    } else if (abaC) {
+      lista = '<div style="padding: 14px 24px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">' + cada(consultas, function (x) {
+        return '<a href="#/consulta" style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 16px; padding: 14px; text-decoration: none; color: #13232A; display: flex; flex-direction: column; gap: 6px; min-height: 120px">' +
+          '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; color: #52636B">' + x.dia + ' ' + x.mes + '</span>' +
+          '<span style="font-family: \'Gloock\', serif; font-size: 19px; line-height: 1.15">' + x.esp + '</span>' +
+          '<span style="font-size: 12px; color: #52636B; margin-top: auto">' + x.prof + '</span></a>';
+      }) + '</div>';
+    } else if (exames.length === 0) {
+      lista = '<div style="padding: 14px 24px 24px; display: flex; flex-direction: column; gap: 12px">' +
+        se(c.salva && c.sel.ex, '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 3px"><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #52636B">PEDIDO DE EXAME</span><span style="font-weight: 700; font-size: 15px">TSH e T4 livre</span><span style="font-size: 13px; color: #8F5C00">Aguardando coleta · até fev/2027</span></div>') +
+        blocoVazio() + '</div>';
+    } else {
+      lista = '<div style="padding: 14px 24px 24px; display: flex; flex-direction: column; gap: 10px">' +
+        '<span class="lbl">EXAMES REPETIDOS · EVOLUÇÃO</span>' +
+        '<a href="#/exame" style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 16px; padding: 16px; text-decoration: none; color: #13232A; display: flex; flex-direction: column; gap: 8px; position: relative">' +
+          '<span style="position: absolute; top: 0; right: 18px; width: 10px; height: 24px; background: #F26A4B" aria-hidden="true"></span>' +
+          '<span style="display: flex; justify-content: space-between; align-items: baseline; padding-right: 24px"><span style="font-weight: 700; font-size: 16px">TSH</span><span style="font-size: 12px; color: #52636B">4 resultados</span></span>' +
+          '<span style="display: flex; align-items: flex-end; gap: 14px">' +
+            '<span style="display: flex; flex-direction: column"><span style="font-family: \'Gloock\', serif; font-size: 34px; line-height: 1; color: #0E4D5A">2,8</span><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; color: #52636B">mUI/L · NOV</span></span>' +
+            '<svg width="180" height="52" viewBox="0 0 180 52" aria-hidden="true"><rect x="0" y="24" width="180" height="22" fill="#0E4D5A" opacity="0.07"></rect><polyline points="6,6 62,18 118,27 172,33" fill="none" stroke="#0E4D5A" stroke-width="1.5"></polyline><circle cx="6" cy="6" r="2.5" fill="#0E4D5A"></circle><circle cx="62" cy="18" r="2.5" fill="#0E4D5A"></circle><circle cx="118" cy="27" r="2.5" fill="#0E4D5A"></circle><circle cx="172" cy="33" r="4.5" fill="#F26A4B"></circle></svg>' +
+          '</span>' +
+          '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 11px; color: #52636B">MAR 6,8 · JUN 4,9 · SET 3,6 · NOV 2,8</span>' +
+        '</a>' +
+        '<a href="#/exame" style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 16px; padding: 16px; text-decoration: none; color: #13232A; display: flex; flex-direction: column; gap: 8px">' +
+          '<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 700; font-size: 16px">T4 livre</span><span style="font-size: 12px; color: #52636B">2 resultados</span></span>' +
+          '<span style="display: flex; align-items: flex-end; gap: 14px">' +
+            '<span style="display: flex; flex-direction: column"><span style="font-family: \'Gloock\', serif; font-size: 34px; line-height: 1; color: #0E4D5A">1,2</span><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; color: #52636B">ng/dL · NOV</span></span>' +
+            '<svg width="180" height="52" viewBox="0 0 180 52" aria-hidden="true"><rect x="0" y="14" width="180" height="26" fill="#0E4D5A" opacity="0.07"></rect><polyline points="6,34 172,22" fill="none" stroke="#0E4D5A" stroke-width="1.5"></polyline><circle cx="6" cy="34" r="2.5" fill="#0E4D5A"></circle><circle cx="172" cy="22" r="4.5" fill="#F26A4B"></circle></svg>' +
+          '</span>' +
+          '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 11px; color: #52636B">MAR 0,8 · NOV 1,2</span>' +
+        '</a>' +
+        '<span class="lbl" style="margin-top: 10px">LINHA DO TEMPO</span>' +
+        '<div style="display: flex; flex-direction: column">' + cada(exames, function (e) {
+          return '<a href="#/exame" style="display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid #D7DFDE; text-decoration: none; color: #13232A; align-items: center">' +
+            '<span style="width: 44px; flex-shrink: 0; font-family: \'Spline Sans Mono\', monospace; font-size: 11px; color: #52636B">' + e.data + '</span>' +
+            '<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 14px">' + e.nome + '</span><span style="font-size: 12px; color: #52636B">' + e.lab + '</span></span>' +
+            '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.06em; border: 1px solid #D7DFDE; border-radius: 999px; padding: 4px 8px; color: #52636B">' + e.tipo + '</span></a>';
+        }) + '</div>' +
+      '</div>';
+    }
+
+    var stat = function (n, rot, borda) {
+      return '<div style="padding: 12px 0' + (borda ? ' 12px 12px; border-left: 1px solid #D7DFDE' : '') + '; display: flex; flex-direction: column; gap: 2px"><span style="font-family: \'Gloock\', serif; font-size: 30px; line-height: 1">' + n + '</span><span style="font-size: 12px; color: #52636B">' + rot + '</span></div>';
+    };
+    var filtro = function (t, on) { return '<span style="font-size: 13px; border-radius: 999px; padding: 7px 12px; ' + (on ? 'font-weight: 700; background: #13232A; color: #FFFFFF' : 'border: 1px solid #D7DFDE; background: #FFFFFF') + '">' + t + '</span>'; };
+
+    return '' +
+'<div class="screen">' +
+  '<div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 14px">' +
+    '<div style="display: flex; justify-content: space-between; align-items: center">' +
+      '<h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 36px; line-height: 1.05">Histórico</h1>' +
+      selo('DEMO · FICTÍCIO') +
+    '</div>' +
+    '<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #13232A; border-bottom: 1px solid #D7DFDE">' +
+      stat(stats[0], 'consultas em 2026') + stat(stats[1], 'exames', true) + stat(stats[2], 'prestadores', true) +
+    '</div>' +
+    pilulas([
+      { rotulo: 'Consultas', act: 'abaHist', arg: 'consultas', on: abaC },
+      { rotulo: 'Exames', act: 'abaHist', arg: 'exames', on: !abaC }
+    ]) +
+    '<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">' +
+      '<div style="display: flex; gap: 6px; overflow: hidden" aria-label="Filtros (ilustrativos na demo)">' + filtro('Todos', true) + filtro('Tireoide') + filtro('2026') + '</div>' +
+      se(abaC, '<button type="button" data-act="vistaHist" style="flex-shrink: 0; border: none; background: none; color: #0E4D5A; font-family: inherit; font-size: 13px; font-weight: 700; padding: 10px 0">' + (u.vista === 'linha' ? 'Ver em cards' : 'Ver linha do tempo') + '</button>') +
+    '</div>' +
+  '</div>' +
+  '<div class="revela">' + lista + '</div>' +
+  tabbar('/historico') +
+'</div>';
+  };
+  ACOES.abaHist = function (arg) { mudarUI('/historico', function (u) { u.aba = arg; }); };
+  ACOES.vistaHist = function () { mudarUI('/historico', function (u) { u.vista = u.vista === 'linha' ? 'cards' : 'linha'; }); };
+
+  /* ------------------------- 09 · Detalhe do exame ----------------------- */
+  TELAS.exame = function () {
+    var u = ui('/exame', { sel: 3 });
+    var d = D.tsh;
+    var cur = d[u.sel];
+    var f = function (i) { return u.sel === i ? '#F26A4B' : '#0E4D5A'; };
+    var ponto = function (p, i) {
+      return '<text x="' + p.x + '" y="' + (p.y - 14) + '" text-anchor="middle" font-family="Gloock, serif" font-size="16" fill="#13232A">' + p.v + '</text>' +
+        '<circle cx="' + p.x + '" cy="' + p.y + '" r="6" fill="' + f(i) + '" stroke="#FFFFFF" stroke-width="2" style="transition: fill 180ms ease"></circle>' +
+        '<text x="' + p.x + '" y="228" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="10" fill="#52636B">' + p.mes + '</text>';
+    };
+    var kv = function (k, v, mono) { return '<div class="kv"><span>' + k + '</span><span' + (mono ? ' style="font-family: \'Spline Sans Mono\', monospace"' : '') + '>' + v + '</span></div>'; };
+
+    return '' +
+'<div class="screen">' +
+  topoVoltar('#/historico', 'DEMO · VALORES FICTÍCIOS') +
+  '<div style="padding: 6px 24px 0; display: flex; flex-direction: column; gap: 4px">' +
+    '<span class="lbl">EXAME LABORATORIAL · TRATAMENTO ATUAL</span>' +
+    '<h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 36px; line-height: 1.05">TSH</h1>' +
+    '<span style="font-size: 14px; color: #52636B">Hormônio estimulante da tireoide</span>' +
+  '</div>' +
+  '<div style="padding: 20px 24px 0; display: flex; gap: 20px; align-items: flex-end" aria-live="polite">' +
+    '<span style="display: flex; flex-direction: column"><span style="font-family: \'Gloock\', serif; font-size: 64px; line-height: 0.95; color: #0E4D5A">' + cur.v + '</span><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 12px; color: #52636B">mUI/L · ' + cur.mes.toLowerCase() + '/26</span></span>' +
+    '<span style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 4px; border-left: 1px solid #D7DFDE; padding-left: 16px"><span style="font-family: \'Gloock\', serif; font-size: 24px; line-height: 1">−4,0</span><span style="font-size: 12px; color: #52636B">desde março</span></span>' +
+  '</div>' +
+  '<div style="padding: 20px 24px 0">' +
+    '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 20px; padding: 16px 12px 12px; display: flex; flex-direction: column; gap: 8px">' +
+      '<svg width="100%" viewBox="0 0 342 236" role="img" aria-label="Gráfico da evolução do TSH: março 6,8; junho 4,9; setembro 3,6; novembro 2,8">' +
+        '<rect x="0" y="120" width="342" height="90" fill="#0E4D5A" opacity="0.08"></rect>' +
+        '<text x="6" y="203" text-anchor="start" font-family="Spline Sans Mono, monospace" font-size="9" fill="#52636B">FAIXA DO LAUDO 0,4–4,0</text>' +
+        '<line x1="0" y1="210" x2="342" y2="210" stroke="#D7DFDE" stroke-width="1"></line>' +
+        '<polyline points="30,50 130,97 230,130 316,150" fill="none" stroke="#0E4D5A" stroke-width="1.75"></polyline>' +
+        cada(d, ponto) +
+      '</svg>' +
+      '<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px" role="group" aria-label="Escolher medição">' +
+        cada(d, function (p, i) {
+          var on = i === u.sel;
+          return '<button type="button" data-act="pontoExame" data-arg="' + i + '" aria-pressed="' + on + '" aria-label="' + p.longo.toLowerCase() + ': ' + p.v + ' mUI/L" style="border-radius: 999px; padding: 9px 0; font-family: \'Spline Sans Mono\', monospace; font-size: 11px; transition: background-color 180ms ease; ' + (on ? 'background: #13232A; color: #FFFFFF; border: 1px solid #13232A' : 'background: #FFFFFF; color: #13232A; border: 1px solid #D7DFDE') + '">' + p.mes + '</button>';
+        }) +
+      '</div>' +
+    '</div>' +
+  '</div>' +
+
+  '<div style="padding: 22px 24px 0; display: flex; flex-direction: column">' +
+    '<div class="sec" style="padding: 12px 0 4px"><span class="lbl">RESULTADO DE ' + cur.longo + '</span></div>' +
+    kv('Valor', cur.v + ' mUI/L', true) +
+    kv('Laboratório', 'Laboratório Horizonte') +
+    kv('Pedido por', 'Dra. Helena Prado') +
+    kv('Origem', 'Laudo em PDF · revisado por você') +
+    '<a href="#laudo" data-toast="Na demo, o laudo original é ilustrativo" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 14px">Abrir laudo original</span><span style="font-size: 12px; color: #52636B">laudo_tsh_' + cur.arq + '.pdf</span></span><span style="font-size: 20px" aria-hidden="true">›</span></a>' +
+  '</div>' +
+
+  '<div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 10px">' +
+    '<div class="sec"><span class="lbl">LIGADO A</span></div>' +
+    '<div style="display: flex; flex-wrap: wrap; gap: 8px">' +
+      '<a href="#/consulta" style="font-size: 13px; border: 1px solid #D7DFDE; background: #FFFFFF; border-radius: 999px; padding: 8px 12px; text-decoration: none; color: #13232A">Endocrinologia · 18/12</a>' +
+      '<span style="font-size: 13px; border: 1px solid #D7DFDE; background: #FFFFFF; border-radius: 999px; padding: 8px 12px">Hipotireoidismo</span>' +
+      '<span style="font-size: 13px; border: 1px dashed #8F5C00; color: #8F5C00; border-radius: 999px; padding: 8px 12px">Próxima coleta até fev/2027</span>' +
+    '</div>' +
+  '</div>' +
+
+  '<div style="margin-top: auto; padding: 20px 24px 24px">' +
+    '<div style="border-top: 1px solid #D7DFDE; padding-top: 14px; font-size: 12px; line-height: 1.55; color: #52636B">O Open Health mostra seus resultados e a faixa que veio no laudo, mas não interpreta se estão bons ou ruins. Quem avalia é o seu médico. <a href="#/acompanhante" data-act="abrirAcompanhante" data-arg="antes" style="font-weight: 700">Montar perguntas sobre este exame</a></div>' +
+  '</div>' +
+'</div>';
+  };
+  ACOES.pontoExame = function (i) { mudarUI('/exame', function (u) { u.sel = Number(i); }); };
+
+  /* ---------------------------- 10 · Perfil ------------------------------ */
+  TELAS.perfil = function () {
+    var p = D.paciente;
+    var nCarteira = D.carteira.filter(function (d) { return S.carteira.on[d.k]; }).length;
+    var ativo = S.vinculo === 'ativo';
+    var linha = function (k, v) { return '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: #52636B">' + k + '</span>' + v + '</div>'; };
+    var alergia = function (t) { return '<span style="font-size: 14px; background: #FDECEA; color: #BE3329; border: 1px solid #F3C5C0; border-radius: 999px; padding: 6px 12px; font-weight: 500">' + t + '</span>'; };
+
+    return '' +
+'<div class="screen">' +
+  '<div style="background: #0E4D5A; color: #FFFFFF; padding: 18px 24px 28px; display: flex; flex-direction: column; gap: 18px">' +
+    '<div style="display: flex; justify-content: space-between; align-items: center">' +
+      '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 11px; letter-spacing: 0.12em; color: #C9D8DA">PERFIL</span>' +
+      selo('DEMO · FICTÍCIO', true) +
+    '</div>' +
+    '<div style="display: flex; gap: 18px; align-items: center">' +
+      '<span style="position: relative; flex-shrink: 0">' +
+        '<span style="width: 84px; height: 84px; border-radius: 999px; background: #F6F7F4; color: #0E4D5A; display: flex; align-items: center; justify-content: center; font-family: \'Gloock\', serif; font-size: 34px" aria-hidden="true">ME</span>' +
+        '<button type="button" data-act="trocarFoto" aria-label="Trocar foto" style="position: absolute; right: -4px; bottom: -4px; width: 36px; height: 36px; border-radius: 999px; border: 2px solid #0E4D5A; background: #F26A4B; display: flex; align-items: center; justify-content: center">' + ICO.camera(16) + '</button>' +
+      '</span>' +
+      '<span style="display: flex; flex-direction: column; gap: 4px">' +
+        '<h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 30px; line-height: 1.05">' + p.nome + '</h1>' +
+        '<span style="font-size: 14px; color: #C9D8DA">' + p.idade + ' · nasc. ' + p.nascimento + '</span>' +
+      '</span>' +
+    '</div>' +
+    '<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,0.22); padding-top: 14px">' +
+      '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: \'Gloock\', serif; font-size: 24px; line-height: 1">' + p.peso + '</span><span style="font-size: 12px; color: #C9D8DA">peso · nov</span></span>' +
+      '<span style="display: flex; flex-direction: column; gap: 2px; border-left: 1px solid rgba(255,255,255,0.22); padding-left: 12px"><span style="font-family: \'Gloock\', serif; font-size: 24px; line-height: 1">' + p.altura + '</span><span style="font-size: 12px; color: #C9D8DA">altura</span></span>' +
+      '<span style="display: flex; flex-direction: column; gap: 2px; border-left: 1px solid rgba(255,255,255,0.22); padding-left: 12px"><span style="font-family: \'Gloock\', serif; font-size: 24px; line-height: 1">' + p.sangue + '</span><span style="font-size: 12px; color: #C9D8DA">tipo sanguíneo</span></span>' +
+    '</div>' +
+  '</div>' +
+
+  '<div style="padding: 24px 24px 0; display: flex; flex-direction: column">' +
+    '<div class="sec" style="padding: 12px 0 4px; display: flex; justify-content: space-between"><span class="lbl">01 · SAÚDE</span><a href="#editar" data-toast="Na demo, a edição do perfil não está disponível" style="font-size: 13px; font-weight: 700; text-decoration: none">Editar<span class="sr-only"> dados de saúde</span></a></div>' +
+    '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: #52636B">Condições e patologias</span><span style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 14px; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 999px; padding: 6px 12px">Hipotireoidismo <span style="display: inline-block; width: 6px; height: 6px; border-radius: 999px; background: #F26A4B; margin-left: 4px; vertical-align: middle" aria-hidden="true"></span><span class="sr-only">(tratamento atual)</span></span></span></div>' +
+    '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: #52636B">Alergias</span><span style="display: flex; flex-wrap: wrap; gap: 6px">' + alergia('Dipirona') + alergia('Camarão') + '</span></div>' +
+    '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #52636B">Medicamentos de uso contínuo</span><span style="font-size: 15px; font-weight: 500">Levotiroxina 75 mcg · 1x ao dia</span><span style="font-size: 12px; color: #52636B">Da receita de 18/12 · Dra. Helena Prado</span></div>' +
+    '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><span style="font-size: 12px; color: #52636B">Cirurgias</span><span style="font-size: 14px; color: #52636B; font-style: italic">Não informado</span></div>' +
+  '</div>' +
+
+  '<div style="padding: 24px 24px 0; display: flex; flex-direction: column">' +
+    '<div class="sec" style="padding: 12px 0 4px"><span class="lbl">02 · CADASTRO</span></div>' +
+    linha('E-mail', '<span style="font-weight: 500; text-align: right">' + p.email + '</span>') +
+    linha('Telefone', '<span style="font-weight: 500; text-align: right">' + p.telefone + '</span>') +
+    linha('Endereço', '<span style="font-weight: 500; text-align: right">' + p.endereco + '</span>') +
+    linha('Contato de emergência', '<span style="display: flex; flex-direction: column; gap: 2px; text-align: right"><span style="font-weight: 500">' + p.contato.nome + ' · ' + p.contato.relacao + '</span><span style="font-weight: 500">' + p.contato.telefone + '</span></span>') +
+  '</div>' +
+
+  '<div style="padding: 24px 24px 24px; display: flex; flex-direction: column; gap: 10px">' +
+    '<div class="sec"><span class="lbl">03 · PRIVACIDADE E ACESSOS</span></div>' +
+    '<a href="#/emergencia" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A"><span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 700; font-size: 15px">Carteira de emergência</span>' +
+      (S.carteira.ativa
+        ? '<span style="font-size: 13px; color: #1E7A4C">Ativa · ' + nCarteira + (nCarteira === 1 ? ' informação' : ' informações') + '</span>'
+        : '<span style="font-size: 13px; color: #52636B">Desativada</span>') +
+    '</span><span style="font-size: 20px" aria-hidden="true">›</span></a>' +
+    '<a href="#/consulta" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A"><span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 700; font-size: 15px">Profissionais com acesso</span><span style="font-size: 13px; color: #52636B">' + (ativo ? '1 ativo · Dra. Helena Prado, até 19/12' : 'Nenhum acesso ativo') + '</span></span><span style="font-size: 20px" aria-hidden="true">›</span></a>' +
+    '<a href="#/" style="text-align: center; padding: 14px; font-size: 14px; font-weight: 500; color: #BE3329; text-decoration: none">Sair da conta demo</a>' +
+  '</div>' +
+  tabbar('/perfil') +
+'</div>';
+  };
+  ACOES.trocarFoto = function () { toast('Na demo, a foto não pode ser trocada'); };
+
+  /* ------------------- 15 · Carteira de emergência + SOS ----------------- */
+  TELAS.carteira = function () {
+    var u = ui('/emergencia', { sos: 'idle' });
+    var cart = S.carteira;
+    var vis = D.carteira.filter(function (d) { return cart.on[d.k]; });
+
+    var sos;
+    if (u.sos === 'confirm') {
+      sos = '<div class="revela" role="alertdialog" aria-labelledby="sos-titulo" aria-describedby="sos-desc" style="background: #FDECEA; border: 1px solid #BE3329; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px">' +
+        '<span id="sos-titulo" style="font-family: \'Gloock\', serif; font-size: 24px; line-height: 1.1">Chamar ajuda agora?</span>' +
+        '<span id="sos-desc" style="font-size: 14px; line-height: 1.5">Vamos ligar para o SAMU 192 e compartilhar sua localização em tempo real com João Exemplo.</span>' +
+        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.08em; color: #52636B">SIMULAÇÃO · NA DEMO NADA É ACIONADO</span>' +
+        '<div style="display: flex; gap: 8px">' +
+          '<button type="button" data-act="sos" data-arg="ativo" style="flex: 1; border: none; background: #BE3329; color: #FFFFFF; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 700">Sim, chamar</button>' +
+          '<button type="button" data-act="sos" data-arg="idle" style="flex: 1; border: 1px solid #7D8E92; background: #FFFFFF; color: #13232A; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 500">Cancelar</button>' +
+        '</div>' +
+      '</div>';
+    } else if (u.sos === 'ativo') {
+      sos = '<div class="revela" role="alert" style="background: #BE3329; color: #FFFFFF; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px">' +
+        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.14em; color: #FDECEA">ALERTA ATIVO</span>' +
+        '<span style="font-family: \'Gloock\', serif; font-size: 26px; line-height: 1.05">Ajuda a caminho.</span>' +
+        '<div style="display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.3)">' +
+          '<div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.2)"><span style="font-weight: 700; font-size: 15px">Ligando para o SAMU 192</span><span style="font-size: 13px; color: #FDECEA">Seus dados do cartão ficam abertos na tela</span></div>' +
+          '<div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.2)"><span style="font-weight: 700; font-size: 15px">Localização em tempo real com João</span><span style="font-size: 13px; color: #FDECEA">João Exemplo · (11) 90000-0000 · por SMS e no app</span></div>' +
+        '</div>' +
+        '<button type="button" data-act="sos" data-arg="idle" style="border: none; background: #FFFFFF; color: #BE3329; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 700">Estou bem, encerrar alerta</button>' +
+        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.08em; color: #FDECEA">DEMO · NENHUMA LIGAÇÃO OU LOCALIZAÇÃO É ENVIADA</span>' +
+      '</div>';
+    } else {
+      sos = '<button type="button" data-act="sos" data-arg="confirm" style="display: flex; align-items: center; gap: 14px; width: 100%; border: none; background: #BE3329; color: #FFFFFF; border-radius: 20px; padding: 18px; font-family: inherit; text-align: left">' +
+        '<span style="flex-shrink: 0; width: 56px; height: 56px; border-radius: 999px; background: #FFFFFF; color: #BE3329; display: flex; align-items: center; justify-content: center; font-family: \'Spline Sans Mono\', monospace; font-weight: 500; font-size: 15px; letter-spacing: 0.06em" aria-hidden="true">SOS</span>' +
+        '<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 700; font-size: 18px">Pedir ajuda agora</span><span style="font-size: 13px; line-height: 1.4; color: #FDECEA">Chama uma ambulância e envia sua localização em tempo real ao João</span></span>' +
+      '</button>';
+    }
+
+    return '' +
+'<div class="screen">' +
+  topoVoltar('#/painel', 'DEMO · FICTÍCIO') +
+  '<div style="padding: 4px 24px 0; display: flex; flex-direction: column; gap: 6px">' +
+    '<span class="lbl">CARTEIRA DE EMERGÊNCIA</span>' +
+    '<h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 32px; line-height: 1.05">O essencial, para quando você não puder falar.</h1>' +
+  '</div>' +
+  '<div style="padding: 18px 24px 0; display: flex; flex-direction: column">' + sos + '</div>' +
+
+  '<div style="padding: 20px 24px 0">' +
+    '<div style="background: #0E4D5A; color: #FFFFFF; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 16px; position: relative; transition: opacity 180ms ease; ' + (cart.ativa ? '' : 'opacity: 0.45') + '" aria-label="Prévia do cartão de emergência">' +
+      '<div style="display: flex; justify-content: space-between; align-items: center">' +
+        '<span style="display: flex; align-items: center; gap: 8px">' + logoSimbolo(22, '#FFFFFF') + '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.14em">EMERGÊNCIA</span></span>' +
+        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #C9D8DA">' + (cart.ativa ? 'ATIVA' : 'DESATIVADA') + '</span>' +
+      '</div>' +
+      '<div style="display: flex; justify-content: space-between; gap: 14px; align-items: flex-end">' +
+        '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: \'Gloock\', serif; font-size: 26px; line-height: 1.05">Marina Exemplo</span><span style="font-size: 12px; color: #C9D8DA">38 anos</span></span>' +
+        '<span style="flex-shrink: 0; width: 72px; height: 72px; background: #FFFFFF; border-radius: 8px; padding: 6px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px" role="img" aria-label="QR code de acesso rápido, demonstração">' +
+          cada(D.qrCarteira.split(''), function (b) { return '<span style="background: ' + (b === '1' ? '#13232A' : 'transparent') + '"></span>'; }) +
+        '</span>' +
+      '</div>' +
+      '<div style="display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.22)">' +
+        (vis.length
+          ? cada(vis, function (v) {
+              return '<div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 13px"><span style="color: #C9D8DA">' + v.label + '</span><span style="font-weight: 700; text-align: right">' + v.valor.split(' · ')[0] + '</span></div>';
+            })
+          : '<div style="padding: 10px 0; font-size: 13px; color: #C9D8DA">Nenhuma informação ligada.</div>') +
+      '</div>' +
+    '</div>' +
+  '</div>' +
+
+  '<div style="padding: 24px 24px 0; display: flex; flex-direction: column">' +
+    '<div class="sec" style="padding: 12px 0 4px; display: flex; justify-content: space-between"><span class="lbl">O QUE APARECE NO CARTÃO</span><span style="font-size: 12px; color: #52636B" aria-live="polite">' + vis.length + ' de ' + D.carteira.length + ' ligadas</span></div>' +
+    cada(D.carteira, function (d) {
+      var on = !!cart.on[d.k];
+      return '<div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #D7DFDE">' +
+        '<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 15px">' + d.label + '</span><span style="font-size: 13px">' + d.valor + '</span><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; color: #52636B">' + d.origem + '</span></span>' +
+        '<button type="button" class="switch" data-act="itemCarteira" data-arg="' + d.k + '" aria-pressed="' + on + '" aria-label="Mostrar ' + d.label + ' no cartão"><span></span></button>' +
+      '</div>';
+    }) +
+  '</div>' +
+
+  '<div style="padding: 20px 24px 0; display: flex; flex-direction: column; gap: 12px">' +
+    '<span style="font-size: 13px; line-height: 1.5; color: #52636B">Quem ler o QR vê só o que está ligado acima, nunca o seu histórico completo. O cartão não garante atendimento e não substitui avaliação profissional.</span>' +
+    '<button type="button" data-act="ativarCarteira" style="border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 700; ' + (cart.ativa ? 'background: #FFFFFF; color: #BE3329; border: 1px solid #BE3329' : 'background: #0E4D5A; color: #FFFFFF; border: 1px solid #0E4D5A') + '">' + (cart.ativa ? 'Desativar carteira' : 'Ativar carteira') + '</button>' +
+  '</div>' +
+
+  '<div style="margin-top: auto; padding: 20px 24px 24px; font-size: 12px; color: #BE3329; font-weight: 700">Em emergência, ligue 192.</div>' +
+'</div>';
+  };
+  ACOES.sos = function (arg) {
+    var antes = ui('/emergencia', { sos: 'idle' }).sos;
+    mudarUI('/emergencia', function (u) { u.sos = arg; });
+    // foco no primeiro botão do novo estado (confirmação ou alerta)
+    var alvo = arg === 'idle' ? viewEl.querySelector('[data-act="sos"][data-arg="confirm"]') : viewEl.querySelector('[data-act="sos"]');
+    if (alvo) alvo.focus();
+    if (arg === 'ativo') toast('Simulação: nenhuma ligação ou localização foi enviada');
+    if (arg === 'idle' && antes === 'ativo') toast('Alerta encerrado (simulado)');
+  };
+  ACOES.itemCarteira = function (k) { mudar(function (s) { s.carteira.on[k] = !s.carteira.on[k]; }); toast('Salvo'); };
+  ACOES.ativarCarteira = function () {
+    mudar(function (s) { s.carteira.ativa = !s.carteira.ativa; });
+    toast(S.carteira.ativa ? 'Carteira ativada' : 'Carteira desativada');
+  };
+
 
   /* @@TELAS_PROFISSIONAL@@ */
 
