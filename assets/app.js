@@ -410,7 +410,7 @@
     ]) +
     se(!login, '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Nome<input type="text" data-campo="nome" autocomplete="name" placeholder="' + (pro ? 'Dra. Helena Prado' : 'Seu nome') + '" aria-describedby="ent-nome-erro" style="' + campo + '"></label>' +
       '<span id="ent-nome-erro" role="alert" data-erro="nome" style="font-size: 13px; color: #BE3329; font-weight: 500; margin-top: -8px" hidden></span>') +
-    '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">E-mail<input type="email" autocomplete="email" ' + (login ? 'value="' + (pro ? 'helena@exemplo.com' : 'marina@exemplo.com') + '"' : 'placeholder="voce@email.com"') + ' style="' + campo + '"></label>' +
+    '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">E-mail<input type="email" autocomplete="email" ' + (login ? 'value="' + (pro ? 'helena.prado@email.com' : 'marina.duarte@email.com') + '"' : 'placeholder="voce@email.com"') + ' style="' + campo + '"></label>' +
     '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Senha<input type="password" autocomplete="' + (login ? 'current-password' : 'new-password') + '"' + (login ? ' value="caderno2026"' : '') + ' style="' + campo + '"></label>' +
     (login
       ? '<a href="' + (pro ? '#/pro' : '#/painel') + '" class="btn-primario" style="margin-top: 6px"' + (pro ? '' : ' data-act="explorarMarina"') + '>Entrar</a>'
@@ -1612,7 +1612,7 @@
     var cart = S.carteira;
     var vis = D.carteira.filter(function (d) { return cart.on[d.k]; });
 
-    var sos = sosBloco(u, { nome: 'João Exemplo', curto: 'João', ao: 'ao João', tel: '(11) 90000-0000' });
+    var sos = sosBloco(u, { nome: 'João Duarte', curto: 'João', ao: 'ao João', tel: '(11) 90000-0000' });
 
     return '' +
 '<div class="screen">' +
@@ -1630,7 +1630,7 @@
         '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #C9D8DA">' + (cart.ativa ? 'ATIVA' : 'DESATIVADA') + '</span>' +
       '</div>' +
       '<div style="display: flex; justify-content: space-between; gap: 14px; align-items: flex-end">' +
-        '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 26px; line-height: 1.05">Marina Exemplo</span><span style="font-size: 12px; color: #C9D8DA">38 anos</span></span>' +
+        '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 26px; line-height: 1.05">Marina Duarte</span><span style="font-size: 12px; color: #C9D8DA">38 anos</span></span>' +
         '<span style="flex-shrink: 0; width: 72px; height: 72px; background: #FFFFFF; border-radius: 8px; padding: 6px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px" role="img" aria-label="QR code de acesso rápido">' +
           cada(D.qrCarteira.split(''), function (b) { return '<span style="background: ' + (b === '1' ? '#13232A' : 'transparent') + '"></span>'; }) +
         '</span>' +
@@ -1893,7 +1893,7 @@
   TELAS.proConsulta = function () {
     var u = ui('/pro/consulta', { token: D.token, erro: '' });
     var an = S.anotacao;
-    var titulo = '<div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">CONSULTA · 18 DEZ 2026 · 16H</span><h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 44px; line-height: 1.05">Retorno · Marina Exemplo</h1></div>';
+    var titulo = '<div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">CONSULTA · 18 DEZ 2026 · 16H</span><h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 44px; line-height: 1.05">Retorno · Marina Duarte</h1></div>';
 
     var formVinculo = '<div class="revela" style="display: flex; flex-wrap: wrap; gap: 32px; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 24px; padding: 32px">' +
       '<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 30px; line-height: 1.1">Vincule a consulta ao Open Health da paciente.</h2><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #52636B">Leia o QR code no celular da paciente ou digite o token que ela mostrar. Você verá só o que ela liberou, pelo tempo que ela escolheu.</p></div>' +
@@ -1911,7 +1911,7 @@
           ? '<div role="status" style="display: flex; flex-direction: column; gap: 10px; background: #EEF2F1; border: 1px solid #D7DFDE; border-radius: 24px; padding: 28px 32px">' +
               '<span class="lbl">ACESSO INDISPONÍVEL</span>' +
               '<h2 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 30px; line-height: 1.1">Acesso revogado pela paciente</h2>' +
-              '<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #52636B; max-width: 640px">Marina Exemplo encerrou o compartilhamento. Exames, parecer, perguntas e dados desta consulta não ficam mais visíveis para você. Suas anotações já sincronizadas continuam no histórico dela.</p>' +
+              '<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #52636B; max-width: 640px">Marina Duarte encerrou o compartilhamento. Exames, parecer, perguntas e dados desta consulta não ficam mais visíveis para você. Suas anotações já sincronizadas continuam no histórico dela.</p>' +
               (u.novoToken ? '' : '<button type="button" data-act="novoTokenPro" style="align-self: flex-start; margin-top: 6px; border: 1px solid #0E4D5A; background: #FFFFFF; color: #0E4D5A; border-radius: 999px; padding: 12px 20px; font-family: inherit; font-size: 15px; font-weight: 600">Vincular com novo token</button>') +
             '</div>' + se(u.novoToken, formVinculo)
           : formVinculo));
@@ -2027,7 +2027,7 @@
   '</div>' +
   '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 40px">' +
     bloco('01 · DADOS PROFISSIONAIS', proKv('Nome', 'Helena Prado') + proKv('Tipo de profissional', 'Médica') + proKv('Especialidade', 'Endocrinologia') + proKv('Registro', 'CRM 000000-SP')) +
-    bloco('02 · CONTATO', proKv('E-mail', 'helena@exemplo.com') + proKv('Telefone', '(11) 90000-0001') +
+    bloco('02 · CONTATO', proKv('E-mail', 'helena.prado@email.com') + proKv('Telefone', '(11) 90000-0001') +
       (agendas.length ? proKv('Agenda sincronizada', agendas.join(' · ')) : '<div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Agenda sincronizada</span><a href="#/pro" style="font-weight: 500; text-align: right">Nenhuma · sincronizar</a></div>')) +
   '</div>' +
   proSec('03 · LOCAIS DE ATENDIMENTO', '<a href="#novo-local" data-toast="Em breve" style="font-size: 14px; font-weight: 600; text-decoration: none">+ Adicionar local</a>') +

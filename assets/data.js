@@ -7,18 +7,18 @@ window.OH_DATA = {
   hoje: { curto: 'QUINTA, 18 DE DEZEMBRO' },
 
   paciente: {
-    nome: 'Marina Exemplo',
+    nome: 'Marina Duarte',
     primeiroNome: 'Marina',
-    iniciais: 'ME',
+    iniciais: 'MD',
     idade: '38 anos',
     nascimento: '14/05/1988',
-    email: 'marina@exemplo.com',
+    email: 'marina.duarte@email.com',
     telefone: '(11) 90000-1234',
     endereco: 'Rua dos Ipês, 45 · São Paulo, SP',
     peso: '68 kg',
     altura: '1,65 m',
     sangue: 'O+',
-    contato: { nome: 'João Exemplo', relacao: 'irmão', telefone: '(11) 90000-0000' }
+    contato: { nome: 'João Duarte', relacao: 'irmão', telefone: '(11) 90000-0000' }
   },
 
   medica: {
@@ -116,7 +116,7 @@ window.OH_DATA = {
     { k: 'med', label: 'Medicamento contínuo', valor: 'Levotiroxina 75 mcg', origem: 'RECEITA 18/12 · DRA. HELENA PRADO' },
     { k: 'cond', label: 'Condição', valor: 'Hipotireoidismo', origem: 'CONSULTA 15/03 · CLÍNICA GERAL' },
     { k: 'sang', label: 'Tipo sanguíneo', valor: 'O+', origem: 'DECLARADO POR VOCÊ' },
-    { k: 'cont', label: 'Contato de emergência', valor: 'João Exemplo · (11) 90000-0000', origem: 'DECLARADO POR VOCÊ' },
+    { k: 'cont', label: 'Contato de emergência', valor: 'João Duarte · (11) 90000-0000', origem: 'DECLARADO POR VOCÊ' },
     { k: 'end', label: 'Endereço', valor: 'Rua dos Ipês, 45 · São Paulo', origem: 'CADASTRO' }
   ],
 
@@ -192,7 +192,7 @@ window.OH_DATA = {
     { hora: '08h30', nome: 'Paulo Siqueira', motivo: 'Primeira consulta', tipo: 'PARTICULAR' },
     { hora: '10h00', nome: 'Ana Ribeiro', motivo: 'Retorno · resultados', tipo: 'CONVÊNIO' },
     { hora: '14h00', nome: 'Teleconsulta · Carlos Mendes', motivo: 'Acompanhamento', tipo: 'REMOTO' },
-    { hora: '16h00', nome: 'Marina Exemplo', motivo: 'Retorno · hipotireoidismo', tipo: 'CONVÊNIO', marina: true },
+    { hora: '16h00', nome: 'Marina Duarte', motivo: 'Retorno · hipotireoidismo', tipo: 'CONVÊNIO', marina: true },
     { hora: '17h30', nome: 'Júlia Campos', motivo: 'Primeira consulta', tipo: 'PARTICULAR' }
   ],
   proximosDias: [
@@ -201,7 +201,7 @@ window.OH_DATA = {
     { dia: 'TER 23', n: '4', sub: 'consultas · Clínica Aurora' }
   ],
   examesAndamento: [
-    { nome: 'Marina Exemplo', exame: 'TSH e T4 livre', status: 'Aguardando coleta · pedido 18/12', cor: '#8F5C00', marina: true },
+    { nome: 'Marina Duarte', exame: 'TSH e T4 livre', status: 'Aguardando coleta · pedido 18/12', cor: '#8F5C00', marina: true },
     { nome: 'Ana Ribeiro', exame: 'Hemograma completo', status: 'Resultado novo · revisar', cor: '#BE3329' },
     { nome: 'Carlos Mendes', exame: 'Ultrassom de tireoide', status: 'Laudo anexado · revisar', cor: '#BE3329' },
     { nome: 'Paulo Siqueira', exame: 'Glicemia em jejum', status: 'Aguardando coleta', cor: '#8F5C00' }
