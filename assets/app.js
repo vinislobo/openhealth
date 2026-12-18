@@ -235,15 +235,16 @@
   TELAS.landing = function () {
     var u = ui('/', { papel: 'paciente' });
     var pro = u.papel === 'pro';
+    var menu = !!u.menu;   // menu do topo no celular
     function papelBtn(id, rotulo) {
       var on = u.papel === id;
       return '<button type="button" data-act="papelLanding" data-arg="' + id + '" aria-pressed="' + on + '" style="flex: 1; border: none; background: ' + (on ? '#0E4D5A' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#13232A') + '; border-radius: 999px; padding: 11px; font-family: inherit; font-size: 14px; font-weight: ' + (on ? '700' : '500') + '; transition: background-color 180ms ease, color 180ms ease">' + rotulo + '</button>';
     }
     function passo(n, titulo, texto, destaque) {
-      return '<div style="display: flex; flex-direction: column; gap: 14px">' +
+      return '<li class="lp-passo" style="display: flex; flex-direction: column; gap: 14px">' +
         '<span style="width: 48px; height: 48px; border-radius: 999px; background: ' + (destaque ? '#F26A4B' : '#F6F7F4') + '; border: 2px solid ' + (destaque ? '#F26A4B' : '#0E4D5A') + '; display: flex; align-items: center; justify-content: center; font-family: var(--f-ui); font-size: 14px; font-weight: 500; color: #13232A">' + n + '</span>' +
         '<h3 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 26px">' + titulo + '</h3>' +
-        '<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #52636B">' + texto + '</p></div>';
+        '<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #52636B">' + texto + '</p></li>';
     }
     function recurso(letra, titulo, texto) {
       return '<div style="border-top: 1px solid #D7DFDE; padding: 22px 0; display: flex; gap: 20px"><span style="font-family: var(--f-ui); font-size: 12px; color: #52636B; padding-top: 6px">' + letra + '</span><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 24px">' + titulo + '</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #52636B">' + texto + '</p></div></div>';
@@ -257,31 +258,32 @@
     return '' +
 '<div style="background: #F6F7F4; color: #13232A; font-family: var(--f-ui)">' +
   '<div style="background: #0E4D5A; color: #FFFFFF">' +
-    '<div style="max-width: 1240px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.18)">' +
+    '<header class="lp-topo" style="max-width: 1240px; margin: 0 auto; padding: 20px var(--lp-x); display: flex; flex-wrap: wrap; gap: 16px 20px; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.18)">' +
       '<a href="#topo" style="display: flex; align-items: center; text-decoration: none">' + logo({ tema: 'escuro', simbolo: 36, nome: 26, rotulo: 'Open Health, início' }) + '</a>' +
-      '<nav aria-label="Seções" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 15px">' +
+      '<button type="button" class="lp-menu-btn" data-act="menuLanding" aria-expanded="' + menu + '" aria-controls="lp-nav">' + (menu ? 'Fechar' : 'Menu') + '</button>' +
+      '<nav id="lp-nav" class="lp-nav' + (menu ? ' aberto' : '') + '" aria-label="Seções">' +
         '<a href="#como" style="color: #C9D8DA; text-decoration: none">Como funciona</a>' +
         '<a href="#recursos" style="color: #C9D8DA; text-decoration: none">Recursos</a>' +
         '<a href="#profissionais" style="color: #C9D8DA; text-decoration: none">Para profissionais</a>' +
         '<a href="#/entrar" style="color: #FFFFFF; text-decoration: none; font-weight: 500">Entrar</a>' +
-        '<a href="#cadastro" style="background: #FFFFFF; color: #0E4D5A; text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 999px">Criar conta</a>' +
+        '<a href="#cadastro" class="lp-nav-cta" style="background: #FFFFFF; color: #0E4D5A; text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 999px">Criar conta</a>' +
       '</nav>' +
-    '</div>' +
-    '<div id="topo" style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">' +
-      '<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 28px">' +
+    '</header>' +
+    '<div id="topo" style="max-width: 1240px; margin: 0 auto; padding: var(--lp-topo) var(--lp-x) 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">' +
+      '<div style="flex: 1 1 min(520px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 28px">' +
         '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #C9D8DA">SEU REGISTRO PESSOAL DE SAÚDE</span>' +
-        '<h1 style="margin: 0; font-family: var(--f-titulo); font-weight: 600; font-size: clamp(44px, 6vw, 80px); line-height: 1.0; letter-spacing: -0.015em">Toda a sua história de saúde, num caderno que é só seu.</h1>' +
+        '<h1 style="margin: 0; font-family: var(--f-titulo); font-weight: 600; font-size: clamp(38px, 10.5vw, 80px); line-height: 1.0; letter-spacing: -0.025em; overflow-wrap: break-word">Toda a sua história de saúde, num caderno que é só seu.</h1>' +
         '<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #C9D8DA; max-width: 520px">Receita, exame e consulta num lugar só. Você chega preparado na próxima consulta e decide quem vê o quê, por quanto tempo.</p>' +
-        '<div style="display: flex; flex-wrap: wrap; gap: 14px">' +
+        '<div class="lp-ctas" style="display: flex; flex-wrap: wrap; gap: 14px">' +
           '<a href="#cadastro" data-act="landingPapel" data-arg="paciente" style="background: #F26A4B; color: #13232A; text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 28px; border-radius: 999px">Criar minha conta grátis</a>' +
           '<a href="#profissionais" style="color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 16px; padding: 15px 26px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.45)">Sou profissional de saúde</a>' +
         '</div>' +
       '</div>' +
-      '<div style="flex: 1 1 420px; aspect-ratio: 4 / 5; max-height: 560px; background: #13414B; border: 1px dashed rgba(255,255,255,0.35); color: #C9D8DA; display: flex; align-items: center; justify-content: center; font-size: 14px">Banner principal · imagem do produto</div>' +
+      '<div class="lp-banner" style="flex: 1 1 min(420px, 100%); aspect-ratio: 4 / 5; max-height: 560px; background: #13414B; border: 1px dashed rgba(255,255,255,0.35); color: #C9D8DA; display: flex; align-items: center; justify-content: center; font-size: 14px">Banner principal · imagem do produto</div>' +
     '</div>' +
   '</div>' +
 
-  '<div style="max-width: 1240px; margin: 0 auto; padding: 72px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 40px">' +
+  '<div style="max-width: 1240px; margin: 0 auto; padding: var(--lp-y) var(--lp-x); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 40px">' +
     numero('76%', 'guardam exames em arquivos soltos, pastas ou acabam perdendo.') +
     numero('42%', 'de quem guarda assim já precisou refazer um exame.') +
     numero('4 de 5', 'profissionais ouvidos recebem pacientes sem os exames essenciais.') +
@@ -289,24 +291,24 @@
   '</div>' +
 
   '<div id="como" style="background: #FFFFFF; border-top: 1px solid #D7DFDE; border-bottom: 1px solid #D7DFDE">' +
-    '<div style="max-width: 1240px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 48px">' +
+    '<div style="max-width: 1240px; margin: 0 auto; padding: var(--lp-y) var(--lp-x); display: flex; flex-direction: column; gap: 48px">' +
       '<div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">' +
         '<h2 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: clamp(36px, 4vw, 52px); line-height: 1.05; max-width: 640px">Do papel solto ao histórico que se explica sozinho.</h2>' +
         '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">01 · COMO FUNCIONA</span>' +
       '</div>' +
       '<div style="position: relative">' +
-        '<div style="position: absolute; left: 0; right: 0; top: 23px; height: 2px; background: #0E4D5A" aria-hidden="true"></div>' +
-        '<div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">' +
+        '<div class="lp-fio" style="position: absolute; left: 0; right: 0; top: 23px; height: 2px; background: #0E4D5A" aria-hidden="true"></div>' +
+        '<ol class="lp-passos" style="position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">' +
           passo(1, 'Reúna', 'Tire uma foto da receita ou do pedido. A gente sugere os dados, você confere.') +
           passo(2, 'Organize', 'Consultas e exames viram uma linha do tempo, com a evolução de cada exame em gráfico.') +
           passo(3, 'Prepare', 'Seu acompanhante inteligente sugere as perguntas certas para levar ao médico.') +
           passo(4, 'Compartilhe com seu médico', 'Um QR code libera o que você escolheu para o seu médico. Quando quiser, você revoga.', true) +
-        '</div>' +
+        '</ol>' +
       '</div>' +
     '</div>' +
   '</div>' +
 
-  '<div id="recursos" style="max-width: 1240px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 40px">' +
+  '<div id="recursos" style="max-width: 1240px; margin: 0 auto; padding: var(--lp-y) var(--lp-x); display: flex; flex-direction: column; gap: 40px">' +
     '<div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">' +
       '<h2 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: clamp(36px, 4vw, 52px); line-height: 1.05; max-width: 640px">Tudo o que a sua saúde precisa lembrar.</h2>' +
       '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">02 · RECURSOS</span>' +
@@ -321,9 +323,9 @@
     '</div>' +
   '</div>' +
 
-  '<div id="profissionais" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">' +
-    '<div style="flex: 1 1 460px; aspect-ratio: 16 / 10; background: #E7ECEA; border: 1px dashed #7D8E92; color: #52636B; display: flex; align-items: center; justify-content: center; font-size: 14px">Banner · área do profissional</div>' +
-    '<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 18px">' +
+  '<div id="profissionais" style="max-width: 1240px; margin: 0 auto; padding: 0 var(--lp-x) var(--lp-y); display: flex; flex-wrap: wrap; gap: 48px; align-items: center">' +
+    '<div style="flex: 1 1 min(460px, 100%); aspect-ratio: 16 / 10; background: #E7ECEA; border: 1px dashed #7D8E92; color: #52636B; display: flex; align-items: center; justify-content: center; font-size: 14px">Banner · área do profissional</div>' +
+    '<div style="flex: 1 1 min(380px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 18px">' +
       '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">03 · PARA PROFISSIONAIS</span>' +
       '<h2 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.08">Menos tempo reconstruindo histórico. Mais tempo de consulta.</h2>' +
       '<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #52636B">Agenda do dia, pacientes com exames em andamento e um painel financeiro enxuto. O paciente compartilha, você lê com origem e data de cada informação.</p>' +
@@ -332,19 +334,19 @@
   '</div>' +
 
   '<div style="border-top: 1px solid #D7DFDE; border-bottom: 1px solid #D7DFDE">' +
-    '<div style="max-width: 1240px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">' +
+    '<div style="max-width: 1240px; margin: 0 auto; padding: 36px var(--lp-x); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">' +
       '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">PARCEIROS</span>' +
-      '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 20px; flex: 1 1 640px">' + parceiro + parceiro + parceiro + parceiro + parceiro + '</div>' +
+      '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 20px; flex: 1 1 min(640px, 100%)">' + parceiro + parceiro + parceiro + parceiro + parceiro + '</div>' +
     '</div>' +
   '</div>' +
 
-  '<div id="cadastro" style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 56px">' +
-    '<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px">' +
+  '<div id="cadastro" style="max-width: 1240px; margin: 0 auto; padding: var(--lp-y) var(--lp-x); display: flex; flex-wrap: wrap; gap: 56px">' +
+    '<div style="flex: 1 1 min(420px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 18px">' +
       '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">04 · COMECE AGORA</span>' +
       '<h2 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: clamp(36px, 4vw, 56px); line-height: 1.02">Abra o seu caderno. Leva um minuto.</h2>' +
       '<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #52636B; max-width: 440px">Seus dados são seus. Nada é compartilhado sem a sua escolha, e você pode revogar qualquer acesso.</p>' +
     '</div>' +
-    '<form aria-label="Criar conta" style="flex: 1 1 min(420px, 100%); background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 18px">' +
+    '<form aria-label="Criar conta" style="flex: 1 1 min(420px, 100%); background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 24px; padding: var(--lp-form); display: flex; flex-direction: column; gap: 18px">' +
       '<div style="display: flex; gap: 8px; background: #F6F7F4; border-radius: 999px; padding: 4px" role="group" aria-label="Tipo de conta">' +
         papelBtn('paciente', 'Sou paciente') + papelBtn('pro', 'Sou profissional') +
       '</div>' +
@@ -352,21 +354,25 @@
       '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">E-mail<input type="email" autocomplete="off" value="' + (pro ? 'helena@exemplo.com' : 'marina@exemplo.com') + '" style="' + campo + '"></label>' +
       '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Senha<input type="password" autocomplete="off" value="caderno2026" aria-describedby="senha-dica" style="' + campo + '"><span id="senha-dica" style="font-size: 13px; font-weight: 400; color: #52636B">Mínimo de 8 caracteres.</span></label>' +
       '<a href="' + (pro ? '#/pro' : '#/painel') + '" class="btn-primario">Criar minha conta</a>' +
-      '<span style="font-size: 13px; line-height: 1.5; color: #52636B; border-top: 1px solid #D7DFDE; padding-top: 14px">Seus dados são seus. Nada é compartilhado sem a sua escolha.</span>' +
+      '<span style="font-size: 13px; line-height: 1.5; color: #52636B; border-top: 1px solid #D7DFDE; padding-top: 14px">Ao criar a conta, você aceita os <a href="#termos">Termos de uso</a> e a <a href="#privacidade">Política de privacidade</a>.</span>' +
     '</form>' +
   '</div>' +
 
   '<footer style="background: #13232A; color: #C9D8DA">' +
-    '<div style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 88px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; font-size: 13px; line-height: 1.5">' +
+    '<div style="max-width: 1240px; margin: 0 auto; padding: 40px var(--lp-x) 96px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; font-size: 13px; line-height: 1.5">' +
       logo({ tema: 'escuro', simbolo: 32, nome: 22, rotulo: 'Open Health' }) +
       '<span style="max-width: 620px">Open Health é um registro pessoal de saúde. Não é prontuário oficial, não faz diagnóstico e não substitui orientação profissional. Em emergência, ligue 192.</span>' +
     '</div>' +
   '</footer>' +
 '</div>';
   };
+  ACOES.menuLanding = function () {
+    mudarUI('/', function (u) { u.menu = !u.menu; });
+    var b = viewEl.querySelector('[data-act="menuLanding"]'); if (b) b.focus();
+  };
   ACOES.papelLanding = function (arg) { mudarUI('/', function (u) { u.papel = arg; }); };
   ACOES.landingPapel = function (arg) {
-    ui('/', { papel: 'paciente' }).papel = arg;
+    var u = ui('/', { papel: 'paciente' }); u.papel = arg; u.menu = false;
     render(false);
     rolarPara('cadastro');
   };
@@ -1796,6 +1802,7 @@
         e.preventDefault();
         var id = href.slice(1);
         if (a.hasAttribute('data-skip')) { viewEl.focus(); return; }
+        if (a.closest('.lp-nav.aberto')) { ui('/').menu = false; render(false); }
         if (!rolarPara(id)) toast(a.getAttribute('data-toast') || 'Em breve');
       }
     }

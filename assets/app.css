@@ -215,6 +215,48 @@ button.btn-primario:hover:not(:disabled) { background: #0B3F4A; }
 }
 
 
+/* --------------------------------------------------------------------------
+   Landing (site): margens e quebras responsivas
+   -------------------------------------------------------------------------- */
+:root { --lp-x: 32px; --lp-y: 80px; --lp-topo: 72px; --lp-form: 32px; }
+.lp-nav { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 15px; }
+.lp-menu-btn { display: none; }
+@media (max-width: 899px) {
+  :root { --lp-x: 24px; --lp-y: 64px; --lp-topo: 48px; --lp-form: 24px; }
+  .lp-menu-btn {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 999px; background: transparent;
+    color: #FFFFFF; font-size: 15px; font-weight: 600;
+  }
+  .lp-nav { display: none; }
+  .lp-nav.aberto {
+    display: flex; flex-direction: column; align-items: stretch; gap: 0; flex-basis: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.18); padding-top: 8px;
+  }
+  .lp-nav.aberto a { padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); font-size: 17px; }
+  .lp-nav.aberto a.lp-nav-cta { margin-top: 16px; border-bottom: none; text-align: center; padding: 14px 22px !important; }
+  /* "Como funciona" vertical: o fio passa pelos números */
+  .lp-fio { display: none; }
+  .lp-passos { grid-template-columns: 1fr !important; gap: 28px !important; }
+  .lp-passo {
+    position: relative; display: grid !important; grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 16px; row-gap: 6px !important;
+  }
+  .lp-passo > span { grid-row: 1 / span 2; position: relative; z-index: 1; }
+  .lp-passo > h3, .lp-passo > p { grid-column: 2; }
+  .lp-passo > h3 { font-size: 23px !important; padding-top: 9px; }
+  .lp-passo:not(:last-child)::before {
+    content: ''; position: absolute; left: 23px; top: 48px; bottom: -28px; width: 2px; background: var(--petroleo);
+  }
+}
+@media (max-width: 599px) {
+  :root { --lp-x: 20px; --lp-y: 56px; --lp-topo: 40px; --lp-form: 20px; }
+  /* botões do hero em largura total */
+  .lp-ctas { flex-direction: column; }
+  .lp-ctas a { width: 100%; text-align: center; }
+  .lp-banner { aspect-ratio: 4 / 3 !important; }
+}
+
 /* Página do profissional: em telas estreitas o menu vira faixa no topo */
 .pro-root { min-height: 100vh; }
 @media (max-width: 699px) {
