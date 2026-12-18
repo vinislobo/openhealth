@@ -12,3 +12,4 @@ Decisões D01–D16 estão no Product Plan v0.2 (`docs/`). Novas decisões a par
 | D22 | 2026-12-18 | Médico vinculado lê e anota; nunca edita o histórico | 0 | Fundador |
 | D23 | 2026-12-18 | IA (conselheiro, transcrição, receita) simulada com roteiro, sem envio externo | 0 | Fundador |
 | D24 | 2026-12-18 | Login, agendas e notificações simulados | 0 | Proposta — pendente gate de escopo |
+| D25 | 2026-12-18 | Carteira de emergência entra no escopo (tela 15, funcional) | 0 | Fundador |

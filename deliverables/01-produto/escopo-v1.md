@@ -13,6 +13,7 @@
 | D22 | Médico vinculado por QR/token **lê e anota**; anotações sincronizam para o paciente; o médico nunca edita o histórico | RB05 (parcial) |
 | D23 | Conselheiro de IA, transcrição e leitura de receita são **simulados com roteiro**, sem enviar nenhum dado a serviço externo | D07 (parcial) |
 | D24 | Login/cadastro e integrações (Google Agenda, Outlook, notificações) simulados, sem autenticação real | D16 (parcial) |
+| D25 | Carteira de emergência entra no escopo como tela funcional (base: RF09 e H6 do plano v0.2) | Decisão do plano v0.2 de deixar a carteira fora |
 
 ## 2. Narrativa da demo (jornada principal, funcional)
 
@@ -47,6 +48,7 @@ F = funcional (formulário, estado e lógica) · N = navegável (dados fictício
 | 12 | Consulta (profissional) | F | Vincular paciente por QR/token, mesmos campos da consulta, ler e anotar |
 | 13 | Perfil do profissional | N | Nome, foto, especialidade, tipo, registro (CRM, CRF…), vários locais de trabalho com tipo (clínica, hospital, remoto) |
 | 14 | Painel financeiro | N | Faturamento do mês, particular × convênio, a receber, 1 gráfico |
+| 15 | Carteira de emergência | F | Paciente escolhe o que entra (alergias, medicamentos contínuos, condições, tipo sanguíneo, contato de emergência), revisa data e origem de cada item, vê a prévia do cartão e o QR de acesso rápido, e pode desativar |
 
 **Campos da consulta:** especialidade (lista), tipo de profissional (lista), nome do profissional, registro (opcional), clínica/hospital, endereço, data, informações adicionais.
 
@@ -56,19 +58,20 @@ F = funcional (formulário, estado e lógica) · N = navegável (dados fictício
   - **Depois da consulta:** ajuda a entender as orientações registradas e aponta o que ficou sem resposta, para o paciente levar ao médico.
   - **Limites:** não diagnostica, não altera dose e não interpreta exame como normal ou anormal. Quando o paciente traz uma dúvida clínica, o conselheiro a transforma em pergunta para o médico. Em sinais de urgência, orienta procurar atendimento ou ligar para o 192. Exibe sempre o aviso "não substitui orientação profissional".
 - **IA de receita/transcrição:** tudo o que ela preenche fica como "sugerido" até o paciente confirmar. Nenhuma informação extraída vira dado verificado sem revisão (mantém RB06).
+- **Carteira de emergência:** mostra só os campos escolhidos pelo paciente, nunca o histórico completo. Cada item tem data da última atualização e origem. Não afirma adequação clínica nem garante atendimento.
 - **Gravação:** pede o consentimento das duas partes antes de gravar; na demo, o áudio não é capturado de verdade.
 - **Selo "Demo · dados fictícios"** em todas as telas. "Não informado" nunca aparece como se fosse ausência de condição (RB07).
 - Sem fotos de pessoas reais e sem marcas reais nos parceiros.
 
 ## 5. Fora do escopo (Won't)
-Autenticação real, IA real, upload ou armazenamento real, integração real com agendas e prestadores, prescrição, diagnóstico, pagamentos, carteira de emergência.
+Autenticação real, IA real, upload ou armazenamento real, integração real com agendas e prestadores, prescrição, diagnóstico, pagamentos.
 
 ## 6. Revisão cruzada
 
 **Eng:**
 - Viável em 1 dia como SPA estática com rotas por hash e estado em localStorage, com botão de reset.
 - Gráficos em SVG próprio, sem lib externa pesada. QR code gerado localmente.
-- **Maior risco é o volume:** 14 telas. Se faltar tempo, as telas 10, 13 e 14 continuam navegáveis com o mínimo.
+- **Maior risco é o volume:** 15 telas. Se faltar tempo, as telas 10, 13 e 14 continuam navegáveis com o mínimo. A carteira (15) reaproveita os dados do perfil (10), então o perfil precisa ter os dados mínimos preenchidos.
 
 **Designer:**
 - Nubank e Wise entram como referência de **atitude**: clareza, tom casual, interface limpa e confiante, linguagem jovem. Não vamos copiar cor, tipografia nem elementos de marca deles.
