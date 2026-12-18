@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Open Health — dados fictícios da demo
+   Caso: Marina Exemplo (paciente) e Dra. Helena Prado (endocrinologista).
+   Nenhum dado é real. Nada aqui é enviado para fora do navegador.
+   ========================================================================== */
+window.OH_DATA = {
+  hoje: { curto: 'QUINTA, 18 DE DEZEMBRO' },
+
+  paciente: {
+    nome: 'Marina Exemplo',
+    primeiroNome: 'Marina',
+    iniciais: 'ME',
+    idade: '38 anos',
+    nascimento: '14/05/1988',
+    email: 'marina@exemplo.com',
+    telefone: '(11) 90000-1234',
+    endereco: 'Rua dos Ipês, 45 · São Paulo, SP',
+    peso: '68 kg',
+    altura: '1,65 m',
+    sangue: 'O+',
+    contato: { nome: 'João Exemplo', relacao: 'irmão', telefone: '(11) 90000-0000' }
+  },
+
+  medica: {
+    nome: 'Dra. Helena Prado',
+    primeiroNome: 'Dra. Helena',
+    iniciais: 'HP',
+    especialidade: 'Endocrinologia',
+    registro: 'CRM 000000-SP (fictício)',
+    clinica: 'Clínica Aurora',
+    endereco: 'Rua das Acácias, 120 · São Paulo'
+  },
+
+  /* Token e QR do vínculo (simulados) */
+  token: 'OH-7K2-94Q',
+  qrConsulta: '1110101110110110101001011111010000101101110110011010011010111011',
+  qrCarteira: '111011101001100110011101100101110111',
+
+  /* Painel: aba Consultas / Exames */
+  painelConsultas: [
+    { data: '12/11', esp: 'Endocrinologia', prof: 'Dra. Helena Prado · Clínica Aurora' },
+    { data: '28/10', esp: 'Nutrição', prof: 'Lucas Andrade · Espaço Vital' },
+    { data: '15/08', esp: 'Clínica geral', prof: 'Dr. Rafael Moura · Centro Médico Lago' }
+  ],
+  painelExames: [
+    { data: '12/11', nome: 'TSH', valor: '2,8 mUI/L' },
+    { data: '12/11', nome: 'T4 livre', valor: '1,2 ng/dL' },
+    { data: '03/09', nome: 'Hemograma', valor: 'laudo' },
+    { data: '20/08', nome: 'Ultrassom de tireoide', valor: 'laudo' }
+  ],
+
+  /* Histórico */
+  historicoConsultas: [
+    { dia: '18', mes: 'DEZ', esp: 'Endocrinologia · retorno', prof: 'Dra. Helena Prado · Clínica Aurora', extra: 'Hoje', atual: true },
+    { dia: '12', mes: 'NOV', esp: 'Endocrinologia', prof: 'Dra. Helena Prado · Clínica Aurora', extra: '2 pedidos de exame' },
+    { dia: '28', mes: 'OUT', esp: 'Nutrição', prof: 'Lucas Andrade · Espaço Vital', extra: '' },
+    { dia: '10', mes: 'JUN', esp: 'Endocrinologia', prof: 'Dra. Helena Prado · Clínica Aurora', extra: '1 receita' },
+    { dia: '15', mes: 'MAR', esp: 'Clínica geral', prof: 'Dr. Rafael Moura · Centro Médico Lago', extra: 'Encaminhamento para endocrinologia' },
+    { dia: '02', mes: 'FEV', esp: 'Fisioterapia', prof: 'Bianca Reis · Movimento Fisio', extra: '' }
+  ],
+  historicoExames: [
+    { data: '12/11', nome: 'TSH e T4 livre', lab: 'Laboratório Horizonte', tipo: 'LAB' },
+    { data: '22/09', nome: 'TSH', lab: 'Laboratório Horizonte', tipo: 'LAB' },
+    { data: '03/09', nome: 'Hemograma', lab: 'Laboratório Horizonte', tipo: 'LAB' },
+    { data: '20/08', nome: 'Ultrassom de tireoide', lab: 'Centro Médico Lago', tipo: 'IMAGEM' },
+    { data: '06/06', nome: 'TSH', lab: 'Laboratório Horizonte', tipo: 'LAB' }
+  ],
+
+  /* Detalhe do exame: TSH (4 medições) */
+  tsh: [
+    { mes: 'MAR', longo: 'MARÇO/2026', v: '6,8', x: 30, y: 50, arq: '2026-03' },
+    { mes: 'JUN', longo: 'JUNHO/2026', v: '4,9', x: 130, y: 97, arq: '2026-06' },
+    { mes: 'SET', longo: 'SETEMBRO/2026', v: '3,6', x: 230, y: 130, arq: '2026-09' },
+    { mes: 'NOV', longo: 'NOVEMBRO/2026', v: '2,8', x: 316, y: 150, arq: '2026-11' }
+  ],
+
+  /* Revisão da leitura simulada da receita */
+  camposLidos: [
+    { label: 'Especialidade', valor: 'Endocrinologia' },
+    { label: 'Tipo de profissional', valor: 'Médica' },
+    { label: 'Profissional', valor: 'Dra. Helena Prado' },
+    { label: 'Registro', valor: 'CRM 000000-SP (fictício)' },
+    { label: 'Clínica', valor: 'Clínica Aurora' },
+    { label: 'Endereço', valor: 'Rua das Acácias, 120 · São Paulo' }
+  ],
+  itensLidos: [
+    { k: 'par', tipo: 'PARECER MÉDICO', nome: 'Paciente com ganho de peso repentino, queda de cabelo e fadiga intensa.', destino: 'Fica registrado no detalhe da consulta' },
+    { k: 'ex', tipo: 'PEDIDO DE EXAME', nome: 'TSH e T4 livre', destino: 'Vai para Exames · coleta em ~8 semanas' },
+    { k: 'enc', tipo: 'ENCAMINHAMENTO', nome: 'Nutrição', destino: 'Cria uma nova consulta para agendar' },
+    { k: 'med', tipo: 'MEDICAÇÃO', nome: 'Levotiroxina 75 mcg · manter', destino: 'Atualiza seu tratamento atual' }
+  ],
+
+  /* Acompanhante: perguntas roteirizadas */
+  perguntas: [
+    { base: 'POR CAUSA DO PARECER', texto: 'O ganho de peso, a queda de cabelo e a fadiga podem ter a ver com a tireoide, ou vale investigar outra coisa?' },
+    { base: 'POR CAUSA DOS SEUS 4 RESULTADOS', texto: 'Meu TSH caiu de 6,8 para 2,8. Em que faixa a senhora quer que ele fique para mim?' },
+    { base: 'POR CAUSA DA RECEITA', texto: 'Posso tomar a levotiroxina junto com café ou outros remédios?' },
+    { base: 'PARA O PRÓXIMO PASSO', texto: 'Quando repito o exame, e o que devo observar até lá?' }
+  ],
+  perguntaDose: 'Com o cansaço que ainda sinto, faz sentido ajustar a dose?',
+
+  /* Anotação de exemplo que a médica escreve na demo */
+  anotacaoPadrao: 'Manter a dose atual. Repetir TSH e T4 livre em 8 semanas. Agendar a nutrição antes do próximo retorno.',
+
+  /* Carteira de emergência */
+  carteira: [
+    { k: 'al', label: 'Alergias', valor: 'Dipirona, camarão', origem: 'DECLARADO POR VOCÊ · ATUALIZADO 02/2026' },
+    { k: 'med', label: 'Medicamento contínuo', valor: 'Levotiroxina 75 mcg', origem: 'RECEITA 18/12 · DRA. HELENA PRADO' },
+    { k: 'cond', label: 'Condição', valor: 'Hipotireoidismo', origem: 'CONSULTA 15/03 · CLÍNICA GERAL' },
+    { k: 'sang', label: 'Tipo sanguíneo', valor: 'O+', origem: 'DECLARADO POR VOCÊ' },
+    { k: 'cont', label: 'Contato de emergência', valor: 'João Exemplo · (11) 90000-0000', origem: 'DECLARADO POR VOCÊ' },
+    { k: 'end', label: 'Endereço', valor: 'Rua dos Ipês, 45 · São Paulo', origem: 'CADASTRO' }
+  ],
+
+  /* Profissional: agenda do dia */
+  agendaHoje: [
+    { hora: '08h30', nome: 'Paulo Fictício', motivo: 'Primeira consulta', tipo: 'PARTICULAR' },
+    { hora: '10h00', nome: 'Ana Modelo', motivo: 'Retorno · resultados', tipo: 'CONVÊNIO' },
+    { hora: '14h00', nome: 'Teleconsulta · Carlos Exemplo', motivo: 'Acompanhamento', tipo: 'REMOTO' },
+    { hora: '16h00', nome: 'Marina Exemplo', motivo: 'Retorno · hipotireoidismo', tipo: 'CONVÊNIO', marina: true },
+    { hora: '17h30', nome: 'Júlia Teste', motivo: 'Primeira consulta', tipo: 'PARTICULAR' }
+  ],
+  proximosDias: [
+    { dia: 'SEX 19', n: '4', sub: 'consultas · 1 remota' },
+    { dia: 'SEG 22', n: '6', sub: 'consultas · Hospital Serra' },
+    { dia: 'TER 23', n: '4', sub: 'consultas · Clínica Aurora' }
+  ],
+  examesAndamento: [
+    { nome: 'Marina Exemplo', exame: 'TSH e T4 livre', status: 'Aguardando coleta · pedido 18/12', cor: '#8F5C00', marina: true },
+    { nome: 'Ana Modelo', exame: 'Hemograma completo', status: 'Resultado novo · revisar', cor: '#BE3329' },
+    { nome: 'Carlos Exemplo', exame: 'Ultrassom de tireoide', status: 'Laudo anexado · revisar', cor: '#BE3329' },
+    { nome: 'Paulo Fictício', exame: 'Glicemia em jejum', status: 'Aguardando coleta', cor: '#8F5C00' }
+  ],
+
+  /* Financeiro (valores fictícios) */
+  consultasMes: [
+    { mes: 'JUL', n: 38, h: 121 }, { mes: 'AGO', n: 41, h: 131 }, { mes: 'SET', n: 44, h: 140 },
+    { mes: 'OUT', n: 40, h: 128 }, { mes: 'NOV', n: 47, h: 150 }, { mes: 'DEZ', n: 52, h: 166 }
+  ],
+  aReceber: [
+    { fonte: 'Convênio Alfa', tipo: 'Convênio', valor: 'R$ 4.120', ate: 'até 10/01' },
+    { fonte: 'Saúde Exemplo', tipo: 'Convênio', valor: 'R$ 2.880', ate: 'até 15/01' },
+    { fonte: 'Particular · PIX', tipo: 'Particular', valor: 'R$ 1.350', ate: 'até 20/12' }
+  ],
+
+  /* Locais de atendimento da Dra. Helena */
+  locais: [
+    { tipo: 'CLÍNICA', nome: 'Clínica Aurora', end: 'Rua das Acácias, 120 · São Paulo', dias: 'Seg, ter e qui' },
+    { tipo: 'HOSPITAL', nome: 'Hospital Serra', end: 'Av. Central, 900 · São Paulo', dias: 'Seg à tarde' },
+    { tipo: 'REMOTO', nome: 'Atendimento remoto', end: 'Teleconsulta pelo app', dias: 'Qua e sex' }
+  ]
+};

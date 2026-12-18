@@ -1,0 +1,303 @@
+/* ==========================================================================
+   Open Health — estilos do protótipo
+   Tokens da identidade aprovada (D28 · Direção D "Fio + Caderno").
+   As telas usam bastante estilo inline, copiado das telas aprovadas
+   (design-source/*.dc.html) para manter a fidelidade visual. Aqui ficam
+   tokens, layout (moldura de celular / página larga), padrões repetidos,
+   barra de demo, toast, foco e movimento.
+   ========================================================================== */
+
+:root {
+  --petroleo: #0E4D5A;
+  --coral: #F26A4B;
+  --fundo: #F6F7F4;
+  --superficie: #FFFFFF;
+  --texto: #13232A;
+  --texto-2: #52636B;
+  --borda: #D7DFDE;
+  --borda-forte: #7D8E92;
+  --sucesso: #1E7A4C;
+  --alerta: #8F5C00;
+  --erro: #BE3329;
+  --info: #2A5FA8;
+  --claro-sobre-petroleo: #C9D8DA;
+  --petroleo-claro: #DCE7E8;
+
+  --f-logo: 'Familjen Grotesk', sans-serif;
+  --f-titulo: 'Gloock', serif;
+  --f-ui: 'Schibsted Grotesk', sans-serif;
+  --f-mono: 'Spline Sans Mono', monospace;
+
+  --dur: 180ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--f-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--petroleo); }
+a:hover { color: var(--texto); }
+button { font-family: inherit; }
+button:not(:disabled) { cursor: pointer; }
+img, svg { max-width: 100%; }
+
+/* Foco visível em coral (identidade + acessibilidade) */
+:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+#view:focus, h1:focus { outline: none; }
+h1[tabindex="-1"]:focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; }
+
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: var(--texto); color: #fff; padding: 10px 16px; border-radius: 999px;
+  text-decoration: none; font-weight: 700; font-size: 14px;
+}
+.skip-link:focus { top: 12px; color: #fff; }
+
+/* --------------------------------------------------------------------------
+   Layout: página larga (landing e profissional) × moldura de celular (paciente)
+   -------------------------------------------------------------------------- */
+.layout-full .stage,
+.layout-full .device { display: block; }
+.layout-full #view { min-height: 100vh; }
+
+.layout-phone { background: var(--petroleo-claro); min-height: 100vh; }
+.layout-phone .stage {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 32px 16px 88px;
+}
+.layout-phone .device {
+  width: 390px;
+  height: min(844px, calc(100vh - 64px));
+  border-radius: 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--fundo);
+  box-shadow: 0 0 0 1px rgba(14, 77, 90, 0.14), 0 24px 56px -16px rgba(14, 77, 90, 0.35);
+  scrollbar-width: thin;
+  position: relative;
+}
+.layout-phone #view { min-height: 100%; display: flex; flex-direction: column; }
+
+/* Celular de verdade: a tela ocupa tudo */
+@media (max-width: 699px) {
+  .layout-phone { background: var(--fundo); }
+  .layout-phone .stage { padding: 0; display: block; min-height: 0; }
+  .layout-phone .device {
+    width: 100%; height: auto; border-radius: 0; box-shadow: none; overflow: visible;
+  }
+  .layout-phone #view { min-height: 100vh; min-height: 100dvh; }
+  body { padding-bottom: 64px; } /* espaço para a barra de demo recolhida */
+}
+
+/* Raiz de cada tela do paciente */
+.screen {
+  flex: 1 0 auto;
+  min-height: 100%;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--f-ui);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Barra inferior do app do paciente: fica presa no rodapé da tela */
+.tabbar {
+  margin-top: auto;
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: #FFFFFF;
+  border-top: 1px solid var(--borda);
+  padding: 8px 12px 18px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+}
+.tabbar a {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  text-decoration: none; color: var(--texto-2); font-size: 11px; padding: 6px 0;
+}
+.tabbar a[aria-current="page"] { color: var(--petroleo); font-weight: 700; }
+.tabbar a.tabbar-plus {
+  justify-self: center; width: 52px; height: 52px; border-radius: 999px;
+  background: var(--petroleo); color: #FFFFFF; align-items: center; justify-content: center;
+  font-size: 28px; line-height: 1; padding: 0; gap: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Padrões repetidos das telas aprovadas
+   -------------------------------------------------------------------------- */
+.mono { font-family: var(--f-mono); }
+.lbl {
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--texto-2);
+}
+.sec { border-top: 1px solid var(--texto); padding-top: 12px; }
+.selo {
+  font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.1em; color: var(--info);
+  border: 1px solid var(--info); border-radius: 999px; padding: 4px 8px; white-space: nowrap;
+}
+.selo-claro { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.5); }
+.kv {
+  display: flex; justify-content: space-between; gap: 12px; padding: 11px 0;
+  border-bottom: 1px solid var(--borda); font-size: 14px;
+}
+.kv > :first-child { color: var(--texto-2); }
+.kv > :last-child { font-weight: 500; text-align: right; }
+
+.btn-primario {
+  display: block; border: none; background: var(--petroleo); color: #FFFFFF;
+  text-decoration: none; text-align: center; font-weight: 700; font-size: 16px;
+  padding: 15px; border-radius: 999px; font-family: inherit; width: 100%;
+}
+a.btn-primario:hover { color: #FFFFFF; background: #0B3F4A; }
+button.btn-primario:hover:not(:disabled) { background: #0B3F4A; }
+.btn-contorno {
+  display: block; border: 1px solid var(--petroleo); background: transparent; color: var(--petroleo);
+  text-decoration: none; text-align: center; font-weight: 700; font-size: 15px;
+  padding: 13px; border-radius: 999px; font-family: inherit; width: 100%;
+}
+.btn-contorno:hover { background: #FFFFFF; color: var(--petroleo); }
+
+.icon-btn {
+  width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+  text-decoration: none; color: var(--texto); border-radius: 999px;
+}
+
+/* Botões que aparecem como abas/pílulas (Paciente/Profissional, Consultas/Exames…) */
+.seg { display: flex; gap: 6px; background: #FFFFFF; border: 1px solid var(--borda); border-radius: 999px; padding: 4px; }
+.seg button {
+  flex: 1; border: none; border-radius: 999px; padding: 11px; font-family: inherit; font-size: 14px;
+  background: transparent; color: var(--texto); font-weight: 500;
+  transition: background-color var(--dur) ease, color var(--dur) ease;
+}
+.seg button[aria-pressed="true"] { background: var(--petroleo); color: #FFFFFF; font-weight: 700; }
+
+/* Interruptor (carteira) */
+.switch {
+  flex-shrink: 0; width: 52px; height: 32px; border-radius: 999px; border: none; padding: 3px;
+  display: flex; justify-content: flex-start; background: var(--borda-forte);
+  transition: background-color var(--dur) ease;
+}
+.switch > span {
+  width: 26px; height: 26px; border-radius: 999px; background: #FFFFFF; display: block;
+  transition: transform var(--dur) ease;
+}
+.switch[aria-pressed="true"] { background: var(--petroleo); }
+.switch[aria-pressed="true"] > span { transform: translateX(20px); }
+
+/* Estado vazio (primeiro uso) */
+.vazio {
+  border: 1.5px dashed var(--borda-forte); border-radius: 20px; background: #FFFFFF;
+  padding: 24px 20px; display: flex; flex-direction: column; gap: 14px;
+}
+
+/* Links internos que não existem na demo */
+.nota-demo { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.08em; color: var(--texto-2); }
+
+/* Página do profissional: em telas estreitas o menu vira faixa no topo */
+.pro-root { min-height: 100vh; }
+@media (max-width: 699px) {
+  .pro-nav { max-width: none !important; flex-basis: 100% !important; gap: 16px !important; padding: 20px !important; }
+  .pro-nav .pro-nav-links { flex-direction: row !important; flex-wrap: wrap; }
+  .pro-nav .pro-nav-links a { padding: 10px 12px !important; }
+  .pro-main { padding: 28px 20px 40px !important; }
+}
+
+/* --------------------------------------------------------------------------
+   Barra de demo
+   -------------------------------------------------------------------------- */
+.demo-bar {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50;
+  font-family: var(--f-ui); font-size: 13px; color: #FFFFFF;
+}
+.demo-bar-inner {
+  display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  background: var(--texto); border-radius: 999px; padding: 6px 6px 6px 14px;
+  box-shadow: 0 10px 30px -10px rgba(19, 35, 42, 0.5);
+}
+.demo-selo {
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--claro-sobre-petroleo); margin-right: 6px; white-space: nowrap;
+}
+.demo-bar a, .demo-bar button {
+  color: #FFFFFF; background: transparent; border: none; font: inherit; text-decoration: none;
+  padding: 8px 10px; border-radius: 999px; white-space: nowrap;
+}
+.demo-bar a:hover, .demo-bar button:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+.demo-bar a[aria-current="true"] { background: rgba(255, 255, 255, 0.16); font-weight: 700; }
+.demo-bar .demo-sep { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.25); margin: 0 4px; }
+.demo-bar .demo-reset { border: 1px solid rgba(255, 255, 255, 0.35); }
+.demo-toggle { display: none; }
+.demo-colapsavel { display: contents; }
+.demo-menu {
+  position: absolute; right: 0; bottom: calc(100% + 8px); width: 280px;
+  background: #FFFFFF; color: var(--texto); border: 1px solid var(--borda); border-radius: 16px;
+  padding: 14px; box-shadow: 0 16px 40px -12px rgba(19, 35, 42, 0.35);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.demo-menu[hidden] { display: none; }
+.demo-menu p { margin: 0 0 4px; font-size: 13px; color: var(--texto-2); line-height: 1.45; }
+.demo-bar .demo-menu button {
+  color: var(--texto); text-align: left; border: 1px solid var(--borda); border-radius: 12px;
+  padding: 10px 12px; white-space: normal; display: flex; flex-direction: column; gap: 2px;
+}
+.demo-bar .demo-menu button:hover { background: var(--fundo); color: var(--texto); }
+.demo-menu button b { font-size: 14px; }
+.demo-menu button span { font-size: 12px; color: var(--texto-2); }
+
+@media (max-width: 699px) {
+  .demo-bar { right: 10px; bottom: 10px; left: auto; }
+  .demo-toggle { display: inline-flex; }
+  .demo-bar .demo-bar-inner { padding: 4px; }
+  .demo-bar:not(.aberta) .demo-colapsavel { display: none; }
+  .demo-bar.aberta .demo-bar-inner { border-radius: 18px; padding: 8px; max-width: calc(100vw - 20px); }
+  .demo-bar .demo-sep { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Toast
+   -------------------------------------------------------------------------- */
+.toast {
+  position: fixed; left: 50%; bottom: 84px; z-index: 60;
+  transform: translate(-50%, 8px); opacity: 0; pointer-events: none;
+  background: var(--texto); color: #FFFFFF; font-size: 14px; font-weight: 500;
+  padding: 10px 18px; border-radius: 999px; max-width: calc(100vw - 32px); text-align: center;
+  transition: opacity var(--dur) ease, transform var(--dur) ease;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* --------------------------------------------------------------------------
+   Microinterações
+   -------------------------------------------------------------------------- */
+.entra { animation: entra var(--dur) ease-out both; }
+@keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.revela { animation: revela 160ms ease-out both; }
+@keyframes revela { from { opacity: 0; } to { opacity: 1; } }
+.pulso { animation: pulso 1.2s ease-in-out infinite; }
+@keyframes pulso { 50% { opacity: 0.35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+}
