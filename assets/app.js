@@ -125,11 +125,31 @@
   /* ------------------------------------------------------------------------
      Peças visuais reutilizadas (copiadas das telas aprovadas)
      ------------------------------------------------------------------------ */
-  function logoSimbolo(tam, traco) {
-    return '<svg width="' + tam + '" height="' + tam + '" viewBox="0 0 48 48" aria-hidden="true"><path d="M40 24 A16 16 0 1 1 32 10.14" fill="none" stroke="' + traco + '" stroke-width="5" stroke-linecap="round"></path><circle cx="37.86" cy="16" r="4" fill="#F26A4B"></circle></svg>';
-  }
-  function wordmark(tam) {
-    return '<span style="font-family: var(--f-titulo); font-size: ' + tam + 'px; letter-spacing: -0.02em"><b>open</b> <span style="font-weight: 600">health</span></span>';
+  /**
+   * Logo Open Health: um único componente para todo o produto (R1.2).
+   * Símbolo "O que se fecha" (anel aberto + ponto coral) + wordmark "open health"
+   * em Funnel Display 600, tracking −0,03em.
+   *   o.tema    'claro' (anel petróleo, nome escuro) | 'escuro' (anel e nome brancos)
+   *   o.simbolo tamanho da caixa do símbolo em px (viewBox 48; o anel visível ocupa ~80%)
+   *   o.nome    tamanho do nome em px; 0 = só o símbolo
+   *   o.rotulo  texto para leitor de tela (o desenho é decorativo)
+   * Proporção: o anel visível fica ~1,3–1,6× a altura das maiúsculas do nome
+   * (o círculo fino pede um pouco mais de altura para equilibrar opticamente);
+   * o espaço entre símbolo e nome é ~0,35× a altura visível do símbolo.
+   */
+  function logo(o) {
+    o = o || {};
+    var tam = o.simbolo || 32;
+    var anel = o.tema === 'escuro' ? '#FFFFFF' : '#0E4D5A';
+    var cor = o.tema === 'escuro' ? '#FFFFFF' : '#13232A';
+    var visivel = tam * 38.5 / 48, folga = tam * 4.75 / 48;
+    var gap = Math.max(0, Math.round(0.35 * visivel - folga));
+    var svg = '<svg width="' + tam + '" height="' + tam + '" viewBox="0 0 48 48" aria-hidden="true" focusable="false" style="flex-shrink: 0; display: block"><path d="M40 24 A16 16 0 1 1 32 10.14" fill="none" stroke="' + anel + '" stroke-width="6.5" stroke-linecap="round"></path><circle cx="37.86" cy="16" r="5" fill="#F26A4B"></circle></svg>';
+    var nome = o.nome
+      ? '<span aria-hidden="true" style="font-family: var(--f-titulo); font-weight: 600; font-size: ' + o.nome + 'px; letter-spacing: -0.03em; line-height: 1; color: ' + cor + '; white-space: nowrap; position: relative; top: -0.06em">open health</span>'
+      : '';
+    return '<span class="oh-logo" style="display: inline-flex; align-items: center; gap: ' + gap + 'px">' + svg + nome +
+      (o.rotulo ? '<span class="sr-only">' + o.rotulo + '</span>' : '') + '</span>';
   }
   function selo(txt, claro) { return '<span class="selo' + (claro ? ' selo-claro' : '') + '">' + txt + '</span>'; }
 
@@ -236,7 +256,7 @@
 '<div style="background: #F6F7F4; color: #13232A; font-family: var(--f-ui)">' +
   '<div style="background: #0E4D5A; color: #FFFFFF">' +
     '<div style="max-width: 1240px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.18)">' +
-      '<a href="#topo" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none">' + logoSimbolo(32, '#FFFFFF') + wordmark(24) + '<span class="sr-only">Open Health, início</span></a>' +
+      '<a href="#topo" style="display: flex; align-items: center; text-decoration: none">' + logo({ tema: 'escuro', simbolo: 36, nome: 26, rotulo: 'Open Health, início' }) + '</a>' +
       '<nav aria-label="Seções" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 15px">' +
         '<a href="#como" style="color: #C9D8DA; text-decoration: none">Como funciona</a>' +
         '<a href="#recursos" style="color: #C9D8DA; text-decoration: none">Recursos</a>' +
@@ -336,7 +356,7 @@
 
   '<footer style="background: #13232A; color: #C9D8DA">' +
     '<div style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 88px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; font-size: 13px; line-height: 1.5">' +
-      '<span style="font-family: var(--f-titulo); font-size: 20px; color: #FFFFFF"><b>open</b> <span style="font-weight: 600">health</span></span>' +
+      logo({ tema: 'escuro', simbolo: 32, nome: 22, rotulo: 'Open Health' }) +
       '<span style="max-width: 620px">Open Health é um registro pessoal de saúde. Não é prontuário oficial, não faz diagnóstico e não substitui orientação profissional. Em emergência, ligue 192.</span>' +
     '</div>' +
   '</footer>' +
@@ -363,7 +383,7 @@
 '<div class="screen">' +
   '<div style="background: #0E4D5A; color: #FFFFFF; padding: 28px 24px 32px; display: flex; flex-direction: column; gap: 28px">' +
     '<div style="display: flex; justify-content: space-between; align-items: center">' +
-      '<a href="#/" style="display: flex; align-items: center; gap: 8px; color: #FFFFFF; text-decoration: none">' + logoSimbolo(26, '#FFFFFF') + wordmark(19) + '<span class="sr-only">Voltar para a página inicial</span></a>' +
+      '<a href="#/" style="display: flex; align-items: center; text-decoration: none">' + logo({ tema: 'escuro', simbolo: 32, nome: 22, rotulo: 'Voltar para a página inicial' }) + '</a>' +
       '<span class="selo selo-claro">DEMO · FICTÍCIO</span>' +
     '</div>' +
     '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 38px; line-height: 1.05">' + (login ? 'Que bom te ver de volta.' : 'Abra o seu caderno de saúde.') + '</h1>' +
@@ -395,7 +415,7 @@
     var cabecalho = '' +
   '<div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 18px">' +
     '<div style="display: flex; justify-content: space-between; align-items: center">' +
-      logoSimbolo(28, '#0E4D5A') +
+      logo({ tema: 'claro', simbolo: 32 }) +
       '<div style="display: flex; align-items: center; gap: 10px">' +
         selo('DEMO · FICTÍCIO') +
         '<button type="button" data-act="notificacoes" aria-label="Notificações' + (vazio ? '' : ' · 1 nova') + '" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #D7DFDE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; position: relative">' + ICO.sino +
@@ -1241,7 +1261,7 @@
   '<div style="padding: 20px 24px 0">' +
     '<div style="background: #0E4D5A; color: #FFFFFF; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 16px; position: relative; transition: opacity 180ms ease; ' + (cart.ativa ? '' : 'opacity: 0.45') + '" aria-label="Prévia do cartão de emergência">' +
       '<div style="display: flex; justify-content: space-between; align-items: center">' +
-        '<span style="display: flex; align-items: center; gap: 8px">' + logoSimbolo(22, '#FFFFFF') + '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em">EMERGÊNCIA</span></span>' +
+        '<span style="display: flex; align-items: center; gap: 8px">' + logo({ tema: 'escuro', simbolo: 22 }) + '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em">EMERGÊNCIA</span></span>' +
         '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #C9D8DA">' + (cart.ativa ? 'ATIVA' : 'DESATIVADA') + '</span>' +
       '</div>' +
       '<div style="display: flex; justify-content: space-between; gap: 14px; align-items: flex-end">' +
@@ -1304,7 +1324,7 @@
     return '' +
 '<div class="pro-root" style="background: #F6F7F4; color: #13232A; font-family: var(--f-ui); display: flex; flex-wrap: wrap">' +
   '<nav class="pro-nav" aria-label="Área do profissional" style="flex: 1 1 240px; max-width: 280px; background: #0E4D5A; color: #FFFFFF; padding: 28px 20px; display: flex; flex-direction: column; gap: 28px">' +
-    '<a href="#/pro" style="display: flex; align-items: center; gap: 10px; padding: 0 6px; color: #FFFFFF; text-decoration: none">' + logoSimbolo(28, '#FFFFFF') + wordmark(21) + '<span class="sr-only">Painel do profissional</span></a>' +
+    '<a href="#/pro" style="display: flex; align-items: center; padding: 0 6px; text-decoration: none">' + logo({ tema: 'escuro', simbolo: 32, nome: 22, rotulo: 'Painel do profissional' }) + '</a>' +
     '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #C9D8DA; padding: 0 6px">ÁREA DO PROFISSIONAL</span>' +
     '<div class="pro-nav-links" style="display: flex; flex-direction: column; gap: 4px">' +
       item('/pro', 'Agenda e painel', ICO.proInicio) +
