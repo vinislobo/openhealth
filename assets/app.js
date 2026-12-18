@@ -46,7 +46,8 @@
       duvidas: [],                                     // dúvidas digitadas que viraram pergunta
       semResposta: false,                              // "Deixar na lista" (depois da consulta)
       carteira: { ativa: true, on: { al: true, med: true, cond: true, sang: true, cont: true, end: false } },
-      agenda: { g: false, o: false }
+      agenda: { g: false, o: false },
+      perfil: 'marina'                                 // perfil exibido no painel: 'marina' | 'theo' (R1.7)
     };
   }
 
@@ -413,26 +414,252 @@
   ACOES.modoEntrar = function (arg) { mudarUI('/entrar', function (u) { u.modo = arg; }); };
   ACOES.papelEntrar = function (arg) { mudarUI('/entrar', function (u) { u.papel = arg; }); };
 
+  /* ---------------- Painel: topo, seletor de perfil e dependente ---------- */
+  function primeiroNome() { return D.paciente.primeiroNome; }
+  function iniciaisConta() { return D.paciente.iniciais; }
+
+  /** Linha do topo do painel: logo (leva ao site), notificações e perfil */
+  function topoPainel(vazio) {
+    return '<div style="display: flex; justify-content: space-between; align-items: center">' +
+      '<a href="#/" aria-label="Ir para o site Open Health" class="icon-btn" style="margin-left: -6px">' + logo({ tema: 'claro', simbolo: 32 }) + '</a>' +
+      '<div style="display: flex; align-items: center; gap: 10px">' +
+        '<button type="button" data-act="notificacoes" aria-label="Notificações' + (vazio ? '' : ' · 1 nova') + '" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #D7DFDE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; position: relative">' + ICO.sino +
+          se(!vazio, '<span style="position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 999px; background: #F26A4B"></span>') +
+        '</button>' +
+        '<a href="#/perfil" aria-label="Perfil" style="width: 44px; height: 44px; border-radius: 999px; background: #0E4D5A; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px">' + esc(iniciaisConta()) + '</a>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /** Seletor de perfil: a conta da Marina e o dependente Theo */
+  function seletorPerfil() {
+    function opcao(id, ini, nome, cor) {
+      var on = (S.perfil || 'marina') === id;
+      return '<button type="button" data-act="trocarPerfil" data-arg="' + id + '" aria-pressed="' + on + '" class="perfil-op">' +
+        '<span aria-hidden="true" class="perfil-av" style="background: ' + (on ? '#FFFFFF' : cor) + '; color: ' + (on ? '#0E4D5A' : '#FFFFFF') + '">' + ini + '</span>' + nome + '</button>';
+    }
+    return '<div class="perfis" role="group" aria-label="Perfil exibido no painel">' +
+      opcao('marina', esc(iniciaisConta()), 'Marina', '#0E4D5A') +
+      opcao('theo', D.theo.iniciais, 'Theo · ' + D.theo.idade, '#52636B') +
+    '</div>';
+  }
+  ACOES.trocarPerfil = function (arg) {
+    mudar(function (s) { s.perfil = arg === 'theo' ? 'theo' : 'marina'; }, true);
+    toast(arg === 'theo' ? 'Mostrando o perfil do Theo' : 'Mostrando o seu perfil');
+  };
+
+  /* Percentil aproximado: interpola o escore z entre as curvas da OMS
+     (P3 z=−1,881 · P15 −1,036 · P50 0 · P85 1,036 · P97 1,881) e converte. */
+  var PCT = ['P3', 'P15', 'P50', 'P85', 'P97'];
+  var ZS = [-1.881, -1.036, 0, 1.036, 1.881];
+  function phi(z) {   // distribuição normal acumulada (aproximação de Abramowitz-Stegun)
+    var t = 1 / (1 + 0.2316419 * Math.abs(z));
+    var d = 0.3989423 * Math.exp(-z * z / 2);
+    var p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+    return z > 0 ? 1 - p : p;
+  }
+  function percentil(curvas, mes, v) {
+    var c = PCT.map(function (k) { return curvas[k][mes]; });
+    var i = 0;
+    while (i < 3 && v > c[i + 1]) i++;
+    var z = ZS[i] + (v - c[i]) / (c[i + 1] - c[i]) * (ZS[i + 1] - ZS[i]);
+    z = Math.max(-3, Math.min(3, z));
+    var p = Math.round(phi(z) * 100);
+    var faixa = v < c[0] ? 'abaixo do P3' : v > c[4] ? 'acima do P97' : 'entre ' + PCT[i] + ' e ' + PCT[i + 1];
+    return { p: Math.max(1, Math.min(99, p)), faixa: faixa };
+  }
+  function num(v, casas) { return v.toFixed(casas).replace('.', ','); }
+
+  /** Painel do dependente (Theo) */
+  function painelTheo() {
+    var t = D.theo;
+    var ult = t.peso.length - 1;
+    var pp = percentil(D.oms.peso, ult, t.peso[ult]);
+    var pc = percentil(D.oms.comprimento, ult, t.comprimento[ult]);
+    // mini curva: peso do Theo dentro da faixa P15–P85
+    var W = 150, H = 54, xs = function (m) { return 4 + m * (W - 8) / 24; };
+    var ys = function (v) { return H - 4 - (v - 2) * (H - 8) / 14; };
+    var faixa = D.oms.peso.P15.map(function (v, m) { return xs(m) + ',' + ys(v); }).join(' ') + ' ' +
+      D.oms.peso.P85.slice().reverse().map(function (v, i) { return xs(24 - i) + ',' + ys(v); }).join(' ');
+    var linha = t.peso.map(function (v, m) { return xs(m) + ',' + ys(v); }).join(' ');
+    var vac = function (v) {
+      return '<div style="display: flex; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid #D7DFDE">' +
+        (v.aplicada
+          ? '<span aria-hidden="true" style="flex-shrink: 0; width: 24px; height: 24px; border-radius: 999px; background: #E3F0E9; color: #1E7A4C; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">✓</span>'
+          : '<span aria-hidden="true" style="flex-shrink: 0; width: 24px; height: 24px; border-radius: 999px; border: 1.5px dashed #8F5C00"></span>') +
+        '<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-weight: 600; font-size: 15px">' + v.nome + '</span><span style="font-size: 13px; color: #52636B">' + v.dose + '</span></span>' +
+        '<span style="font-size: 12px; text-align: right; ' + (v.aplicada ? 'color: #1E7A4C' : 'color: #8F5C00; font-weight: 600') + '">' + (v.aplicada ? 'Aplicada<br>' : 'Próxima<br>') + v.quando + '</span>' +
+      '</div>';
+    };
+    return '' +
+'<div class="screen">' +
+  '<div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 18px">' +
+    topoPainel(false) + seletorPerfil() +
+    '<div style="display: flex; flex-direction: column; gap: 4px">' +
+      '<span class="lbl">DEPENDENTE · NASCEU EM ' + t.nascimento + '</span>' +
+      '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 36px; line-height: 1.05">Theo, 2 anos hoje.</h1>' +
+    '</div>' +
+    '<div style="background: #0E4D5A; color: #FFFFFF; border-radius: 16px; padding: 16px; display: flex; gap: 14px; align-items: center">' +
+      '<span style="flex-shrink: 0; width: 48px; height: 48px; border-radius: 12px; background: rgba(255,255,255,0.12); display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-family: var(--f-titulo); font-weight: 600; font-size: 20px; line-height: 1">' + t.proxima.dia + '</span><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #C9D8DA">' + t.proxima.mes + '</span></span>' +
+      '<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1">' +
+        '<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #C9D8DA">PRÓXIMA CONSULTA · ' + t.proxima.hora + '</span>' +
+        '<span style="font-weight: 600; font-size: 15px">' + t.proxima.desc + '</span>' +
+        '<span style="font-size: 13px; color: #C9D8DA">' + t.pediatra + ' · ' + t.clinica + '</span>' +
+      '</span>' +
+    '</div>' +
+  '</div>' +
+
+  '<div style="padding: 28px 24px 0; display: flex; flex-direction: column; gap: 14px">' +
+    '<div class="sec"><span class="lbl">01 · ACOMPANHAMENTO</span></div>' +
+    '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; position: relative">' +
+      '<div style="position: absolute; top: 0; right: 22px; width: 12px; height: 30px; background: #F26A4B" aria-hidden="true"></div>' +
+      '<div style="display: flex; flex-direction: column; gap: 4px; padding-right: 28px">' +
+        '<span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 26px; line-height: 1.1">' + t.acompanhamento + '</span>' +
+        '<span style="font-size: 14px; color: #52636B">' + t.pediatra + ' (' + t.pediatraTipo + ')</span>' +
+      '</div>' +
+      '<div style="display: flex; flex-direction: column; border-top: 1px solid #D7DFDE">' +
+        cada(t.consultas, function (x) {
+          return '<div style="display: flex; gap: 14px; padding: 11px 0; border-bottom: 1px solid #D7DFDE"><span style="width: 44px; flex-shrink: 0; font-size: 12px; color: #52636B; padding-top: 2px">' + x.data + '</span><span style="font-weight: 600; font-size: 14px">' + x.esp + '</span></div>';
+        }) +
+      '</div>' +
+    '</div>' +
+    '<a href="#/crescimento" style="display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid #13232A; border-radius: 20px; padding: 18px; text-decoration: none; color: #13232A">' +
+      '<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 600; font-size: 16px">Curva de crescimento</span><span style="font-size: 22px" aria-hidden="true">›</span></span>' +
+      '<span style="display: flex; align-items: flex-end; gap: 14px">' +
+        '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: var(--f-titulo); font-weight: 600; letter-spacing: -0.02em; font-size: 34px; line-height: 1; color: #0E4D5A">' + num(t.peso[ult], 1) + '<span style="font-size: 16px"> kg</span></span><span style="font-size: 12px; color: #52636B">' + pp.faixa + ' · ' + num(t.comprimento[ult], 1) + ' cm</span></span>' +
+        '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true" style="margin-left: auto; flex-shrink: 0"><polygon points="' + faixa + '" fill="#0E4D5A" opacity="0.09"></polygon><polyline points="' + linha + '" fill="none" stroke="#0E4D5A" stroke-width="1.75"></polyline><circle cx="' + xs(ult) + '" cy="' + ys(t.peso[ult]) + '" r="4" fill="#F26A4B"></circle></svg>' +
+      '</span>' +
+      '<span style="font-size: 12px; color: #52636B">Peso e comprimento mês a mês, sobre as curvas da OMS</span>' +
+      '<span class="sr-only">Peso atual ' + num(t.peso[ult], 1) + ' quilos, ' + pp.faixa + '; comprimento ' + num(t.comprimento[ult], 1) + ' centímetros, ' + pc.faixa + '.</span>' +
+    '</a>' +
+  '</div>' +
+
+  '<div style="padding: 32px 24px 24px; display: flex; flex-direction: column">' +
+    '<div class="sec" style="padding: 12px 0 4px; display: flex; justify-content: space-between; align-items: baseline"><span class="lbl">02 · VACINAS</span><span style="font-size: 12px; color: #52636B">caderneta</span></div>' +
+    cada(t.vacinas, vac) +
+    '<span style="font-size: 12px; line-height: 1.5; color: #52636B; margin-top: 12px">Registrado por você a partir da caderneta. Confirme datas e doses com a unidade de saúde ou com a pediatra.</span>' +
+  '</div>' +
+  tabbar('/painel') +
+'</div>';
+  }
+
+  /* --------------------- 16 · Curva de crescimento (Theo) ---------------- */
+  TELAS.crescimento = function () {
+    var t = D.theo;
+    var u = ui('/crescimento', { medida: 'peso', mes: 24 });
+    var peso = u.medida === 'peso';
+    var serie = peso ? t.peso : t.comprimento;
+    var curvas = peso ? D.oms.peso : D.oms.comprimento;
+    var un = peso ? 'kg' : 'cm';
+    var lo = peso ? 2 : 44, hi = peso ? 16 : 96, passo = peso ? 2 : 10;
+    var W = 342, H = 280, L = 30, Rm = 36, T = 26, B = 30;
+    var x = function (m) { return L + m * (W - L - Rm) / 24; };
+    var y = function (v) { return T + (hi - v) * (H - T - B) / (hi - lo); };
+    var pts = function (arr) { return arr.map(function (v, m) { return x(m).toFixed(1) + ',' + y(v).toFixed(1); }).join(' '); };
+    var faixa = function (a, b) { return '<polygon points="' + pts(curvas[a]) + ' ' + curvas[b].map(function (v, m) { return x(m).toFixed(1) + ',' + y(v).toFixed(1); }).reverse().join(' ') + '" fill="#0E4D5A" opacity="' + (a === 'P15' ? 0.12 : 0.05) + '"></polygon>'; };
+    var mes = Math.max(0, Math.min(24, Number(u.mes)));
+    var val = serie[mes];
+    var pc = percentil(curvas, mes, val);
+
+    var svg = '<svg width="100%" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="cresc-titulo cresc-desc" style="display: block; touch-action: manipulation">' +
+      '<title id="cresc-titulo">' + (peso ? 'Peso' : 'Comprimento') + ' do Theo por idade, de 0 a 24 meses, sobre as curvas da OMS</title>' +
+      '<desc id="cresc-desc">Ao nascer ' + num(serie[0], 1) + ' ' + un + '; aos 24 meses ' + num(serie[24], 1) + ' ' + un + ', ' + percentil(curvas, 24, serie[24]).faixa + '. Os valores mês a mês estão na tabela abaixo do gráfico.</desc>';
+    // grade horizontal e eixo
+    for (var g = lo; g <= hi; g += passo) {
+      svg += '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="#D7DFDE" stroke-width="1"' + (g === lo ? '' : ' stroke-dasharray="2 3"') + '></line>' +
+        '<text x="' + (L - 6) + '" y="' + (y(g) + 4) + '" text-anchor="end" font-size="10" fill="#52636B">' + g + '</text>';
+    }
+    [0, 6, 12, 18, 24].forEach(function (m) {
+      svg += '<text x="' + x(m) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10" fill="#52636B">' + m + 'm</text>';
+    });
+    // eventos (faixas verticais)
+    t.eventos.forEach(function (ev, i) {
+      var x0 = x(ev.de) - 5, x1 = x(ev.ate) + 5;
+      svg += '<rect x="' + x0 + '" y="' + (T - 18) + '" width="' + (x1 - x0) + '" height="' + (H - T - B + 18) + '" fill="#8F5C00" opacity="0.07"></rect>' +
+        '<text x="' + (i === 0 ? x1 : x0) + '" y="' + (T - 8 + i * 0) + '" text-anchor="' + (i === 0 ? 'end' : 'start') + '" font-size="9" font-weight="600" fill="#8F5C00">' + ev.curto + '</text>';
+    });
+    // faixas e linhas dos percentis
+    svg += faixa('P3', 'P97') + faixa('P15', 'P85');
+    PCT.forEach(function (k) {
+      var ultimo = curvas[k][24];
+      svg += '<polyline points="' + pts(curvas[k]) + '" fill="none" stroke="' + (k === 'P50' ? '#52636B' : '#7D8E92') + '" stroke-width="' + (k === 'P50' ? 1.25 : 0.75) + '"' + (k === 'P50' ? '' : ' stroke-dasharray="3 3"') + '></polyline>' +
+        '<text x="' + (W - Rm + 10) + '" y="' + (y(ultimo) + 3) + '" font-size="9" font-weight="600" fill="#52636B">' + k + '</text>';
+    });
+    // série do Theo
+    svg += '<polyline points="' + pts(serie) + '" fill="none" stroke="#0E4D5A" stroke-width="2" stroke-linejoin="round"></polyline>';
+    serie.forEach(function (v, m) {
+      var sel = m === mes;
+      svg += '<circle cx="' + x(m) + '" cy="' + y(v) + '" r="' + (sel ? 5.5 : 2.6) + '" fill="' + (sel ? '#F26A4B' : '#0E4D5A') + '" stroke="#FFFFFF" stroke-width="' + (sel ? 2 : 1) + '"></circle>';
+    });
+    if (mes >= 0) svg += '<line x1="' + x(mes) + '" x2="' + x(mes) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#F26A4B" stroke-width="1" opacity="0.6"></line>';
+    // alvos de toque: uma coluna por mês, maiores que o ponto
+    serie.forEach(function (v, m) {
+      var w = (W - L - Rm) / 24;
+      svg += '<rect data-act="pontoCresc" data-arg="' + m + '" x="' + (x(m) - w / 2) + '" y="' + T + '" width="' + w + '" height="' + (H - T - B) + '" fill="transparent" style="cursor: pointer"><title>' + m + ' meses</title></rect>';
+    });
+    svg += '</svg>';
+
+    var tabela = '<details style="border-top: 1px solid #D7DFDE; padding-top: 12px"><summary style="cursor: pointer; font-size: 14px; font-weight: 600; color: #0E4D5A; min-height: 32px">Ver em tabela</summary>' +
+      '<table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px"><thead><tr><th scope="col" style="text-align: left; padding: 6px 0; color: #52636B; font-weight: 600">Idade</th><th scope="col" style="text-align: right; padding: 6px 0; color: #52636B; font-weight: 600">' + (peso ? 'Peso (kg)' : 'Comprimento (cm)') + '</th><th scope="col" style="text-align: right; padding: 6px 0; color: #52636B; font-weight: 600">Percentil aprox.</th></tr></thead><tbody>' +
+      cada(serie, function (v, m) { return '<tr style="border-top: 1px solid #EEF2F1"><td style="padding: 5px 0">' + m + ' m</td><td style="text-align: right">' + num(v, 1) + '</td><td style="text-align: right">P' + percentil(curvas, m, v).p + '</td></tr>'; }) +
+      '</tbody></table></details>';
+
+    return '' +
+'<div class="screen">' +
+  topoVoltar('#/painel') +
+  '<div style="padding: 4px 24px 0; display: flex; flex-direction: column; gap: 4px">' +
+    '<span class="lbl">THEO · 2 ANOS · PUERICULTURA</span>' +
+    '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 34px; line-height: 1.05">Curva de crescimento</h1>' +
+  '</div>' +
+  '<div style="padding: 18px 24px 0">' +
+    pilulas([
+      { rotulo: 'Peso', act: 'medidaCresc', arg: 'peso', on: peso },
+      { rotulo: 'Comprimento', act: 'medidaCresc', arg: 'comprimento', on: !peso }
+    ]) +
+  '</div>' +
+  '<div style="padding: 18px 24px 0; display: flex; gap: 18px; align-items: flex-end" aria-live="polite">' +
+    '<span style="display: flex; flex-direction: column"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 56px; line-height: 0.95; color: #0E4D5A">' + num(val, 1) + '<span style="font-size: 20px"> ' + un + '</span></span><span style="font-size: 12px; color: #52636B; margin-top: 4px">aos ' + mes + (mes === 1 ? ' mês' : ' meses') + '</span></span>' +
+    '<span style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 4px; border-left: 1px solid #D7DFDE; padding-left: 16px"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 24px; line-height: 1">≈ P' + pc.p + '</span><span style="font-size: 12px; color: #52636B">' + pc.faixa + '</span></span>' +
+  '</div>' +
+  '<div style="padding: 16px 16px 0">' +
+    '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 20px; padding: 12px 8px 12px; display: flex; flex-direction: column; gap: 10px">' +
+      svg +
+      '<label style="display: flex; flex-direction: column; gap: 4px; padding: 0 8px; font-size: 13px; color: #52636B">Escolha o mês<input type="range" min="0" max="24" step="1" value="' + mes + '" data-change="mesCresc" data-foco="mes" aria-valuetext="' + mes + ' meses: ' + num(val, 1) + ' ' + un + ', percentil aproximado ' + pc.p + '" style="width: 100%; accent-color: #0E4D5A"></label>' +
+      '<div style="padding: 0 8px">' + tabela + '</div>' +
+    '</div>' +
+  '</div>' +
+  '<div style="padding: 22px 24px 0; display: flex; flex-direction: column">' +
+    '<div class="sec" style="padding: 12px 0 4px"><span class="lbl">EVENTOS NA CURVA</span></div>' +
+    cada(t.eventos, function (ev) {
+      return '<button type="button" data-act="pontoCresc" data-arg="' + ev.de + '" style="text-align: left; display: flex; gap: 12px; align-items: center; padding: 12px 0; border: none; border-bottom: 1px solid #D7DFDE; background: none; font-family: inherit; font-size: 14px; color: #13232A"><span aria-hidden="true" style="width: 10px; height: 10px; flex-shrink: 0; background: #8F5C00; opacity: 0.5"></span><span style="flex-grow: 1">' + ev.texto + '</span><span style="font-size: 13px; color: #0E4D5A; font-weight: 600">Ver</span></button>';
+    }) +
+  '</div>' +
+  '<div style="margin-top: auto; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 8px">' +
+    '<span style="font-size: 12px; color: #52636B">Curvas: Padrão de Crescimento Infantil da OMS (meninos, 0 a 24 meses). Medidas registradas nas consultas de puericultura.</span>' +
+    '<div style="border-top: 1px solid #D7DFDE; padding-top: 12px; font-size: 13px; line-height: 1.5; color: #13232A; font-weight: 500">O app mostra a posição na curva; quem avalia é o pediatra.</div>' +
+  '</div>' +
+  tabbar('/painel') +
+'</div>';
+  };
+  ACOES.medidaCresc = function (arg) { mudarUI('/crescimento', function (u) { u.medida = arg; }); };
+  ACOES.pontoCresc = function (arg) { mudarUI('/crescimento', function (u) { u.mes = Number(arg); }); };
+  ACOES.mesCresc = function (v) { mudarUI('/crescimento', function (u) { u.mes = Number(v); }); };
+
   /* ---------------------------- 03 · Painel ------------------------------ */
   TELAS.painel = function () {
     var u = ui('/painel', { aba: 'consultas' });
     var vazio = S.seed === 'vazio';
     var c = consultaAtual();
 
+    if (!vazio && S.perfil === 'theo') return painelTheo();
+
     var cabecalho = '' +
   '<div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 18px">' +
-    '<div style="display: flex; justify-content: space-between; align-items: center">' +
-      '<a href="#/" aria-label="Ir para o site Open Health" class="icon-btn" style="margin-left: -6px">' + logo({ tema: 'claro', simbolo: 32 }) + '</a>' +
-      '<div style="display: flex; align-items: center; gap: 10px">' +
-        '<button type="button" data-act="notificacoes" aria-label="Notificações' + (vazio ? '' : ' · 1 nova') + '" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #D7DFDE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; position: relative">' + ICO.sino +
-          se(!vazio, '<span style="position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 999px; background: #F26A4B"></span>') +
-        '</button>' +
-        '<a href="#/perfil" aria-label="Perfil" style="width: 44px; height: 44px; border-radius: 999px; background: #0E4D5A; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px">ME</a>' +
-      '</div>' +
-    '</div>' +
+    topoPainel(vazio) +
+    se(!vazio, seletorPerfil()) +
     '<div style="display: flex; flex-direction: column; gap: 4px">' +
       '<span class="lbl">' + D.hoje.curto + '</span>' +
-      '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 36px; line-height: 1.05">Olá, Marina.</h1>' +
+      '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 36px; line-height: 1.05">Olá, ' + esc(primeiroNome()) + '.</h1>' +
     '</div>' +
     se(!vazio,
     '<a href="#/consulta" style="background: #0E4D5A; color: #FFFFFF; border-radius: 16px; padding: 16px; display: flex; gap: 14px; align-items: center; text-decoration: none">' +
@@ -1607,6 +1834,7 @@
     '/historico':        { tela: 'historico',   titulo: 'Histórico — Open Health',                     layout: 'phone', area: 'paciente' },
     '/exame':            { tela: 'exame',       titulo: 'Detalhe do exame — Open Health',              layout: 'phone', area: 'paciente' },
     '/perfil':           { tela: 'perfil',      titulo: 'Perfil do paciente — Open Health',            layout: 'phone', area: 'paciente' },
+    '/crescimento':      { tela: 'crescimento', titulo: 'Curva de crescimento — Open Health',          layout: 'phone', area: 'paciente' },
     '/emergencia':       { tela: 'carteira',    titulo: 'Carteira de emergência — Open Health',        layout: 'phone', area: 'paciente' },
     '/pro':              { tela: 'proPainel',   titulo: 'Painel do profissional — Open Health',        layout: 'full',  area: 'pro' },
     '/pro/consulta':     { tela: 'proConsulta', titulo: 'Consulta do profissional — Open Health',      layout: 'full',  area: 'pro' },

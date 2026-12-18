@@ -49,6 +49,7 @@ Você precisa de internet só para as fontes (Google Fonts). Sem internet, o pro
 | `#/historico` | 08 Histórico | Funcional |
 | `#/exame` | 09 Detalhe do exame (TSH) | Funcional |
 | `#/perfil` | 10 Perfil do paciente | Navegável |
+| `#/crescimento` | 16 Curva de crescimento do Theo (dependente) | Funcional |
 | `#/emergencia` | 15 Carteira de emergência + SOS | Funcional (SOS sem acionamento real) |
 | `#/pro` | 11 Painel do profissional | Navegável |
 | `#/pro/consulta` | 12 Consulta (profissional) | Funcional |
@@ -75,6 +76,7 @@ O estado fica no `localStorage` do navegador, na chave `openhealth-estado`. Se o
 3. **Anotação:** a médica salva a anotação em `#/pro/consulta`. Ela aparece no detalhe da consulta e no "Depois da consulta" do acompanhante.
 4. **Perguntas:** as perguntas marcadas com "Levar para a consulta" no acompanhante, e a dúvida sobre a dose, aparecem em "Perguntas que a paciente trouxe", com a contagem.
 5. **Carteira:** o que você liga ou desliga e a opção de ativar ou desativar ficam salvos, e o perfil mostra o resumo. O SOS percorre o fluxo completo (confirmação, alerta ativo, encerrar), sem acionar nada de verdade.
+6. **Perfil exibido (dependente):** o seletor no topo do painel troca entre a Marina e o filho dela, **Theo** (2 anos). O painel do Theo mostra a puericultura mensal com a Dra. Paula Nogueira (pediatra), a próxima consulta, a caderneta de vacinas e a **curva de crescimento** (`#/crescimento`): peso e comprimento mês a mês sobre as curvas da OMS (P3 a P97), com percentil aproximado em cada ponto e os eventos de 10–11 meses (bronquiolite) e 15 meses (recuperação). Os meses 17 a 23 da curva de comprimento da OMS são interpolados entre 16 e 24 meses.
 
 ## Roteiro sugerido para a apresentação (cerca de 5 minutos)
 

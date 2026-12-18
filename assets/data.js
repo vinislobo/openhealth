@@ -112,6 +112,73 @@ window.OH_DATA = {
     { k: 'end', label: 'Endereço', valor: 'Rua dos Ipês, 45 · São Paulo', origem: 'CADASTRO' }
   ],
 
+  /* ------------------------------------------------------------------------
+     Dependente: Theo, filho da Marina (R1.7)
+     ------------------------------------------------------------------------ */
+  theo: {
+    nome: 'Theo',
+    iniciais: 'T',
+    idade: '2 anos',
+    nascimento: '18/12/2024',
+    acompanhamento: 'Puericultura mensal',
+    pediatra: 'Dra. Paula Nogueira',
+    pediatraTipo: 'pediatra',
+    clinica: 'Consultório Ciranda',
+    ultima: { data: '15/12', desc: 'Puericultura · 24 meses' },
+    proxima: { dia: '15', mes: 'JAN', hora: '9H30', desc: 'Puericultura · 25 meses' },
+    consultas: [
+      { data: '15/12', esp: 'Puericultura · 24 meses', prof: 'Dra. Paula Nogueira · pediatra' },
+      { data: '14/11', esp: 'Puericultura · 23 meses', prof: 'Dra. Paula Nogueira · pediatra' },
+      { data: '15/10', esp: 'Puericultura · 22 meses', prof: 'Dra. Paula Nogueira · pediatra' }
+    ],
+    /* Caderneta: aplicadas recentes e a próxima */
+    vacinas: [
+      { nome: 'Influenza', dose: 'Dose anual', quando: 'mai/2026', aplicada: true },
+      { nome: 'DTP', dose: '1º reforço · 15 meses', quando: 'mar/2026', aplicada: true },
+      { nome: 'Hepatite A', dose: 'Dose única · 15 meses', quando: 'mar/2026', aplicada: true },
+      { nome: 'Tetra viral', dose: 'Dose única · 15 meses', quando: 'mar/2026', aplicada: true },
+      { nome: 'Tríplice viral', dose: '1ª dose · 12 meses', quando: 'dez/2025', aplicada: true },
+      { nome: 'Influenza', dose: 'Dose anual · campanha 2027', quando: 'abr/2027', aplicada: false }
+    ],
+    /* Medidas mensais da puericultura, do nascimento (mês 0) aos 24 meses */
+    peso: [3.2, 4.3, 5.4, 6.2, 6.8, 7.3, 7.7, 8.1, 8.4, 8.6, 8.2, 8.3, 8.9, 9.5, 9.9, 10.2, 10.4, 10.6, 10.8, 11.0, 11.2, 11.4, 11.6, 11.8, 12.0],
+    comprimento: [49.5, 54.2, 57.8, 60.8, 63.2, 65.2, 66.9, 68.5, 69.8, 71.1, 72.1, 73.1, 74.5, 75.9, 77.2, 78.3, 79.4, 80.4, 81.4, 82.3, 83.3, 84.2, 85.1, 86.1, 87.0],
+    eventos: [
+      { de: 10, ate: 11, curto: 'Bronquiolite', texto: '10–11m: bronquiolite, caiu para perto do P15' },
+      { de: 15, ate: 15, curto: 'Recuperação', texto: '15m: recuperação' }
+    ]
+  },
+
+  /* Padrão de Crescimento Infantil da OMS · meninos, 0 a 24 meses */
+  oms: {
+    peso: {   // kg
+      P3:  [2.5, 3.4, 4.4, 5.1, 5.6, 6.1, 6.4, 6.7, 7.0, 7.2, 7.5, 7.7, 7.8, 8.0, 8.2, 8.4, 8.5, 8.7, 8.9, 9.0, 9.2, 9.3, 9.5, 9.7, 9.8],
+      P15: [2.9, 3.9, 4.9, 5.6, 6.2, 6.7, 7.1, 7.4, 7.7, 7.9, 8.2, 8.4, 8.6, 8.8, 9.0, 9.2, 9.4, 9.6, 9.7, 9.9, 10.1, 10.3, 10.5, 10.6, 10.8],
+      P50: [3.3, 4.5, 5.6, 6.4, 7.0, 7.5, 7.9, 8.3, 8.6, 8.9, 9.2, 9.4, 9.6, 9.9, 10.1, 10.3, 10.5, 10.7, 10.9, 11.1, 11.3, 11.5, 11.8, 12.0, 12.2],
+      P85: [3.9, 5.1, 6.3, 7.2, 7.9, 8.4, 8.9, 9.3, 9.6, 10.0, 10.3, 10.5, 10.8, 11.1, 11.3, 11.6, 11.8, 12.0, 12.3, 12.5, 12.7, 13.0, 13.2, 13.4, 13.7],
+      P97: [4.3, 5.7, 7.0, 7.9, 8.6, 9.2, 9.7, 10.2, 10.5, 10.9, 11.2, 11.5, 11.8, 12.1, 12.4, 12.7, 12.9, 13.2, 13.5, 13.7, 14.0, 14.3, 14.5, 14.8, 15.1]
+    },
+    comprimento: (function () {   // cm
+      // Valores da OMS para os meses 0–16 e para o mês 24.
+      // Os meses 17 a 23 são interpolados linearmente entre o mês 16 e o mês 24.
+      var base = {
+        P3:  [[46.3, 51.1, 54.7, 57.6, 60.0, 61.9, 63.6, 65.1, 66.5, 67.7, 69.0, 70.2, 71.3, 72.4, 73.4, 74.4, 75.4], 82.1],
+        P15: [[47.9, 52.7, 56.4, 59.3, 61.7, 63.7, 65.4, 66.9, 68.3, 69.6, 70.9, 72.1, 73.3, 74.4, 75.5, 76.5, 77.5], 84.6],
+        P50: [[49.9, 54.7, 58.4, 61.4, 63.9, 65.9, 67.6, 69.2, 70.6, 72.0, 73.3, 74.5, 75.7, 76.9, 78.0, 79.1, 80.2], 87.8],
+        P85: [[51.8, 56.7, 60.5, 63.5, 66.0, 68.1, 69.8, 71.4, 72.9, 74.3, 75.6, 77.0, 78.2, 79.4, 80.6, 81.8, 82.9], 91.0],
+        P97: [[53.4, 58.4, 62.2, 65.3, 67.8, 69.9, 71.6, 73.2, 74.7, 76.2, 77.6, 78.9, 80.2, 81.5, 82.7, 83.9, 85.1], 93.6]
+      };
+      var out = {};
+      Object.keys(base).forEach(function (k) {
+        var a = base[k][0].slice(), v16 = a[16], v24 = base[k][1];
+        for (var m = 17; m <= 23; m++) a.push(Math.round((v16 + (v24 - v16) * (m - 16) / 8) * 100) / 100);
+        a.push(v24);
+        out[k] = a;
+      });
+      return out;
+    })()
+  },
+
   /* Profissional: agenda do dia */
   agendaHoje: [
     { hora: '08h30', nome: 'Paulo Siqueira', motivo: 'Primeira consulta', tipo: 'PARTICULAR' },
