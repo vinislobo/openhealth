@@ -19,3 +19,4 @@ Decisões D01–D16 estão no Product Plan v0.2 (`docs/`). Novas decisões a par
 | D29 | 2026-12-18 | Fase 2: telas desenhadas na prancha "Open Health — Telas" em lotes com gate por lote; se o prazo apertar, telas restantes vão direto para o HTML | 2 | Fundador |
 | D30 | 2026-12-18 | 🔒 Lote 1 aprovado: landing, cadastro/entrar, painel do paciente (com ajuste do fundador no passo 4: "Compartilhe com seu médico") | 2 | Fundador |
 | D31 | 2026-12-18 | 🔒 Lote 2 aprovado: nova consulta, revisar extração, detalhe da consulta (com parecer médico adicionado pelo fundador) | 2 | Fundador |
+| D32 | 2026-12-18 | 🔒 Lote 3 aprovado: acompanhante inteligente, histórico, detalhe do exame | 2 | Fundador |
