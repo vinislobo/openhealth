@@ -1290,7 +1290,267 @@
   };
 
 
-  /* @@TELAS_PROFISSIONAL@@ */
+  /* ======================== Área do profissional ======================== */
+  function proShell(ativo, miolo) {
+    function item(rota, rotulo, icone) {
+      var on = ativo === rota;
+      return '<a href="#' + rota + '"' + (on ? ' aria-current="page"' : '') + ' style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; text-decoration: none; font-size: 15px; ' + (on ? 'background: rgba(255,255,255,0.12); color: #FFFFFF; font-weight: 700' : 'color: #C9D8DA') + '">' + icone + rotulo + '</a>';
+    }
+    return '' +
+'<div class="pro-root" style="background: #F6F7F4; color: #13232A; font-family: \'Schibsted Grotesk\', sans-serif; display: flex; flex-wrap: wrap">' +
+  '<nav class="pro-nav" aria-label="Área do profissional" style="flex: 1 1 240px; max-width: 280px; background: #0E4D5A; color: #FFFFFF; padding: 28px 20px; display: flex; flex-direction: column; gap: 28px">' +
+    '<a href="#/pro" style="display: flex; align-items: center; gap: 10px; padding: 0 6px; color: #FFFFFF; text-decoration: none">' + logoSimbolo(28, '#FFFFFF') + wordmark(21) + '<span class="sr-only">Painel do profissional</span></a>' +
+    '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.14em; color: #C9D8DA; padding: 0 6px">ÁREA DO PROFISSIONAL</span>' +
+    '<div class="pro-nav-links" style="display: flex; flex-direction: column; gap: 4px">' +
+      item('/pro', 'Agenda e painel', ICO.proInicio) +
+      item('/pro/consulta', 'Consultas', ICO.proDoc) +
+      item('/pro/financeiro', 'Financeiro', ICO.proBarras) +
+      item('/pro/perfil', 'Meu perfil', ICO.proPessoa) +
+    '</div>' +
+    '<div style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 18px; display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 999px; background: #F6F7F4; color: #0E4D5A; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0" aria-hidden="true">HP</span><span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><b>Dra. Helena Prado</b><span style="color: #C9D8DA">Endocrinologia</span></span></div>' +
+    '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 9px; letter-spacing: 0.1em; color: #C9D8DA; border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; padding: 5px 10px; align-self: flex-start">DEMO · DADOS FICTÍCIOS</span>' +
+  '</nav>' +
+  '<div class="pro-main" style="flex: 999 1 560px; min-width: 0; padding: 36px 40px 96px; display: flex; flex-direction: column; gap: 28px">' + miolo + '</div>' +
+'</div>';
+  }
+  function proSec(txt, direita) {
+    return '<div class="sec" style="display: flex; justify-content: space-between; align-items: baseline"><span class="lbl">' + txt + '</span>' + (direita || '') + '</div>';
+  }
+  function proKv(k, v) {
+    return '<div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">' + k + '</span><span style="font-weight: 500; text-align: right">' + v + '</span></div>';
+  }
+  function proStat(n, rot, cor) {
+    return '<div class="sec" style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: \'Gloock\', serif; font-size: 48px; line-height: 1' + (cor ? '; color: ' + cor : '') + '">' + n + '</span><span style="font-size: 14px; color: #52636B">' + rot + '</span></div>';
+  }
+
+  /* ---------------------- 11 · Painel do profissional -------------------- */
+  TELAS.proPainel = function () {
+    var g = S.agenda.g, o = S.agenda.o;
+    var st = function (on) { return 'border-radius: 999px; padding: 10px 16px; font-family: inherit; font-size: 14px; font-weight: 700; transition: background-color 180ms ease; ' + (on ? 'background: #E3F0E9; color: #1E7A4C; border: 1px solid #E3F0E9' : 'background: #FFFFFF; color: #0E4D5A; border: 1px solid #0E4D5A'); };
+    var chipTipo = function (t) { return '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.08em; color: #52636B; border: 1px solid #D7DFDE; border-radius: 999px; padding: 5px 10px">' + t + '</span>'; };
+    var chipVinculo = S.vinculo === 'ativo'
+      ? '<span style="font-size: 12px; font-weight: 700; color: #0E4D5A; background: #E3EEF0; border-radius: 999px; padding: 6px 12px">histórico compartilhado</span>'
+      : S.vinculo === 'revogado'
+        ? '<span style="font-size: 12px; font-weight: 700; color: #52636B; background: #EEF2F1; border-radius: 999px; padding: 6px 12px">acesso revogado</span>'
+        : '<span style="font-size: 12px; font-weight: 500; color: #52636B; border: 1px dashed #7D8E92; border-radius: 999px; padding: 5px 12px">aguardando vínculo</span>';
+    var exames = D.examesAndamento.filter(function (e) { return !e.marina || S.vinculo === 'ativo'; });
+
+    return proShell('/pro', '' +
+  '<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end">' +
+    '<div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">' + D.hoje.curto + '</span><h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 44px; line-height: 1.05">Bom dia, Dra. Helena.</h1></div>' +
+    '<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center" role="group" aria-label="Sincronizar agenda (simulado)">' +
+      '<span style="font-size: 13px; color: #52636B">Sincronizar agenda:</span>' +
+      '<button type="button" data-act="syncAgenda" data-arg="g" aria-pressed="' + g + '" style="' + st(g) + '">' + (g ? '✓ Google Agenda' : 'Google Agenda') + '</button>' +
+      '<button type="button" data-act="syncAgenda" data-arg="o" aria-pressed="' + o + '" style="' + st(o) + '">' + (o ? '✓ Outlook' : 'Outlook') + '</button>' +
+    '</div>' +
+  '</div>' +
+  '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px">' +
+    proStat('5', 'consultas hoje') + proStat('2', 'exames para revisar', '#BE3329') + proStat('3', 'históricos compartilhados') + proStat('14', 'próximos 7 dias') +
+  '</div>' +
+  '<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">' +
+    '<section aria-label="Agenda de hoje" style="flex: 3 1 min(480px, 100%); min-width: 0; display: flex; flex-direction: column">' +
+      proSec('01 · AGENDA DE HOJE', '<a href="#/pro/consulta" style="font-size: 14px; font-weight: 700; text-decoration: none">+ Vincular paciente</a>') +
+      cada(D.agendaHoje, function (a) {
+        return '<a href="#/pro/consulta" style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid #D7DFDE; text-decoration: none; color: #13232A">' +
+          '<span style="width: 64px; flex-shrink: 0; font-family: \'Gloock\', serif; font-size: 24px">' + a.hora + '</span>' +
+          '<span style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 700; font-size: 16px">' + a.nome + '</span><span style="font-size: 14px; color: #52636B">' + a.motivo + '</span></span>' +
+          se(a.marina, chipVinculo) + chipTipo(a.tipo) +
+        '</a>';
+      }) +
+      '<div style="margin-top: 22px">' + proSec('02 · PRÓXIMOS DIAS') + '</div>' +
+      '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px">' +
+        cada(D.proximosDias, function (d) {
+          return '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 11px; color: #52636B">' + d.dia + '</span><span style="font-family: \'Gloock\', serif; font-size: 26px">' + d.n + '</span><span style="font-size: 13px; color: #52636B">' + d.sub + '</span></div>';
+        }) +
+      '</div>' +
+    '</section>' +
+    '<section aria-label="Exames em andamento" style="flex: 2 1 min(320px, 100%); min-width: 0; display: flex; flex-direction: column">' +
+      proSec('03 · EXAMES EM ANDAMENTO') +
+      cada(exames, function (e) {
+        return '<div style="padding: 14px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 700; font-size: 15px">' + e.nome + '</span><span style="font-size: 14px">' + e.exame + '</span><span style="font-size: 13px; color: ' + e.cor + '; font-weight: 500">' + e.status + '</span></div>';
+      }) +
+      '<span style="font-size: 13px; line-height: 1.5; color: #52636B; margin-top: 14px">Você só vê exames de pacientes que compartilharam o histórico com você, e só enquanto o acesso estiver ativo.</span>' +
+    '</section>' +
+  '</div>');
+  };
+  ACOES.syncAgenda = function (k) {
+    mudar(function (s) { s.agenda[k] = !s.agenda[k]; });
+    var nome = k === 'g' ? 'Google Agenda' : 'Outlook';
+    toast(S.agenda[k] ? 'Sincronizado com ' + nome + ' (simulado)' : nome + ' desconectado');
+  };
+
+  /* -------------------- 12 · Consulta (profissional) --------------------- */
+  TELAS.proConsulta = function () {
+    var u = ui('/pro/consulta', { token: D.token, erro: '' });
+    var an = S.anotacao;
+    var titulo = '<div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">CONSULTA · 18 DEZ 2026 · 16H</span><h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 44px; line-height: 1.05">Retorno · Marina Exemplo</h1></div>';
+
+    var formVinculo = '<div class="revela" style="display: flex; flex-wrap: wrap; gap: 32px; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 24px; padding: 32px">' +
+      '<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 30px; line-height: 1.1">Vincule a consulta ao Open Health da paciente.</h2><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #52636B">Leia o QR code no celular da paciente ou digite o token que ela mostrar. Você verá só o que ela liberou, pelo tempo que ela escolheu.</p></div>' +
+      '<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px">' +
+        '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Token da paciente<input type="text" data-input="tokenPro" data-enter="vincularPro" data-foco="token" value="' + esc(u.token) + '" autocomplete="off" spellcheck="false" aria-describedby="token-ajuda' + (u.erro ? ' token-erro' : '') + '"' + (u.erro ? ' aria-invalid="true"' : '') + ' style="font-family: \'Spline Sans Mono\', monospace; font-size: 22px; letter-spacing: 0.12em; padding: 14px; border: 1px solid ' + (u.erro ? '#BE3329' : '#7D8E92') + '; border-radius: 12px; color: #0E4D5A; text-transform: uppercase"></label>' +
+        '<span id="token-ajuda" style="font-size: 12px; color: #52636B">Na demo, o token da Marina é ' + D.token + '.</span>' +
+        se(u.erro, '<span id="token-erro" role="alert" style="font-size: 13px; color: #BE3329; font-weight: 500">' + u.erro + '</span>') +
+        '<div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" data-act="vincularPro" style="border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 14px 24px; font-family: inherit; font-size: 15px; font-weight: 700">Vincular</button><button type="button" data-act="vincularPro" data-arg="qr" style="border: 1px solid #0E4D5A; background: #FFFFFF; color: #0E4D5A; border-radius: 999px; padding: 13px 22px; font-family: inherit; font-size: 15px; font-weight: 700">Ler QR code</button></div>' +
+      '</div></div>';
+
+    if (S.vinculo !== 'ativo') {
+      var revogado = S.vinculo === 'revogado';
+      return proShell('/pro/consulta', titulo +
+        (revogado
+          ? '<div role="status" style="display: flex; flex-direction: column; gap: 10px; background: #EEF2F1; border: 1px solid #D7DFDE; border-radius: 24px; padding: 28px 32px">' +
+              '<span class="lbl">ACESSO INDISPONÍVEL</span>' +
+              '<h2 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 30px; line-height: 1.1">Acesso revogado pela paciente</h2>' +
+              '<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #52636B; max-width: 640px">Marina Exemplo encerrou o compartilhamento. Exames, parecer, perguntas e dados desta consulta não ficam mais visíveis para você. Suas anotações já sincronizadas continuam no histórico dela.</p>' +
+              (u.novoToken ? '' : '<button type="button" data-act="novoTokenPro" style="align-self: flex-start; margin-top: 6px; border: 1px solid #0E4D5A; background: #FFFFFF; color: #0E4D5A; border-radius: 999px; padding: 12px 20px; font-family: inherit; font-size: 15px; font-weight: 700">Vincular com novo token</button>') +
+            '</div>' + se(u.novoToken, formVinculo)
+          : formVinculo));
+    }
+
+    var perguntas = D.perguntas.filter(function (p, i) { return !!S.perguntas[i]; }).map(function (p) { return p.texto; });
+    if (S.duvidaDose) perguntas.push(D.perguntaDose);
+    var rascunho = u.rascunho != null ? u.rascunho : an.texto;
+    var alterado = an.salva && rascunho !== an.texto;
+
+    return proShell('/pro/consulta', titulo +
+  '<div class="revela" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: #E3EEF0; border-radius: 14px; padding: 14px 18px; font-size: 14px; line-height: 1.5"><b style="color: #0E4D5A">Acesso concedido pela paciente até 19/12, 23h59.</b><span>Você vê esta consulta e os exames do tratamento de hipotireoidismo. Você não pode editar o histórico.</span></div>' +
+  '<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">' +
+    '<section aria-label="Compartilhado pela paciente" style="flex: 1 1 min(380px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 14px">' +
+      proSec('01 · COMPARTILHADO PELA PACIENTE') +
+      '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px">' +
+        '<span style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 16px">TSH · 4 resultados</b><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 11px; color: #52636B">LAB. HORIZONTE</span></span>' +
+        '<span style="display: flex; gap: 18px; align-items: flex-end"><span style="font-family: \'Gloock\', serif; font-size: 44px; line-height: 1; color: #0E4D5A">2,8</span><svg width="240" height="56" viewBox="0 0 240 56" aria-hidden="true" style="min-width: 0"><rect x="0" y="26" width="240" height="24" fill="#0E4D5A" opacity="0.07"></rect><polyline points="6,6 82,18 158,28 232,34" fill="none" stroke="#0E4D5A" stroke-width="1.5"></polyline><circle cx="6" cy="6" r="2.5" fill="#0E4D5A"></circle><circle cx="82" cy="18" r="2.5" fill="#0E4D5A"></circle><circle cx="158" cy="28" r="2.5" fill="#0E4D5A"></circle><circle cx="232" cy="34" r="4.5" fill="#F26A4B"></circle></svg></span>' +
+        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 11px; color: #52636B">MAR 6,8 · JUN 4,9 · SET 3,6 · NOV 2,8 mUI/L</span>' +
+        '<a href="#laudos" data-toast="Na demo, os laudos de origem são ilustrativos" style="font-size: 14px; font-weight: 700; text-decoration: none">Abrir laudos de origem</a>' +
+      '</div>' +
+      proKv('T4 livre', '1,2 ng/dL · nov/26') +
+      proKv('Medicação em uso', 'Levotiroxina 75 mcg · 1x ao dia') +
+      proKv('Parecer da última consulta', 'Ganho de peso repentino, queda de cabelo e fadiga intensa') +
+      '<div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Alergias, perfil e outras consultas</span><span style="color: #52636B; font-style: italic">Não compartilhado</span></div>' +
+      '<div style="border-left: 2px solid #F26A4B; padding: 4px 0 4px 14px; display: flex; flex-direction: column; gap: 4px">' +
+        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #52636B">PERGUNTAS QUE A PACIENTE TROUXE · ' + perguntas.length + '</span>' +
+        (perguntas.length
+          ? '<ol style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.5">' + cada(perguntas, function (t) { return '<li>' + t + '</li>'; }) + '</ol>'
+          : '<span style="font-size: 14px; line-height: 1.5; color: #52636B">A paciente ainda não marcou perguntas para esta consulta.</span>') +
+      '</div>' +
+    '</section>' +
+    '<section aria-label="Dados da consulta e anotações" style="flex: 1 1 min(380px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 14px">' +
+      proSec('02 · DADOS DA CONSULTA', '<a href="#editar" data-toast="Na demo, os dados da consulta não são editáveis" style="font-size: 14px; font-weight: 700; text-decoration: none">Editar<span class="sr-only"> dados da consulta</span></a>') +
+      '<div style="display: flex; flex-direction: column">' +
+        proKv('Especialidade', 'Endocrinologia') + proKv('Tipo de profissional', 'Médica') + proKv('Profissional', 'Dra. Helena Prado') +
+        proKv('Registro', 'CRM 000000-SP (fictício)') + proKv('Clínica', 'Clínica Aurora') + proKv('Endereço', 'Rua das Acácias, 120 · São Paulo') +
+        proKv('Data', consultaAtual().dataCurta + ' · 16h') + proKv('Informações adicionais', '“Cansaço à tarde”') +
+      '</div>' +
+      proSec('03 · SUAS ANOTAÇÕES') +
+      '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Anotação para a paciente<textarea rows="4" data-input="rascunhoPro" data-foco="anotacao" style="font-family: inherit; font-size: 16px; line-height: 1.5; padding: 14px; border: 1px solid #7D8E92; border-radius: 12px; color: #13232A; resize: vertical">' + esc(rascunho) + '</textarea></label>' +
+      '<div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap"><button type="button" data-act="salvarAnotacao" style="border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 14px 24px; font-family: inherit; font-size: 15px; font-weight: 700">Salvar e sincronizar</button>' +
+        '<span id="sync-status" aria-live="polite" style="font-size: 14px; ' + (an.salva && !alterado ? 'color: #1E7A4C; font-weight: 700' : 'color: #52636B') + '">' +
+          (an.salva ? (alterado ? 'Alterações ainda não sincronizadas' : '✓ Sincronizada com a paciente às ' + (an.hora || '16h41')) : 'A paciente vê a anotação no app dela') +
+        '</span></div>' +
+    '</section>' +
+  '</div>');
+  };
+  ACOES.tokenPro = function (v) { var u = ui('/pro/consulta'); u.token = v; if (u.erro) { u.erro = ''; } };
+  ACOES.vincularPro = function (arg) {
+    var u = ui('/pro/consulta', { token: D.token, erro: '' });
+    var campo = viewEl.querySelector('[data-input="tokenPro"]');
+    var valor = (campo ? campo.value : u.token || '').toUpperCase().replace(/\s+/g, '');
+    if (arg !== 'qr' && valor.replace(/-/g, '') !== D.token.replace(/-/g, '')) {
+      u.token = campo ? campo.value : u.token;
+      u.erro = valor ? 'Token não encontrado. Confira com a paciente.' : 'Digite o token que a paciente mostrar.';
+      render(false);
+      var c2 = viewEl.querySelector('[data-input="tokenPro"]');
+      if (c2) c2.focus();
+      return;
+    }
+    u.erro = ''; u.novoToken = false;
+    mudar(function (s) { s.vinculo = 'ativo'; });
+    toast(arg === 'qr' ? 'QR lido (simulado) · paciente vinculada' : 'Paciente vinculada');
+  };
+  ACOES.novoTokenPro = function () {
+    mudarUI('/pro/consulta', function (u) { u.novoToken = true; u.token = D.token; u.erro = ''; });
+    var c = viewEl.querySelector('[data-input="tokenPro"]');
+    if (c) c.focus();
+  };
+  ACOES.rascunhoPro = function (v) {
+    var u = ui('/pro/consulta'); u.rascunho = v;
+    var st = document.getElementById('sync-status');
+    if (st && S.anotacao.salva) {
+      var mudou = v !== S.anotacao.texto;
+      st.textContent = mudou ? 'Alterações ainda não sincronizadas' : '✓ Sincronizada com a paciente às ' + (S.anotacao.hora || '16h41');
+      st.style.color = mudou ? '#52636B' : '#1E7A4C';
+      st.style.fontWeight = mudou ? '400' : '700';
+    }
+  };
+  ACOES.salvarAnotacao = function () {
+    var campo = viewEl.querySelector('[data-input="rascunhoPro"]');
+    var texto = (campo ? campo.value : D.anotacaoPadrao).trim();
+    if (!texto) { toast('Escreva a anotação antes de salvar'); if (campo) campo.focus(); return; }
+    ui('/pro/consulta').rascunho = texto;
+    mudar(function (s) { s.anotacao = { texto: texto, salva: true, hora: '16h41' }; });
+    toast('Sincronizado');
+  };
+
+  /* ---------------------- 13 · Perfil do profissional -------------------- */
+  TELAS.proPerfil = function () {
+    var agendas = [];
+    if (S.agenda.g) agendas.push('Google Agenda');
+    if (S.agenda.o) agendas.push('Outlook');
+    var bloco = function (titulo, linhas) {
+      return '<div style="display: flex; flex-direction: column">' + proSec(titulo) + linhas + '</div>';
+    };
+    return proShell('/pro/perfil', '' +
+  '<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center">' +
+    '<span style="position: relative; flex-shrink: 0"><span style="width: 112px; height: 112px; border-radius: 999px; background: #0E4D5A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: \'Gloock\', serif; font-size: 44px" aria-hidden="true">HP</span><button type="button" data-act="trocarFoto" aria-label="Trocar foto" style="position: absolute; right: 0; bottom: 0; width: 40px; height: 40px; border-radius: 999px; border: 3px solid #F6F7F4; background: #F26A4B; display: flex; align-items: center; justify-content: center">' + ICO.camera(18) + '</button></span>' +
+    '<div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">MEU PERFIL</span><h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 44px; line-height: 1.05">Dra. Helena Prado</h1><span style="font-size: 16px; color: #52636B">Médica · Endocrinologia · CRM 000000-SP (fictício)</span></div>' +
+    '<a href="#editar" data-toast="Na demo, a edição do perfil não está disponível" style="margin-left: auto; border: 1px solid #0E4D5A; border-radius: 999px; padding: 12px 22px; font-weight: 700; text-decoration: none">Editar perfil</a>' +
+  '</div>' +
+  '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 40px">' +
+    bloco('01 · DADOS PROFISSIONAIS', proKv('Nome', 'Helena Prado') + proKv('Tipo de profissional', 'Médica') + proKv('Especialidade', 'Endocrinologia') + proKv('Registro', 'CRM 000000-SP (fictício)')) +
+    bloco('02 · CONTATO', proKv('E-mail', 'helena@exemplo.com') + proKv('Telefone', '(11) 90000-0001') +
+      (agendas.length ? proKv('Agenda sincronizada', agendas.join(' · ')) : '<div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Agenda sincronizada</span><a href="#/pro" style="font-weight: 500; text-align: right">Nenhuma · sincronizar</a></div>')) +
+  '</div>' +
+  proSec('03 · LOCAIS DE ATENDIMENTO', '<a href="#novo-local" data-toast="Na demo, novos locais não podem ser adicionados" style="font-size: 14px; font-weight: 700; text-decoration: none">+ Adicionar local</a>') +
+  '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">' +
+    cada(D.locais, function (l) {
+      return '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #0E4D5A; background: #E3EEF0; border-radius: 999px; padding: 4px 10px; align-self: flex-start">' + l.tipo + '</span><span style="font-family: \'Gloock\', serif; font-size: 22px">' + l.nome + '</span><span style="font-size: 14px; color: #52636B">' + l.end + '</span><span style="font-size: 13px">' + l.dias + '</span></div>';
+    }) +
+  '</div>');
+  };
+
+  /* ------------------------ 14 · Painel financeiro ----------------------- */
+  TELAS.proFinanceiro = function () {
+    var mono11 = 'font-family: \'Spline Sans Mono\', monospace; font-size: 11px; color: #52636B';
+    return proShell('/pro/financeiro', '' +
+  '<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end"><div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">PAINEL FINANCEIRO · DEZEMBRO 2026</span><h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 44px; line-height: 1.05">Seu mês, sem planilha.</h1></div><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #2A5FA8; border: 1px solid #2A5FA8; border-radius: 999px; padding: 5px 10px">VALORES FICTÍCIOS</span></div>' +
+  '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px">' +
+    '<div class="sec" style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #52636B">Faturamento do mês</span><span style="font-family: \'Gloock\', serif; font-size: 48px; line-height: 1">R$ 18.720</span><span style="font-size: 13px; color: #1E7A4C; font-weight: 500">+11% vs. novembro</span></div>' +
+    '<div class="sec" style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #52636B">A receber</span><span style="font-family: \'Gloock\', serif; font-size: 48px; line-height: 1">R$ 8.350</span><span style="font-size: 13px; color: #52636B">3 fontes pagadoras</span></div>' +
+    '<div class="sec" style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #52636B">Consultas no mês</span><span style="font-family: \'Gloock\', serif; font-size: 48px; line-height: 1">52</span><span style="font-size: 13px; color: #52636B">ticket médio R$ 360</span></div>' +
+  '</div>' +
+  '<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">' +
+    '<section aria-label="Consultas por mês e particular × convênio" style="flex: 3 1 min(420px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 18px">' +
+      proSec('01 · CONSULTAS POR MÊS') +
+      '<div role="img" aria-label="Consultas por mês: julho 38, agosto 41, setembro 44, outubro 40, novembro 47, dezembro 52" style="display: flex; gap: 14px; align-items: flex-end; height: 220px; border-bottom: 1px solid #D7DFDE">' +
+        cada(D.consultasMes, function (m, i) {
+          var ultimo = i === D.consultasMes.length - 1;
+          return '<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; justify-content: flex-end" aria-hidden="true"><span style="' + mono11 + '">' + m.n + '</span><span style="width: 100%; max-width: 56px; height: ' + m.h + 'px; background: ' + (ultimo ? '#F26A4B' : '#0E4D5A') + '; border-radius: 6px 6px 0 0"></span><span style="' + mono11 + '">' + m.mes + '</span></div>';
+        }) +
+      '</div>' +
+      proSec('02 · PARTICULAR × CONVÊNIO') +
+      '<div style="display: flex; height: 18px; border-radius: 999px; overflow: hidden" aria-hidden="true"><span style="width: 38%; background: #0E4D5A"></span><span style="width: 62%; background: #7D8E92"></span></div>' +
+      '<div style="display: flex; gap: 28px; font-size: 14px; flex-wrap: wrap"><span style="display: flex; gap: 8px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 3px; background: #0E4D5A" aria-hidden="true"></span><b>Particular</b> 38% · R$ 7.110</span><span style="display: flex; gap: 8px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 3px; background: #7D8E92" aria-hidden="true"></span><b>Convênio</b> 62% · R$ 11.610</span></div>' +
+    '</section>' +
+    '<section aria-label="A receber" style="flex: 2 1 min(300px, 100%); min-width: 0; display: flex; flex-direction: column">' +
+      proSec('03 · A RECEBER') +
+      cada(D.aReceber, function (r) {
+        return '<div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px; align-items: baseline"><span style="display: flex; flex-direction: column; gap: 2px"><b>' + r.fonte + '</b><span style="color: #52636B; font-size: 13px">' + r.tipo + '</span></span><span style="display: flex; flex-direction: column; gap: 2px; text-align: right"><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 15px">' + r.valor + '</span><span style="color: #52636B; font-size: 12px">' + r.ate + '</span></span></div>';
+      }) +
+      '<span style="font-size: 13px; line-height: 1.5; color: #52636B; margin-top: 14px">Painel de gestão, não contábil. Os valores vêm das consultas registradas na sua agenda.</span>' +
+    '</section>' +
+  '</div>');
+  };
+
 
   /* ========================================================================
      Rotas
