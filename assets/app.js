@@ -129,7 +129,7 @@
     return '<svg width="' + tam + '" height="' + tam + '" viewBox="0 0 48 48" aria-hidden="true"><path d="M40 24 A16 16 0 1 1 32 10.14" fill="none" stroke="' + traco + '" stroke-width="5" stroke-linecap="round"></path><circle cx="37.86" cy="16" r="4" fill="#F26A4B"></circle></svg>';
   }
   function wordmark(tam) {
-    return '<span style="font-family: \'Familjen Grotesk\', sans-serif; font-size: ' + tam + 'px; letter-spacing: -0.02em"><b style="font-weight: 700">open</b> <span style="font-weight: 600">health</span></span>';
+    return '<span style="font-family: var(--f-titulo); font-size: ' + tam + 'px; letter-spacing: -0.02em"><b>open</b> <span style="font-weight: 600">health</span></span>';
   }
   function selo(txt, claro) { return '<span class="selo' + (claro ? ' selo-claro' : '') + '">' + txt + '</span>'; }
 
@@ -183,7 +183,7 @@
   /** Estado vazio (primeiro uso) */
   function blocoVazio() {
     return '<div class="vazio">' +
-      '<p style="margin: 0; font-size: 15px; line-height: 1.5"><span style="display: block; font-family: \'Gloock\', serif; font-size: 24px; line-height: 1.15; margin-bottom: 6px">Nada por aqui ainda.</span> Comece pela última consulta: uma foto da receita já resolve.</p>' +
+      '<p style="margin: 0; font-size: 15px; line-height: 1.5"><span style="display: block; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 24px; line-height: 1.15; margin-bottom: 6px">Nada por aqui ainda.</span> Comece pela última consulta: uma foto da receita já resolve.</p>' +
       '<a href="#/consulta/nova" class="btn-primario" data-act="novaConsulta" data-arg="foto" style="font-size: 15px; padding: 14px">+ Nova consulta</a>' +
       '</div>';
   }
@@ -219,21 +219,21 @@
     }
     function passo(n, titulo, texto, destaque) {
       return '<div style="display: flex; flex-direction: column; gap: 14px">' +
-        '<span style="width: 48px; height: 48px; border-radius: 999px; background: ' + (destaque ? '#F26A4B' : '#F6F7F4') + '; border: 2px solid ' + (destaque ? '#F26A4B' : '#0E4D5A') + '; display: flex; align-items: center; justify-content: center; font-family: \'Spline Sans Mono\', monospace; font-size: 14px; font-weight: 500; color: #13232A">' + n + '</span>' +
-        '<h3 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 26px">' + titulo + '</h3>' +
+        '<span style="width: 48px; height: 48px; border-radius: 999px; background: ' + (destaque ? '#F26A4B' : '#F6F7F4') + '; border: 2px solid ' + (destaque ? '#F26A4B' : '#0E4D5A') + '; display: flex; align-items: center; justify-content: center; font-family: var(--f-ui); font-size: 14px; font-weight: 500; color: #13232A">' + n + '</span>' +
+        '<h3 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 26px">' + titulo + '</h3>' +
         '<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #52636B">' + texto + '</p></div>';
     }
     function recurso(letra, titulo, texto) {
-      return '<div style="border-top: 1px solid #D7DFDE; padding: 22px 0; display: flex; gap: 20px"><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 12px; color: #52636B; padding-top: 6px">' + letra + '</span><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 24px">' + titulo + '</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #52636B">' + texto + '</p></div></div>';
+      return '<div style="border-top: 1px solid #D7DFDE; padding: 22px 0; display: flex; gap: 20px"><span style="font-family: var(--f-ui); font-size: 12px; color: #52636B; padding-top: 6px">' + letra + '</span><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 24px">' + titulo + '</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #52636B">' + texto + '</p></div></div>';
     }
     function numero(n, texto) {
-      return '<div style="border-top: 1px solid #13232A; padding-top: 18px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: \'Gloock\', serif; font-size: 64px; line-height: 1; color: #0E4D5A">' + n + '</span><span style="font-size: 16px; line-height: 1.5">' + texto + '</span></div>';
+      return '<div style="border-top: 1px solid #13232A; padding-top: 18px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 64px; line-height: 1; color: #0E4D5A">' + n + '</span><span style="font-size: 16px; line-height: 1.5">' + texto + '</span></div>';
     }
     var campo = 'font-family: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid #7D8E92; border-radius: 12px; color: #13232A';
     var parceiro = '<div style="height: 56px; background: #FFFFFF; border: 1px dashed #7D8E92; color: #52636B; display: flex; align-items: center; justify-content: center; font-size: 12px">Logo parceiro</div>';
 
     return '' +
-'<div style="background: #F6F7F4; color: #13232A; font-family: \'Schibsted Grotesk\', sans-serif">' +
+'<div style="background: #F6F7F4; color: #13232A; font-family: var(--f-ui)">' +
   '<div style="background: #0E4D5A; color: #FFFFFF">' +
     '<div style="max-width: 1240px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.18)">' +
       '<a href="#topo" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none">' + logoSimbolo(32, '#FFFFFF') + wordmark(24) + '<span class="sr-only">Open Health, início</span></a>' +
@@ -242,16 +242,16 @@
         '<a href="#recursos" style="color: #C9D8DA; text-decoration: none">Recursos</a>' +
         '<a href="#profissionais" style="color: #C9D8DA; text-decoration: none">Para profissionais</a>' +
         '<a href="#/entrar" style="color: #FFFFFF; text-decoration: none; font-weight: 500">Entrar</a>' +
-        '<a href="#cadastro" style="background: #FFFFFF; color: #0E4D5A; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 999px">Criar conta</a>' +
+        '<a href="#cadastro" style="background: #FFFFFF; color: #0E4D5A; text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 999px">Criar conta</a>' +
       '</nav>' +
     '</div>' +
     '<div id="topo" style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">' +
       '<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 28px">' +
-        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 12px; letter-spacing: 0.14em; color: #C9D8DA">SEU REGISTRO PESSOAL DE SAÚDE</span>' +
-        '<h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: clamp(44px, 6vw, 80px); line-height: 1.0; letter-spacing: -0.015em">Toda a sua história de saúde, num caderno que é só seu.</h1>' +
+        '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #C9D8DA">SEU REGISTRO PESSOAL DE SAÚDE</span>' +
+        '<h1 style="margin: 0; font-family: var(--f-titulo); font-weight: 600; font-size: clamp(44px, 6vw, 80px); line-height: 1.0; letter-spacing: -0.015em">Toda a sua história de saúde, num caderno que é só seu.</h1>' +
         '<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #C9D8DA; max-width: 520px">Receita, exame e consulta num lugar só. Você chega preparado na próxima consulta e decide quem vê o quê, por quanto tempo.</p>' +
         '<div style="display: flex; flex-wrap: wrap; gap: 14px">' +
-          '<a href="#cadastro" data-act="landingPapel" data-arg="paciente" style="background: #F26A4B; color: #13232A; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 28px; border-radius: 999px">Criar minha conta grátis</a>' +
+          '<a href="#cadastro" data-act="landingPapel" data-arg="paciente" style="background: #F26A4B; color: #13232A; text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 28px; border-radius: 999px">Criar minha conta grátis</a>' +
           '<a href="#profissionais" style="color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 16px; padding: 15px 26px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.45)">Sou profissional de saúde</a>' +
         '</div>' +
       '</div>' +
@@ -263,14 +263,14 @@
     numero('76%', 'guardam exames em arquivos soltos, pastas ou acabam perdendo.') +
     numero('42%', 'de quem guarda assim já precisou refazer um exame.') +
     numero('4 de 5', 'profissionais ouvidos recebem pacientes sem os exames essenciais.') +
-    '<span style="grid-column: 1 / -1; font-family: \'Spline Sans Mono\', monospace; font-size: 11px; letter-spacing: 0.08em; color: #52636B">PESQUISA OPEN HEALTH · AGO/2026 · 66 PACIENTES E 5 PROFISSIONAIS · AMOSTRA NÃO REPRESENTATIVA</span>' +
+    '<span style="grid-column: 1 / -1; font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">PESQUISA OPEN HEALTH · AGO/2026 · 66 PACIENTES E 5 PROFISSIONAIS · AMOSTRA NÃO REPRESENTATIVA</span>' +
   '</div>' +
 
   '<div id="como" style="background: #FFFFFF; border-top: 1px solid #D7DFDE; border-bottom: 1px solid #D7DFDE">' +
     '<div style="max-width: 1240px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 48px">' +
       '<div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">' +
-        '<h2 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: clamp(36px, 4vw, 52px); line-height: 1.05; max-width: 640px">Do papel solto ao histórico que se explica sozinho.</h2>' +
-        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 12px; letter-spacing: 0.14em; color: #52636B">01 · COMO FUNCIONA</span>' +
+        '<h2 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: clamp(36px, 4vw, 52px); line-height: 1.05; max-width: 640px">Do papel solto ao histórico que se explica sozinho.</h2>' +
+        '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">01 · COMO FUNCIONA</span>' +
       '</div>' +
       '<div style="position: relative">' +
         '<div style="position: absolute; left: 0; right: 0; top: 23px; height: 2px; background: #0E4D5A" aria-hidden="true"></div>' +
@@ -286,8 +286,8 @@
 
   '<div id="recursos" style="max-width: 1240px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 40px">' +
     '<div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">' +
-      '<h2 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: clamp(36px, 4vw, 52px); line-height: 1.05; max-width: 640px">Tudo o que a sua saúde precisa lembrar.</h2>' +
-      '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 12px; letter-spacing: 0.14em; color: #52636B">02 · RECURSOS</span>' +
+      '<h2 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: clamp(36px, 4vw, 52px); line-height: 1.05; max-width: 640px">Tudo o que a sua saúde precisa lembrar.</h2>' +
+      '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">02 · RECURSOS</span>' +
     '</div>' +
     '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); column-gap: 48px">' +
       recurso('A', 'Painel de saúde', 'O tratamento atual em primeiro lugar, com consultas, medicação e exames ligados a ele.') +
@@ -302,24 +302,24 @@
   '<div id="profissionais" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">' +
     '<div style="flex: 1 1 460px; aspect-ratio: 16 / 10; background: #E7ECEA; border: 1px dashed #7D8E92; color: #52636B; display: flex; align-items: center; justify-content: center; font-size: 14px">Banner · área do profissional</div>' +
     '<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 18px">' +
-      '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 12px; letter-spacing: 0.14em; color: #52636B">03 · PARA PROFISSIONAIS</span>' +
-      '<h2 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.08">Menos tempo reconstruindo histórico. Mais tempo de consulta.</h2>' +
+      '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">03 · PARA PROFISSIONAIS</span>' +
+      '<h2 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.08">Menos tempo reconstruindo histórico. Mais tempo de consulta.</h2>' +
       '<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #52636B">Agenda do dia, pacientes com exames em andamento e um painel financeiro enxuto. O paciente compartilha, você lê com origem e data de cada informação.</p>' +
-      '<a href="#cadastro" data-act="landingPapel" data-arg="pro" style="align-self: flex-start; color: #0E4D5A; font-weight: 700; text-decoration: none; border-bottom: 2px solid #0E4D5A; padding-bottom: 2px">Criar conta profissional</a>' +
+      '<a href="#cadastro" data-act="landingPapel" data-arg="pro" style="align-self: flex-start; color: #0E4D5A; font-weight: 600; text-decoration: none; border-bottom: 2px solid #0E4D5A; padding-bottom: 2px">Criar conta profissional</a>' +
     '</div>' +
   '</div>' +
 
   '<div style="border-top: 1px solid #D7DFDE; border-bottom: 1px solid #D7DFDE">' +
     '<div style="max-width: 1240px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">' +
-      '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 12px; letter-spacing: 0.14em; color: #52636B">PARCEIROS</span>' +
+      '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">PARCEIROS</span>' +
       '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 20px; flex: 1 1 640px">' + parceiro + parceiro + parceiro + parceiro + parceiro + '</div>' +
     '</div>' +
   '</div>' +
 
   '<div id="cadastro" style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 56px">' +
     '<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px">' +
-      '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 12px; letter-spacing: 0.14em; color: #52636B">04 · COMECE AGORA</span>' +
-      '<h2 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: clamp(36px, 4vw, 56px); line-height: 1.02">Abra o seu caderno. Leva um minuto.</h2>' +
+      '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">04 · COMECE AGORA</span>' +
+      '<h2 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: clamp(36px, 4vw, 56px); line-height: 1.02">Abra o seu caderno. Leva um minuto.</h2>' +
       '<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #52636B; max-width: 440px">Seus dados são seus. Nada é compartilhado sem a sua escolha, e você pode revogar qualquer acesso.</p>' +
     '</div>' +
     '<form aria-label="Criar conta (simulado)" style="flex: 1 1 min(420px, 100%); background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 18px">' +
@@ -336,7 +336,7 @@
 
   '<footer style="background: #13232A; color: #C9D8DA">' +
     '<div style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 88px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; font-size: 13px; line-height: 1.5">' +
-      '<span style="font-family: \'Familjen Grotesk\', sans-serif; font-size: 20px; color: #FFFFFF"><b style="font-weight: 700">open</b> <span style="font-weight: 600">health</span></span>' +
+      '<span style="font-family: var(--f-titulo); font-size: 20px; color: #FFFFFF"><b>open</b> <span style="font-weight: 600">health</span></span>' +
       '<span style="max-width: 620px">Open Health é um registro pessoal de saúde. Não é prontuário oficial, não faz diagnóstico e não substitui orientação profissional. Em emergência, ligue 192.</span>' +
     '</div>' +
   '</footer>' +
@@ -366,7 +366,7 @@
       '<a href="#/" style="display: flex; align-items: center; gap: 8px; color: #FFFFFF; text-decoration: none">' + logoSimbolo(26, '#FFFFFF') + wordmark(19) + '<span class="sr-only">Voltar para a página inicial</span></a>' +
       '<span class="selo selo-claro">DEMO · FICTÍCIO</span>' +
     '</div>' +
-    '<h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 38px; line-height: 1.05">' + (login ? 'Que bom te ver de volta.' : 'Abra o seu caderno de saúde.') + '</h1>' +
+    '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 38px; line-height: 1.05">' + (login ? 'Que bom te ver de volta.' : 'Abra o seu caderno de saúde.') + '</h1>' +
   '</div>' +
   '<form aria-label="' + (login ? 'Entrar (simulado)' : 'Criar conta (simulado)') + '" style="padding: 24px; display: flex; flex-direction: column; gap: 16px; flex-grow: 1">' +
     '<div style="display: flex; border-bottom: 1px solid #D7DFDE" role="group" aria-label="Criar conta ou entrar">' + aba('signup', 'Criar conta') + aba('login', 'Entrar') + '</div>' +
@@ -401,18 +401,18 @@
         '<button type="button" data-act="notificacoes" aria-label="Notificações' + (vazio ? '' : ' · 1 nova') + '" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #D7DFDE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; position: relative">' + ICO.sino +
           se(!vazio, '<span style="position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 999px; background: #F26A4B"></span>') +
         '</button>' +
-        '<a href="#/perfil" aria-label="Perfil" style="width: 44px; height: 44px; border-radius: 999px; background: #0E4D5A; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px">ME</a>' +
+        '<a href="#/perfil" aria-label="Perfil" style="width: 44px; height: 44px; border-radius: 999px; background: #0E4D5A; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px">ME</a>' +
       '</div>' +
     '</div>' +
     '<div style="display: flex; flex-direction: column; gap: 4px">' +
       '<span class="lbl">' + D.hoje.curto + '</span>' +
-      '<h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 36px; line-height: 1.05">Olá, Marina.</h1>' +
+      '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 36px; line-height: 1.05">Olá, Marina.</h1>' +
     '</div>' +
     se(!vazio,
     '<a href="#/consulta" style="background: #0E4D5A; color: #FFFFFF; border-radius: 16px; padding: 16px; display: flex; gap: 14px; align-items: center; text-decoration: none">' +
-      '<span style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.12); display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 9px; letter-spacing: 0.08em; color: #C9D8DA">HOJE</span><span style="font-family: \'Gloock\', serif; font-size: 18px; line-height: 1">16h</span></span>' +
+      '<span style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.12); display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.08em; color: #C9D8DA">HOJE</span><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 18px; line-height: 1">16h</span></span>' +
       '<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1">' +
-        '<span style="font-weight: 700; font-size: 15px">Retorno · Endocrinologia</span>' +
+        '<span style="font-weight: 600; font-size: 15px">Retorno · Endocrinologia</span>' +
         '<span style="font-size: 13px; color: #C9D8DA">Dra. Helena Prado · Clínica Aurora</span>' +
       '</span>' +
       '<span aria-hidden="true" style="font-size: 22px; padding: 6px">›</span><span class="sr-only">Ver consulta</span>' +
@@ -433,8 +433,8 @@
           '<div class="sec"><span class="lbl">02 · SEU HISTÓRICO</span></div>' +
           '<div style="display: flex; flex-direction: column">' +
             '<a href="#/consulta" style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid #D7DFDE; text-decoration: none; color: #13232A">' +
-              '<span style="width: 52px; flex-shrink: 0; font-family: \'Spline Sans Mono\', monospace; font-size: 12px; color: #52636B; padding-top: 2px">' + c.dataCurta.slice(0, 5) + '</span>' +
-              '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 15px">Endocrinologia</span><span style="font-size: 13px; color: #52636B">Dra. Helena Prado · Clínica Aurora</span></span>' +
+              '<span style="width: 52px; flex-shrink: 0; font-family: var(--f-ui); font-size: 12px; color: #52636B; padding-top: 2px">' + c.dataCurta.slice(0, 5) + '</span>' +
+              '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">Endocrinologia</span><span style="font-size: 13px; color: #52636B">Dra. Helena Prado · Clínica Aurora</span></span>' +
             '</a>' +
           '</div>' +
           '<a href="#/consulta/nova" class="btn-primario" data-act="novaConsulta" data-arg="foto" style="font-size: 15px; padding: 14px">+ Nova consulta</a>' +
@@ -453,24 +453,24 @@
     '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 18px; position: relative">' +
       '<div style="position: absolute; top: 0; right: 22px; width: 12px; height: 30px; background: #F26A4B" aria-hidden="true"></div>' +
       '<div style="display: flex; flex-direction: column; gap: 4px; padding-right: 28px">' +
-        '<span style="font-family: \'Gloock\', serif; font-size: 26px; line-height: 1.1">Hipotireoidismo</span>' +
+        '<span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 26px; line-height: 1.1">Hipotireoidismo</span>' +
         '<span style="font-size: 14px; color: #52636B">Endocrinologia · desde mar/2026</span>' +
       '</div>' +
       '<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #D7DFDE; border-bottom: 1px solid #D7DFDE">' +
-        '<div style="padding: 12px 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: \'Gloock\', serif; font-size: 26px; line-height: 1">5</span><span style="font-size: 12px; color: #52636B">consultas</span></div>' +
-        '<div style="padding: 12px 0 12px 12px; border-left: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 2px"><span style="font-family: \'Gloock\', serif; font-size: 26px; line-height: 1">12/11</span><span style="font-size: 12px; color: #52636B">última visita</span></div>' +
-        '<div style="padding: 12px 0 12px 12px; border-left: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 2px"><span style="font-family: \'Gloock\', serif; font-size: 26px; line-height: 1">4</span><span style="font-size: 12px; color: #52636B">exames</span></div>' +
+        '<div style="padding: 12px 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 26px; line-height: 1">5</span><span style="font-size: 12px; color: #52636B">consultas</span></div>' +
+        '<div style="padding: 12px 0 12px 12px; border-left: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 2px"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 26px; line-height: 1">12/11</span><span style="font-size: 12px; color: #52636B">última visita</span></div>' +
+        '<div style="padding: 12px 0 12px 12px; border-left: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 2px"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 26px; line-height: 1">4</span><span style="font-size: 12px; color: #52636B">exames</span></div>' +
       '</div>' +
       '<a href="#/exame" style="display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: #13232A">' +
-        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.12em; color: #52636B">EVOLUÇÃO · TSH</span>' +
+        '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">EVOLUÇÃO · TSH</span>' +
         '<span style="display: flex; align-items: flex-end; gap: 14px">' +
-          '<span style="display: flex; flex-direction: column"><span style="font-family: \'Gloock\', serif; font-size: 44px; line-height: 1; color: #0E4D5A">2,8</span><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 11px; color: #52636B">mUI/L · 12/11</span></span>' +
+          '<span style="display: flex; flex-direction: column"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 44px; line-height: 1; color: #0E4D5A">2,8</span><span style="font-family: var(--f-ui); font-size: 11px; color: #52636B">mUI/L · 12/11</span></span>' +
           '<svg width="170" height="56" viewBox="0 0 170 56" aria-hidden="true"><rect x="0" y="26" width="170" height="24" fill="#0E4D5A" opacity="0.07"></rect><polyline points="6,6 58,20 112,30 162,36" fill="none" stroke="#0E4D5A" stroke-width="1.5"></polyline><circle cx="6" cy="6" r="2.5" fill="#0E4D5A"></circle><circle cx="58" cy="20" r="2.5" fill="#0E4D5A"></circle><circle cx="112" cy="30" r="2.5" fill="#0E4D5A"></circle><circle cx="162" cy="36" r="4.5" fill="#F26A4B"></circle></svg>' +
         '</span>' +
         '<span style="font-size: 12px; color: #52636B">4 medições desde março · faixa do laudo sombreada</span>' +
       '</a>' +
       '<div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #D7DFDE; padding-top: 14px">' +
-        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.12em; color: #52636B">MEDICAÇÃO</span>' +
+        '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">MEDICAÇÃO</span>' +
         '<span style="font-size: 15px; font-weight: 500">Levotiroxina 75 mcg</span>' +
         '<span style="font-size: 13px; color: #52636B">1x ao dia, em jejum · conforme receita de 12/11</span>' +
       '</div>' +
@@ -482,7 +482,7 @@
     '</div>' +
     '<a href="#/acompanhante" style="display: flex; gap: 14px; align-items: center; text-decoration: none; color: #13232A; border: 1px solid #13232A; border-radius: 16px; padding: 16px">' +
       '<span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 999px; background: #F26A4B; display: flex; align-items: center; justify-content: center">' + ICO.chat + '</span>' +
-      '<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 700; font-size: 15px">Separei 4 perguntas para hoje</span><span style="font-size: 13px; color: #52636B">Seu acompanhante para o retorno das 16h</span></span>' +
+      '<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 600; font-size: 15px">Separei 4 perguntas para hoje</span><span style="font-size: 13px; color: #52636B">Seu acompanhante para o retorno das 16h</span></span>' +
       '<span style="font-size: 22px" aria-hidden="true">›</span>' +
     '</a>' +
   '</div>' +
@@ -497,15 +497,15 @@
     (abaC
       ? '<div style="display: flex; flex-direction: column">' + cada(D.painelConsultas, function (x) {
           return '<a href="#/consulta" style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid #D7DFDE; text-decoration: none; color: #13232A">' +
-            '<span style="width: 52px; flex-shrink: 0; font-family: \'Spline Sans Mono\', monospace; font-size: 12px; color: #52636B; padding-top: 2px">' + x.data + '</span>' +
-            '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 15px">' + x.esp + '</span><span style="font-size: 13px; color: #52636B">' + x.prof + '</span></span></a>';
+            '<span style="width: 52px; flex-shrink: 0; font-family: var(--f-ui); font-size: 12px; color: #52636B; padding-top: 2px">' + x.data + '</span>' +
+            '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">' + x.esp + '</span><span style="font-size: 13px; color: #52636B">' + x.prof + '</span></span></a>';
         }) + '</div>' +
         '<a href="#/consulta/nova" class="btn-primario" data-act="novaConsulta" data-arg="foto" style="font-size: 15px; padding: 14px">+ Nova consulta</a>'
       : '<div style="display: flex; flex-direction: column">' + cada(D.painelExames, function (x) {
           return '<a href="#/exame" style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid #D7DFDE; text-decoration: none; color: #13232A; align-items: baseline">' +
-            '<span style="width: 52px; flex-shrink: 0; font-family: \'Spline Sans Mono\', monospace; font-size: 12px; color: #52636B">' + x.data + '</span>' +
-            '<span style="flex-grow: 1; font-weight: 700; font-size: 15px">' + x.nome + '</span>' +
-            '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 13px; color: #0E4D5A">' + x.valor + '</span></a>';
+            '<span style="width: 52px; flex-shrink: 0; font-family: var(--f-ui); font-size: 12px; color: #52636B">' + x.data + '</span>' +
+            '<span style="flex-grow: 1; font-weight: 600; font-size: 15px">' + x.nome + '</span>' +
+            '<span style="font-family: var(--f-ui); font-size: 13px; color: #0E4D5A">' + x.valor + '</span></a>';
         }) + '</div>' +
         '<a href="#/historico" data-act="historicoExames" class="btn-contorno">Ver evolução dos exames</a>') +
     '</div>' +
@@ -514,12 +514,12 @@
   '<div style="padding: 32px 24px 24px; display: flex; flex-direction: column; gap: 4px">' +
     '<div class="sec" style="margin-bottom: 6px"><span class="lbl">03 · PRÓXIMAS CONSULTAS</span></div>' +
     '<div style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #D7DFDE; align-items: center">' +
-      '<span style="width: 52px; flex-shrink: 0; display: flex; flex-direction: column"><span style="font-family: \'Gloock\', serif; font-size: 24px; line-height: 1">08</span><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; color: #52636B">JAN · 9H</span></span>' +
-      '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 15px">Nutrição</span><span style="font-size: 13px; color: #52636B">Lucas Andrade · encaminhamento</span></span>' +
+      '<span style="width: 52px; flex-shrink: 0; display: flex; flex-direction: column"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 24px; line-height: 1">08</span><span style="font-family: var(--f-ui); font-size: 10px; color: #52636B">JAN · 9H</span></span>' +
+      '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">Nutrição</span><span style="font-size: 13px; color: #52636B">Lucas Andrade · encaminhamento</span></span>' +
     '</div>' +
     '<div style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #D7DFDE; align-items: center">' +
-      '<span style="width: 52px; flex-shrink: 0; display: flex; flex-direction: column"><span style="font-family: \'Gloock\', serif; font-size: 24px; line-height: 1">22</span><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; color: #52636B">JAN · 7H</span></span>' +
-      '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 15px">Coleta · TSH e T4 livre</span><span style="font-size: 13px; color: #52636B">Laboratório Horizonte · pedido de 12/11</span></span>' +
+      '<span style="width: 52px; flex-shrink: 0; display: flex; flex-direction: column"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 24px; line-height: 1">22</span><span style="font-family: var(--f-ui); font-size: 10px; color: #52636B">JAN · 7H</span></span>' +
+      '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">Coleta · TSH e T4 livre</span><span style="font-size: 13px; color: #52636B">Laboratório Horizonte · pedido de 12/11</span></span>' +
     '</div>' +
   '</div>' +
   tabbar('/painel') +
@@ -561,11 +561,11 @@
       painel = cab('FOTO DA RECEITA OU PRONTUÁRIO') +
         '<div style="background: #13232A; border-radius: 20px; height: 300px; position: relative; display: flex; align-items: center; justify-content: center" role="img" aria-label="Receita de exemplo enquadrada pela câmera (simulação)">' +
           '<div style="width: 190px; height: 240px; background: #FFFFFF; transform: rotate(-3deg); padding: 16px; display: flex; flex-direction: column; gap: 7px">' +
-            '<span style="font-family: \'Gloock\', serif; font-size: 13px">Clínica Aurora</span>' +
+            '<span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 13px">Clínica Aurora</span>' +
             '<span style="height: 1px; background: #D7DFDE"></span>' + linha('80%') + linha('60%') +
-            '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 8px; color: #52636B; margin-top: 6px">USO CONTÍNUO</span>' + linha('90%', '#7D8E92') + linha('70%') +
-            '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 8px; color: #52636B; margin-top: 6px">SOLICITO</span>' + linha('75%', '#7D8E92') + linha('50%') +
-            '<span style="margin-top: auto; font-family: \'Spline Sans Mono\', monospace; font-size: 8px; color: #52636B">RECEITA FICTÍCIA</span>' +
+            '<span style="font-family: var(--f-ui); font-size: 10px; color: #52636B; margin-top: 6px">USO CONTÍNUO</span>' + linha('90%', '#7D8E92') + linha('70%') +
+            '<span style="font-family: var(--f-ui); font-size: 10px; color: #52636B; margin-top: 6px">SOLICITO</span>' + linha('75%', '#7D8E92') + linha('50%') +
+            '<span style="margin-top: auto; font-family: var(--f-ui); font-size: 10px; color: #52636B">RECEITA FICTÍCIA</span>' +
           '</div>' + cantos +
         '</div>' +
         '<span style="font-size: 13px; line-height: 1.5; color: #52636B">Na demo, usamos uma receita de exemplo. A leitura é simulada e você confere tudo antes de salvar.</span>' +
@@ -576,19 +576,19 @@
       var pode = !!u.consent;
       painel = cab('GRAVAR CONSULTA') +
         '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 16px">' +
-          '<span style="font-family: \'Gloock\', serif; font-size: 22px; line-height: 1.15">Combine antes com o profissional.</span>' +
+          '<span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 22px; line-height: 1.15">Combine antes com o profissional.</span>' +
           '<span style="font-size: 14px; line-height: 1.5; color: #52636B">Gravar só com o consentimento de todos que estão na sala. O áudio vira texto e você escolhe o que entra na consulta.</span>' +
           '<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.45"><input type="checkbox" data-change="consentimento"' + (pode ? ' checked' : '') + ' style="width: 22px; height: 22px; accent-color: #0E4D5A; margin: 0; flex-shrink: 0">O profissional concordou com a gravação.</label>' +
           (u.gravando
-            ? '<div role="status" style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700"><span class="pulso" style="width: 14px; height: 14px; border-radius: 999px; background: #F26A4B"></span>Gravando (simulado)</div>' +
-              '<button type="button" data-act="lerReceita" data-arg="gravacao" data-foco="gravar" style="display: flex; align-items: center; justify-content: center; gap: 10px; border: none; border-radius: 999px; padding: 15px; font-family: inherit; font-size: 16px; font-weight: 700; background: #13232A; color: #FFFFFF"><span style="width: 12px; height: 12px; background: #FFFFFF"></span>Encerrar e revisar</button>'
-            : '<button type="button" data-act="gravar" data-foco="gravar"' + (pode ? '' : ' disabled') + ' style="display: flex; align-items: center; justify-content: center; gap: 10px; border: none; border-radius: 999px; padding: 15px; font-family: inherit; font-size: 16px; font-weight: 700; ' + (pode ? 'background: #13232A; color: #FFFFFF' : 'background: #D7DFDE; color: #52636B; cursor: not-allowed') + '"><span style="width: 14px; height: 14px; border-radius: 999px; background: #F26A4B"></span>Começar a gravar</button>') +
-          '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.08em; color: #52636B">NA DEMO, NENHUM ÁUDIO É CAPTADO</span>' +
+            ? '<div role="status" style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600"><span class="pulso" style="width: 14px; height: 14px; border-radius: 999px; background: #F26A4B"></span>Gravando (simulado)</div>' +
+              '<button type="button" data-act="lerReceita" data-arg="gravacao" data-foco="gravar" style="display: flex; align-items: center; justify-content: center; gap: 10px; border: none; border-radius: 999px; padding: 15px; font-family: inherit; font-size: 16px; font-weight: 600; background: #13232A; color: #FFFFFF"><span style="width: 12px; height: 12px; background: #FFFFFF"></span>Encerrar e revisar</button>'
+            : '<button type="button" data-act="gravar" data-foco="gravar"' + (pode ? '' : ' disabled') + ' style="display: flex; align-items: center; justify-content: center; gap: 10px; border: none; border-radius: 999px; padding: 15px; font-family: inherit; font-size: 16px; font-weight: 600; ' + (pode ? 'background: #13232A; color: #FFFFFF' : 'background: #D7DFDE; color: #52636B; cursor: not-allowed') + '"><span style="width: 14px; height: 14px; border-radius: 999px; background: #F26A4B"></span>Começar a gravar</button>') +
+          '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">NA DEMO, NENHUM ÁUDIO É CAPTADO</span>' +
         '</div>';
     } else if (u.modo === 'transcricao') {
       painel = cab('ENVIAR TRANSCRIÇÃO') +
         '<button type="button" data-act="escolherArquivo" style="border: 1.5px dashed #7D8E92; border-radius: 20px; padding: 32px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; background: #FFFFFF; font-family: inherit; color: #13232A">' + ICO.upload +
-          '<span style="font-weight: 700; font-size: 15px">Escolher arquivo de texto</span>' +
+          '<span style="font-weight: 600; font-size: 15px">Escolher arquivo de texto</span>' +
           '<span style="font-size: 13px; color: #52636B">.txt, .docx ou .pdf de uma consulta que já aconteceu</span>' +
         '</button>' +
         '<button type="button" class="btn-contorno" data-act="lerReceita" data-arg="transcricao" style="padding: 14px">Usar transcrição de exemplo</button>';
@@ -610,15 +610,15 @@
   topoVoltar('#/painel', 'DEMO · FICTÍCIO') +
   '<div style="padding: 8px 24px 0; display: flex; flex-direction: column; gap: 6px">' +
     '<span class="lbl">NOVA CONSULTA</span>' +
-    '<h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 34px; line-height: 1.05">Como você quer começar?</h1>' +
+    '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 34px; line-height: 1.05">Como você quer começar?</h1>' +
     '<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #52636B">Vale para consulta que já aconteceu ou para pré-agendar a próxima.</p>' +
   '</div>' +
   '<div style="padding: 20px 24px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px" role="group" aria-label="Modo de entrada">' +
     cada(modos, function (m) {
       var on = u.modo === m.id;
       return '<button type="button" data-act="modoNova" data-arg="' + m.id + '" aria-pressed="' + on + '" style="' + base + (on ? 'background: #0E4D5A; color: #FFFFFF; border: 1px solid #0E4D5A' : 'background: #FFFFFF; color: #13232A; border: 1px solid #D7DFDE') + '">' +
-        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; opacity: 0.8">' + m.tag + '</span>' +
-        '<span style="font-weight: 700; font-size: 15px; line-height: 1.25">' + m.titulo + '</span>' +
+        '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; opacity: 0.8">' + m.tag + '</span>' +
+        '<span style="font-weight: 600; font-size: 15px; line-height: 1.25">' + m.titulo + '</span>' +
         '<span style="font-size: 12px; line-height: 1.4; opacity: 0.85">' + m.sub + '</span></button>';
     }) +
   '</div>' +
@@ -648,25 +648,25 @@
   /* --------------------- 05 · Revisar dados extraídos -------------------- */
   TELAS.revisar = function () {
     var r = S.revisao;
-    var chip = function (ok) { return 'flex-shrink: 0; font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.08em; border-radius: 999px; padding: 4px 9px; ' + (ok ? 'background: #E3F0E9; color: #1E7A4C' : 'background: #EEF2F1; color: #52636B'); };
+    var chip = function (ok) { return 'flex-shrink: 0; font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; border-radius: 999px; padding: 4px 9px; ' + (ok ? 'background: #E3F0E9; color: #1E7A4C' : 'background: #EEF2F1; color: #52636B'); };
     var dataVal = r.data === 'fix' ? '18/12/2026 · 16h' : r.data === 'keep' ? '18/12/2025 · 16h' : null;
     var campos = D.camposLidos.map(function (c) { return { label: c.label, valor: c.valor, ok: false }; });
     if (dataVal) campos.unshift({ label: 'Data da consulta', valor: dataVal, ok: true });
-    var box = function (on) { return 'flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; font-size: 18px; font-weight: 700; font-family: inherit; transition: background-color 180ms ease; ' + (on ? 'background: #0E4D5A; color: #FFFFFF; border: 1px solid #0E4D5A' : 'background: #FFFFFF; color: #52636B; border: 1px solid #7D8E92'); };
+    var box = function (on) { return 'flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; font-size: 18px; font-weight: 600; font-family: inherit; transition: background-color 180ms ease; ' + (on ? 'background: #0E4D5A; color: #FFFFFF; border: 1px solid #0E4D5A' : 'background: #FFFFFF; color: #52636B; border: 1px solid #7D8E92'); };
 
     return '' +
 '<div class="screen">' +
   topoVoltar('#/consulta/nova', 'DEMO · LEITURA SIMULADA') +
   '<div style="padding: 8px 24px 0; display: flex; flex-direction: column; gap: 6px">' +
     '<span class="lbl">PASSO 2 DE 2 · REVISÃO</span>' +
-    '<h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 34px; line-height: 1.05">Confira o que a gente leu.</h1>' +
+    '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 34px; line-height: 1.05">Confira o que a gente leu.</h1>' +
     '<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #52636B">Tudo aqui é sugestão até você confirmar. Toque em qualquer campo para editar.</p>' +
   '</div>' +
   '<div style="padding: 18px 24px 0">' +
     '<div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 10px">' +
       '<div style="width: 44px; height: 56px; background: #F6F7F4; border: 1px solid #D7DFDE; transform: rotate(-3deg); flex-shrink: 0" aria-hidden="true"></div>' +
-      '<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1; min-width: 0"><span style="font-weight: 700; font-size: 14px">receita_clinica_aurora.jpg</span><span style="font-size: 12px; color: #52636B">Documento de origem · fica anexado</span></span>' +
-      '<a href="#origem" data-toast="Na demo, o documento de origem é ilustrativo" style="font-size: 13px; font-weight: 700; text-decoration: none; padding: 8px">Ver<span class="sr-only"> documento de origem</span></a>' +
+      '<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1; min-width: 0"><span style="font-weight: 600; font-size: 14px">receita_clinica_aurora.jpg</span><span style="font-size: 12px; color: #52636B">Documento de origem · fica anexado</span></span>' +
+      '<a href="#origem" data-toast="Na demo, o documento de origem é ilustrativo" style="font-size: 13px; font-weight: 600; text-decoration: none; padding: 8px">Ver<span class="sr-only"> documento de origem</span></a>' +
     '</div>' +
   '</div>' +
 
@@ -677,11 +677,11 @@
     '</div>' +
     se(!r.data,
     '<div style="margin: 10px 0 4px; background: #FFF6E5; border: 1px solid #8F5C00; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px">' +
-      '<span style="display: flex; gap: 8px; align-items: center; color: #8F5C00; font-weight: 700; font-size: 13px">' + ICO.alerta + 'Confira esta data</span>' +
-      '<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 13px; color: #52636B">Data da consulta</span><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 16px; text-decoration: line-through; color: #52636B"><span class="sr-only">Data lida: </span>18/12/2025</span></span>' +
+      '<span style="display: flex; gap: 8px; align-items: center; color: #8F5C00; font-weight: 600; font-size: 13px">' + ICO.alerta + 'Confira esta data</span>' +
+      '<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 13px; color: #52636B">Data da consulta</span><span style="font-family: var(--f-ui); font-size: 16px; text-decoration: line-through; color: #52636B"><span class="sr-only">Data lida: </span>18/12/2025</span></span>' +
       '<span style="font-size: 13px; line-height: 1.45">A data lida é de um ano atrás, mas a receita parece nova. Era 18/12/2026?</span>' +
       '<div style="display: flex; gap: 8px">' +
-        '<button type="button" data-act="dataRevisao" data-arg="fix" style="flex: 1; border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 12px; font-family: inherit; font-size: 14px; font-weight: 700">Sim, corrigir</button>' +
+        '<button type="button" data-act="dataRevisao" data-arg="fix" style="flex: 1; border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 12px; font-family: inherit; font-size: 14px; font-weight: 600">Sim, corrigir</button>' +
         '<button type="button" data-act="dataRevisao" data-arg="keep" style="flex: 1; border: 1px solid #7D8E92; background: #FFFFFF; color: #13232A; border-radius: 999px; padding: 12px; font-family: inherit; font-size: 14px; font-weight: 500">Manter 2025</button>' +
       '</div>' +
     '</div>') +
@@ -698,8 +698,8 @@
       var on = !!r.sel[i.k];
       return '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; display: flex; gap: 12px; align-items: flex-start">' +
         '<span style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1">' +
-          '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #52636B">' + i.tipo + '</span>' +
-          '<span style="font-weight: 700; font-size: 15px">' + i.nome + '</span>' +
+          '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">' + i.tipo + '</span>' +
+          '<span style="font-weight: 600; font-size: 15px">' + i.nome + '</span>' +
           '<span style="font-size: 13px; color: #0E4D5A">' + i.destino + '</span>' +
         '</span>' +
         '<button type="button" data-act="itemRevisao" data-arg="' + i.k + '" aria-pressed="' + on + '" aria-label="Associar ' + esc(i.nome) + '" style="' + box(on) + '">' + (on ? '✓' : '') + '</button>' +
@@ -710,7 +710,7 @@
   '<div style="padding: 24px; margin-top: auto; display: flex; flex-direction: column; gap: 10px">' +
     (r.data
       ? '<button type="button" class="btn-primario revela" data-act="confirmarRevisao">Confirmar e salvar</button>'
-      : '<span style="background: #D7DFDE; color: #52636B; text-align: center; font-weight: 700; font-size: 16px; padding: 15px; border-radius: 999px">Confira a data para salvar</span>') +
+      : '<span style="background: #D7DFDE; color: #52636B; text-align: center; font-weight: 600; font-size: 16px; padding: 15px; border-radius: 999px">Confira a data para salvar</span>') +
     '<span style="font-size: 12px; line-height: 1.5; color: #52636B; text-align: center">Revisado por você não significa validado por um profissional de saúde.</span>' +
   '</div>' +
 '</div>';
@@ -743,11 +743,11 @@
     var vinculo = ativo
       ? '<div class="revela" style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px">' +
           '<span style="display: flex; gap: 12px; align-items: center">' +
-            '<span style="width: 44px; height: 44px; border-radius: 999px; background: #0E4D5A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700" aria-hidden="true">HP</span>' +
-            '<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 700; font-size: 15px">Dra. Helena Prado</span><span style="font-size: 13px; color: #1E7A4C">Vinculada · abriu às 16h04</span></span>' +
+            '<span style="width: 44px; height: 44px; border-radius: 999px; background: #0E4D5A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 600" aria-hidden="true">HP</span>' +
+            '<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 600; font-size: 15px">Dra. Helena Prado</span><span style="font-size: 13px; color: #1E7A4C">Vinculada · abriu às 16h04</span></span>' +
           '</span>' +
           '<span style="font-size: 13px; line-height: 1.5; color: #52636B">Acesso: esta consulta e exames do tratamento · até 19/12, 23h59.</span>' +
-          '<button type="button" data-act="revogar" style="align-self: flex-start; border: 1px solid #BE3329; background: #FFFFFF; color: #BE3329; border-radius: 999px; padding: 10px 16px; font-family: inherit; font-size: 14px; font-weight: 700">Revogar acesso</button>' +
+          '<button type="button" data-act="revogar" style="align-self: flex-start; border: 1px solid #BE3329; background: #FFFFFF; color: #BE3329; border-radius: 999px; padding: 10px 16px; font-family: inherit; font-size: 14px; font-weight: 600">Revogar acesso</button>' +
         '</div>'
       : se(S.vinculo === 'revogado', '<p role="status" style="margin: 0; font-size: 13px; line-height: 1.5; color: #52636B; border-left: 2px solid #7D8E92; padding-left: 12px">Você revogou o acesso da Dra. Helena. Ela não vê mais esta consulta. Para liberar de novo, gere um novo vínculo.</p>') +
         '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px">' +
@@ -757,15 +757,15 @@
             { rotulo: 'Token', act: 'modoVinculo', arg: 'token', on: u.modo === 'token', pad: '10px' }
           ], 'background: #F6F7F4; border: none') +
           (u.modo === 'qr' ? qr
-            : '<div style="align-self: center; font-family: \'Spline Sans Mono\', monospace; font-size: 30px; letter-spacing: 0.12em; color: #0E4D5A; padding: 18px 0" aria-label="Token ' + D.token.split('').join(' ') + '">' + D.token + '</div>') +
+            : '<div style="align-self: center; font-family: var(--f-ui); font-size: 30px; letter-spacing: 0.12em; color: #0E4D5A; padding: 18px 0" aria-label="Token ' + D.token.split('').join(' ') + '">' + D.token + '</div>') +
           '<span style="font-size: 13px; line-height: 1.5; color: #52636B">Ela verá: esta consulta e os exames do tratamento de hipotireoidismo. Válido até o fim do dia 19/12.</span>' +
-          '<button type="button" data-act="vincularPaciente" style="border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 700">Simular leitura pela médica</button>' +
+          '<button type="button" data-act="vincularPaciente" style="border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 600">Simular leitura pela médica</button>' +
         '</div>';
 
     var anotacao = an.salva
       ? '<div class="revela" style="border-left: 2px solid #0E4D5A; padding: 4px 0 4px 16px; display: flex; flex-direction: column; gap: 8px">' +
-          '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #52636B">ANOTAÇÃO DA MÉDICA · SINCRONIZADA ' + (an.hora || '16H41').toUpperCase() + '</span>' +
-          '<span style="font-family: \'Gloock\', serif; font-size: 19px; line-height: 1.35; white-space: pre-line">“' + esc(an.texto) + '”</span>' +
+          '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">ANOTAÇÃO DA MÉDICA · SINCRONIZADA ' + (an.hora || '16H41').toUpperCase() + '</span>' +
+          '<span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 19px; line-height: 1.35; white-space: pre-line">“' + esc(an.texto) + '”</span>' +
           '<span style="font-size: 12px; color: #52636B">Escrita pela Dra. Helena · você não pode editar, só ela.</span>' +
         '</div>'
       : se(ativo, '<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #52636B; border-left: 2px solid #D7DFDE; padding-left: 14px">A Dra. Helena ainda não deixou anotação. Quando ela salvar, aparece aqui.</p>');
@@ -777,11 +777,11 @@
     '<div style="display: flex; justify-content: space-between; align-items: center">' +
       '<a href="#/painel" aria-label="Voltar" class="icon-btn" style="color: #FFFFFF">' + ICO.voltar + '</a>' +
       '<span style="display: flex; gap: 10px; align-items: center">' + selo('DEMO · FICTÍCIO', true) +
-      '<a href="#/consulta/nova" data-act="editarConsulta" style="color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; border: 1px solid rgba(255,255,255,0.45); border-radius: 999px; padding: 9px 16px">Editar</a></span>' +
+      '<a href="#/consulta/nova" data-act="editarConsulta" style="color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600; border: 1px solid rgba(255,255,255,0.45); border-radius: 999px; padding: 9px 16px">Editar</a></span>' +
     '</div>' +
     '<div style="padding: 0 8px; display: flex; flex-direction: column; gap: 6px">' +
-      '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 11px; letter-spacing: 0.12em; color: #C9D8DA">RETORNO · ' + c.dataLonga + ' · 16H</span>' +
-      '<h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 36px; line-height: 1.05">Endocrinologia</h1>' +
+      '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #C9D8DA">RETORNO · ' + c.dataLonga + ' · 16H</span>' +
+      '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 36px; line-height: 1.05">Endocrinologia</h1>' +
       '<span style="font-size: 15px; color: #C9D8DA">Dra. Helena Prado · Clínica Aurora</span>' +
     '</div>' +
   '</div>' +
@@ -800,14 +800,14 @@
     '<div class="sec"><span class="lbl">02 · PEDIDOS E ENCAMINHAMENTOS</span></div>' +
     se(c.sel.ex,
     '<a href="#/historico" data-act="historicoExames" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A">' +
-      '<span style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1"><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #52636B">PEDIDO DE EXAME</span><span style="font-weight: 700; font-size: 15px">TSH e T4 livre</span><span style="font-size: 13px; color: #0E4D5A">No módulo de exames · coleta até fev/2027</span></span><span style="font-size: 20px" aria-hidden="true">›</span>' +
+      '<span style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1"><span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">PEDIDO DE EXAME</span><span style="font-weight: 600; font-size: 15px">TSH e T4 livre</span><span style="font-size: 13px; color: #0E4D5A">No módulo de exames · coleta até fev/2027</span></span><span style="font-size: 20px" aria-hidden="true">›</span>' +
     '</a>') +
     se(c.sel.enc,
     '<a href="#/consulta/nova" data-act="preAgendar" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A">' +
-      '<span style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1"><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #52636B">ENCAMINHAMENTO</span><span style="font-weight: 700; font-size: 15px">Nutrição</span><span style="font-size: 13px; color: #8F5C00">Ainda sem data · pré-agendar</span></span><span style="font-size: 20px" aria-hidden="true">›</span>' +
+      '<span style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1"><span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">ENCAMINHAMENTO</span><span style="font-weight: 600; font-size: 15px">Nutrição</span><span style="font-size: 13px; color: #8F5C00">Ainda sem data · pré-agendar</span></span><span style="font-size: 20px" aria-hidden="true">›</span>' +
     '</a>') +
     se(!temItens, '<p style="margin: 0; font-size: 13px; color: #52636B">Nenhum pedido associado a esta consulta.</p>') +
-    '<a href="#/consulta/nova" data-act="novaConsulta" data-arg="foto" style="text-align: center; border: 1px dashed #7D8E92; border-radius: 14px; padding: 13px; text-decoration: none; color: #0E4D5A; font-weight: 700; font-size: 14px">+ Adicionar pedido médico, exame ou encaminhamento</a>' +
+    '<a href="#/consulta/nova" data-act="novaConsulta" data-arg="foto" style="text-align: center; border: 1px dashed #7D8E92; border-radius: 14px; padding: 13px; text-decoration: none; color: #0E4D5A; font-weight: 600; font-size: 14px">+ Adicionar pedido médico, exame ou encaminhamento</a>' +
   '</div>' +
 
   '<div style="padding: 26px 24px 0; display: flex; flex-direction: column; gap: 12px">' +
@@ -824,7 +824,7 @@
   '<div style="padding: 24px; margin-top: auto">' +
     '<a href="#/acompanhante" data-act="abrirAcompanhante" data-arg="depois" style="display: flex; gap: 14px; align-items: center; text-decoration: none; color: #13232A; border: 1px solid #13232A; border-radius: 16px; padding: 16px">' +
       '<span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 999px; background: #F26A4B; display: flex; align-items: center; justify-content: center">' + ICO.chat + '</span>' +
-      '<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 700; font-size: 15px">Ficou alguma dúvida?</span><span style="font-size: 13px; color: #52636B">Seu acompanhante explica e anota para o próximo retorno</span></span>' +
+      '<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 600; font-size: 15px">Ficou alguma dúvida?</span><span style="font-size: 13px; color: #52636B">Seu acompanhante explica e anota para o próximo retorno</span></span>' +
       '<span style="font-size: 22px" aria-hidden="true">›</span>' +
     '</a>' +
   '</div>' +
@@ -864,17 +864,17 @@
         cada(D.perguntas, function (p, i) {
           var on = !!S.perguntas[i];
           return '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">' +
-            '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #52636B">' + p.base + '</span>' +
-            '<span style="font-family: \'Gloock\', serif; font-size: 18px; line-height: 1.3">“' + p.texto + '”</span>' +
-            '<button type="button" data-act="marcarPergunta" data-arg="' + i + '" aria-pressed="' + on + '" style="align-self: flex-start; border-radius: 999px; padding: 9px 14px; font-family: inherit; font-size: 13px; font-weight: 700; transition: background-color 180ms ease; ' + (on ? 'background: #E3F0E9; color: #1E7A4C; border: 1px solid #E3F0E9' : 'background: #FFFFFF; color: #0E4D5A; border: 1px solid #0E4D5A') + '">' + (on ? '✓ Na lista da consulta' : '+ Levar para a consulta') + '</button>' +
+            '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">' + p.base + '</span>' +
+            '<span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 18px; line-height: 1.3">“' + p.texto + '”</span>' +
+            '<button type="button" data-act="marcarPergunta" data-arg="' + i + '" aria-pressed="' + on + '" style="align-self: flex-start; border-radius: 999px; padding: 9px 14px; font-family: inherit; font-size: 13px; font-weight: 600; transition: background-color 180ms ease; ' + (on ? 'background: #E3F0E9; color: #1E7A4C; border: 1px solid #E3F0E9' : 'background: #FFFFFF; color: #0E4D5A; border: 1px solid #0E4D5A') + '">' + (on ? '✓ Na lista da consulta' : '+ Levar para a consulta') + '</button>' +
           '</div>';
         }) +
         '<div class="sec" style="display: flex; justify-content: space-between; align-items: center">' +
           '<span style="font-size: 14px" aria-live="polite"><b>' + (n === 1 ? '1 pergunta' : n + ' perguntas') + '</b> na sua lista para a consulta</span>' +
-          '<a href="#/consulta" style="font-size: 14px; font-weight: 700; text-decoration: none">Ver lista</a>' +
+          '<a href="#/consulta" style="font-size: 14px; font-weight: 600; text-decoration: none">Ver lista</a>' +
         '</div>'
       : '<div style="border-left: 2px solid #0E4D5A; padding: 2px 0 2px 14px; display: flex; flex-direction: column; gap: 4px">' +
-          '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #52636B">O QUE A DRA. HELENA ANOTOU</span>' +
+          '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">O QUE A DRA. HELENA ANOTOU</span>' +
           (an.salva
             ? '<span style="font-size: 14px; line-height: 1.45; color: #52636B; white-space: pre-line">“' + esc(an.texto) + '”</span>'
             : '<span style="font-size: 14px; line-height: 1.45; color: #52636B">A Dra. Helena ainda não deixou anotação nesta consulta. Quando ela salvar, eu te ajudo a entender.</span>') +
@@ -885,12 +885,12 @@
           '<span>· Continue tomando a levotiroxina como já está tomando.</span>' +
           '<span>· O pedido de TSH e T4 livre já está em Exames, para coletar até fevereiro.</span>' +
           '<span>· A nutrição entra antes do próximo retorno. Quer pré-agendar agora?</span>' +
-          se(an.texto.trim() !== D.anotacaoPadrao, '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.08em; color: #52636B">DEMO · EXPLICAÇÃO ROTEIRIZADA PARA A ANOTAÇÃO DE EXEMPLO</span>') +
+          se(an.texto.trim() !== D.anotacaoPadrao, '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">DEMO · EXPLICAÇÃO ROTEIRIZADA PARA A ANOTAÇÃO DE EXEMPLO</span>') +
         '</div>') +
         '<div style="background: #FFF6E5; border: 1px solid #8F5C00; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px">' +
-          '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #8F5C00">FICOU SEM RESPOSTA</span>' +
+          '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #8F5C00">FICOU SEM RESPOSTA</span>' +
           '<span style="font-size: 14px; line-height: 1.5">Você tinha marcado a pergunta sobre o cansaço à tarde, e a anotação não fala dela. Deixo na lista do próximo retorno?</span>' +
-          '<button type="button" data-act="deixarNaLista" aria-pressed="' + S.semResposta + '" style="align-self: flex-start; border-radius: 999px; padding: 11px 16px; font-family: inherit; font-size: 14px; font-weight: 700; ' + (S.semResposta ? 'background: #E3F0E9; color: #1E7A4C; border: 1px solid #E3F0E9' : 'border: none; background: #0E4D5A; color: #FFFFFF') + '">' + (S.semResposta ? '✓ Na lista do próximo retorno' : 'Deixar na lista') + '</button>' +
+          '<button type="button" data-act="deixarNaLista" aria-pressed="' + S.semResposta + '" style="align-self: flex-start; border-radius: 999px; padding: 11px 16px; font-family: inherit; font-size: 14px; font-weight: 600; ' + (S.semResposta ? 'background: #E3F0E9; color: #1E7A4C; border: 1px solid #E3F0E9' : 'border: none; background: #0E4D5A; color: #FFFFFF') + '">' + (S.semResposta ? '✓ Na lista do próximo retorno' : 'Deixar na lista') + '</button>' +
         '</div>' +
         '<a href="#/consulta/nova" data-act="preAgendar" class="btn-contorno">Pré-agendar nutrição</a>';
 
@@ -899,7 +899,7 @@
   topoVoltar('#/painel', 'DEMO · RESPOSTAS ROTEIRIZADAS') +
   '<div style="padding: 6px 24px 0; display: flex; gap: 14px; align-items: center">' +
     '<span style="flex-shrink: 0; width: 52px; height: 52px; border-radius: 999px; background: #F26A4B; display: flex; align-items: center; justify-content: center">' + ICO.chatGrande + '</span>' +
-    '<span style="display: flex; flex-direction: column; gap: 2px"><span class="lbl">SEU ACOMPANHANTE</span><h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 30px; line-height: 1.05">Bora chegar preparada.</h1></span>' +
+    '<span style="display: flex; flex-direction: column; gap: 2px"><span class="lbl">SEU ACOMPANHANTE</span><h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 30px; line-height: 1.05">Bora chegar preparada.</h1></span>' +
   '</div>' +
   '<div style="padding: 18px 24px 0">' +
     pilulas([
@@ -917,8 +917,8 @@
       '<div style="' + balao + '; display: flex; flex-direction: column; gap: 10px">' +
         '<span>Essa é com a sua médica: a dose depende dos seus exames e de como você está se sentindo, e mudar sozinha pode atrapalhar o tratamento.</span>' +
         '<span>Transformei sua dúvida em pergunta para o retorno:</span>' +
-        '<span style="font-family: \'Gloock\', serif; font-size: 17px; line-height: 1.3">“' + D.perguntaDose + '”</span>' +
-        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.08em; color: #1E7A4C">✓ ADICIONADA À SUA LISTA</span>' +
+        '<span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 17px; line-height: 1.3">“' + D.perguntaDose + '”</span>' +
+        '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #1E7A4C">✓ ADICIONADA À SUA LISTA</span>' +
       '</div>') +
     se(u.t4,
       '<div style="align-self: flex-end; max-width: 80%; background: #0E4D5A; color: #FFFFFF; border-radius: 18px 4px 18px 18px; padding: 12px 14px; font-size: 15px; line-height: 1.45">O que é T4 livre?</div>' +
@@ -986,62 +986,62 @@
     else if (abaC && u.vista === 'linha') {
       lista = '<div style="padding: 10px 24px 24px; display: flex; flex-direction: column">' + cada(consultas, function (x) {
         return '<a href="#/consulta" style="display: flex; gap: 14px; text-decoration: none; color: #13232A">' +
-          '<span style="width: 44px; flex-shrink: 0; padding-top: 16px; display: flex; flex-direction: column; align-items: flex-start"><span style="font-family: \'Gloock\', serif; font-size: 22px; line-height: 1">' + x.dia + '</span><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; color: #52636B">' + x.mes + '</span></span>' +
+          '<span style="width: 44px; flex-shrink: 0; padding-top: 16px; display: flex; flex-direction: column; align-items: flex-start"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 22px; line-height: 1">' + x.dia + '</span><span style="font-family: var(--f-ui); font-size: 10px; color: #52636B">' + x.mes + '</span></span>' +
           '<span style="width: 12px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center" aria-hidden="true"><span style="width: 1px; height: 20px; background: #D7DFDE"></span><span style="' + dot(x.atual) + '"></span><span style="width: 1px; flex-grow: 1; background: #D7DFDE"></span></span>' +
-          '<span style="flex-grow: 1; padding: 14px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 700; font-size: 15px">' + x.esp + '</span><span style="font-size: 13px; color: #52636B">' + x.prof + '</span>' + se(x.extra, '<span style="font-size: 12px; color: #0E4D5A">' + x.extra + '</span>') + '</span>' +
+          '<span style="flex-grow: 1; padding: 14px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600; font-size: 15px">' + x.esp + '</span><span style="font-size: 13px; color: #52636B">' + x.prof + '</span>' + se(x.extra, '<span style="font-size: 12px; color: #0E4D5A">' + x.extra + '</span>') + '</span>' +
         '</a>';
       }) + '</div>';
     } else if (abaC) {
       lista = '<div style="padding: 14px 24px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">' + cada(consultas, function (x) {
         return '<a href="#/consulta" style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 16px; padding: 14px; text-decoration: none; color: #13232A; display: flex; flex-direction: column; gap: 6px; min-height: 120px">' +
-          '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; color: #52636B">' + x.dia + ' ' + x.mes + '</span>' +
-          '<span style="font-family: \'Gloock\', serif; font-size: 19px; line-height: 1.15">' + x.esp + '</span>' +
+          '<span style="font-family: var(--f-ui); font-size: 10px; color: #52636B">' + x.dia + ' ' + x.mes + '</span>' +
+          '<span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 19px; line-height: 1.15">' + x.esp + '</span>' +
           '<span style="font-size: 12px; color: #52636B; margin-top: auto">' + x.prof + '</span></a>';
       }) + '</div>';
     } else if (exames.length === 0) {
       lista = '<div style="padding: 14px 24px 24px; display: flex; flex-direction: column; gap: 12px">' +
-        se(c.salva && c.sel.ex, '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 3px"><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #52636B">PEDIDO DE EXAME</span><span style="font-weight: 700; font-size: 15px">TSH e T4 livre</span><span style="font-size: 13px; color: #8F5C00">Aguardando coleta · até fev/2027</span></div>') +
+        se(c.salva && c.sel.ex, '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 3px"><span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">PEDIDO DE EXAME</span><span style="font-weight: 600; font-size: 15px">TSH e T4 livre</span><span style="font-size: 13px; color: #8F5C00">Aguardando coleta · até fev/2027</span></div>') +
         blocoVazio() + '</div>';
     } else {
       lista = '<div style="padding: 14px 24px 24px; display: flex; flex-direction: column; gap: 10px">' +
         '<span class="lbl">EXAMES REPETIDOS · EVOLUÇÃO</span>' +
         '<a href="#/exame" style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 16px; padding: 16px; text-decoration: none; color: #13232A; display: flex; flex-direction: column; gap: 8px; position: relative">' +
           '<span style="position: absolute; top: 0; right: 18px; width: 10px; height: 24px; background: #F26A4B" aria-hidden="true"></span>' +
-          '<span style="display: flex; justify-content: space-between; align-items: baseline; padding-right: 24px"><span style="font-weight: 700; font-size: 16px">TSH</span><span style="font-size: 12px; color: #52636B">4 resultados</span></span>' +
+          '<span style="display: flex; justify-content: space-between; align-items: baseline; padding-right: 24px"><span style="font-weight: 600; font-size: 16px">TSH</span><span style="font-size: 12px; color: #52636B">4 resultados</span></span>' +
           '<span style="display: flex; align-items: flex-end; gap: 14px">' +
-            '<span style="display: flex; flex-direction: column"><span style="font-family: \'Gloock\', serif; font-size: 34px; line-height: 1; color: #0E4D5A">2,8</span><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; color: #52636B">mUI/L · NOV</span></span>' +
+            '<span style="display: flex; flex-direction: column"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 34px; line-height: 1; color: #0E4D5A">2,8</span><span style="font-family: var(--f-ui); font-size: 10px; color: #52636B">mUI/L · NOV</span></span>' +
             '<svg width="180" height="52" viewBox="0 0 180 52" aria-hidden="true"><rect x="0" y="24" width="180" height="22" fill="#0E4D5A" opacity="0.07"></rect><polyline points="6,6 62,18 118,27 172,33" fill="none" stroke="#0E4D5A" stroke-width="1.5"></polyline><circle cx="6" cy="6" r="2.5" fill="#0E4D5A"></circle><circle cx="62" cy="18" r="2.5" fill="#0E4D5A"></circle><circle cx="118" cy="27" r="2.5" fill="#0E4D5A"></circle><circle cx="172" cy="33" r="4.5" fill="#F26A4B"></circle></svg>' +
           '</span>' +
-          '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 11px; color: #52636B">MAR 6,8 · JUN 4,9 · SET 3,6 · NOV 2,8</span>' +
+          '<span style="font-family: var(--f-ui); font-size: 11px; color: #52636B">MAR 6,8 · JUN 4,9 · SET 3,6 · NOV 2,8</span>' +
         '</a>' +
         '<a href="#/exame" style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 16px; padding: 16px; text-decoration: none; color: #13232A; display: flex; flex-direction: column; gap: 8px">' +
-          '<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 700; font-size: 16px">T4 livre</span><span style="font-size: 12px; color: #52636B">2 resultados</span></span>' +
+          '<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 600; font-size: 16px">T4 livre</span><span style="font-size: 12px; color: #52636B">2 resultados</span></span>' +
           '<span style="display: flex; align-items: flex-end; gap: 14px">' +
-            '<span style="display: flex; flex-direction: column"><span style="font-family: \'Gloock\', serif; font-size: 34px; line-height: 1; color: #0E4D5A">1,2</span><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; color: #52636B">ng/dL · NOV</span></span>' +
+            '<span style="display: flex; flex-direction: column"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 34px; line-height: 1; color: #0E4D5A">1,2</span><span style="font-family: var(--f-ui); font-size: 10px; color: #52636B">ng/dL · NOV</span></span>' +
             '<svg width="180" height="52" viewBox="0 0 180 52" aria-hidden="true"><rect x="0" y="14" width="180" height="26" fill="#0E4D5A" opacity="0.07"></rect><polyline points="6,34 172,22" fill="none" stroke="#0E4D5A" stroke-width="1.5"></polyline><circle cx="6" cy="34" r="2.5" fill="#0E4D5A"></circle><circle cx="172" cy="22" r="4.5" fill="#F26A4B"></circle></svg>' +
           '</span>' +
-          '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 11px; color: #52636B">MAR 0,8 · NOV 1,2</span>' +
+          '<span style="font-family: var(--f-ui); font-size: 11px; color: #52636B">MAR 0,8 · NOV 1,2</span>' +
         '</a>' +
         '<span class="lbl" style="margin-top: 10px">LINHA DO TEMPO</span>' +
         '<div style="display: flex; flex-direction: column">' + cada(exames, function (e) {
           return '<a href="#/exame" style="display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid #D7DFDE; text-decoration: none; color: #13232A; align-items: center">' +
-            '<span style="width: 44px; flex-shrink: 0; font-family: \'Spline Sans Mono\', monospace; font-size: 11px; color: #52636B">' + e.data + '</span>' +
-            '<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 14px">' + e.nome + '</span><span style="font-size: 12px; color: #52636B">' + e.lab + '</span></span>' +
-            '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.06em; border: 1px solid #D7DFDE; border-radius: 999px; padding: 4px 8px; color: #52636B">' + e.tipo + '</span></a>';
+            '<span style="width: 44px; flex-shrink: 0; font-family: var(--f-ui); font-size: 11px; color: #52636B">' + e.data + '</span>' +
+            '<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 14px">' + e.nome + '</span><span style="font-size: 12px; color: #52636B">' + e.lab + '</span></span>' +
+            '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; border: 1px solid #D7DFDE; border-radius: 999px; padding: 4px 8px; color: #52636B">' + e.tipo + '</span></a>';
         }) + '</div>' +
       '</div>';
     }
 
     var stat = function (n, rot, borda) {
-      return '<div style="padding: 12px 0' + (borda ? ' 12px 12px; border-left: 1px solid #D7DFDE' : '') + '; display: flex; flex-direction: column; gap: 2px"><span style="font-family: \'Gloock\', serif; font-size: 30px; line-height: 1">' + n + '</span><span style="font-size: 12px; color: #52636B">' + rot + '</span></div>';
+      return '<div style="padding: 12px 0' + (borda ? ' 12px 12px; border-left: 1px solid #D7DFDE' : '') + '; display: flex; flex-direction: column; gap: 2px"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 30px; line-height: 1">' + n + '</span><span style="font-size: 12px; color: #52636B">' + rot + '</span></div>';
     };
-    var filtro = function (t, on) { return '<span style="font-size: 13px; border-radius: 999px; padding: 7px 12px; ' + (on ? 'font-weight: 700; background: #13232A; color: #FFFFFF' : 'border: 1px solid #D7DFDE; background: #FFFFFF') + '">' + t + '</span>'; };
+    var filtro = function (t, on) { return '<span style="font-size: 13px; border-radius: 999px; padding: 7px 12px; ' + (on ? 'font-weight: 600; background: #13232A; color: #FFFFFF' : 'border: 1px solid #D7DFDE; background: #FFFFFF') + '">' + t + '</span>'; };
 
     return '' +
 '<div class="screen">' +
   '<div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 14px">' +
     '<div style="display: flex; justify-content: space-between; align-items: center">' +
-      '<h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 36px; line-height: 1.05">Histórico</h1>' +
+      '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 36px; line-height: 1.05">Histórico</h1>' +
       selo('DEMO · FICTÍCIO') +
     '</div>' +
     '<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #13232A; border-bottom: 1px solid #D7DFDE">' +
@@ -1053,7 +1053,7 @@
     ]) +
     '<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">' +
       '<div style="display: flex; gap: 6px; overflow: hidden" aria-label="Filtros (ilustrativos na demo)">' + filtro('Todos', true) + filtro('Tireoide') + filtro('2026') + '</div>' +
-      se(abaC, '<button type="button" data-act="vistaHist" style="flex-shrink: 0; border: none; background: none; color: #0E4D5A; font-family: inherit; font-size: 13px; font-weight: 700; padding: 10px 0">' + (u.vista === 'linha' ? 'Ver em cards' : 'Ver linha do tempo') + '</button>') +
+      se(abaC, '<button type="button" data-act="vistaHist" style="flex-shrink: 0; border: none; background: none; color: #0E4D5A; font-family: inherit; font-size: 13px; font-weight: 600; padding: 10px 0">' + (u.vista === 'linha' ? 'Ver em cards' : 'Ver linha do tempo') + '</button>') +
     '</div>' +
   '</div>' +
   '<div class="revela">' + lista + '</div>' +
@@ -1070,29 +1070,29 @@
     var cur = d[u.sel];
     var f = function (i) { return u.sel === i ? '#F26A4B' : '#0E4D5A'; };
     var ponto = function (p, i) {
-      return '<text x="' + p.x + '" y="' + (p.y - 14) + '" text-anchor="middle" font-family="Gloock, serif" font-size="16" fill="#13232A">' + p.v + '</text>' +
+      return '<text x="' + p.x + '" y="' + (p.y - 14) + '" text-anchor="middle" font-family="Funnel Display, sans-serif" font-weight="600" font-size="16" fill="#13232A">' + p.v + '</text>' +
         '<circle cx="' + p.x + '" cy="' + p.y + '" r="6" fill="' + f(i) + '" stroke="#FFFFFF" stroke-width="2" style="transition: fill 180ms ease"></circle>' +
-        '<text x="' + p.x + '" y="228" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="10" fill="#52636B">' + p.mes + '</text>';
+        '<text x="' + p.x + '" y="228" text-anchor="middle" font-family="Funnel Sans, sans-serif" font-weight="600" font-size="10" fill="#52636B">' + p.mes + '</text>';
     };
-    var kv = function (k, v, mono) { return '<div class="kv"><span>' + k + '</span><span' + (mono ? ' style="font-family: \'Spline Sans Mono\', monospace"' : '') + '>' + v + '</span></div>'; };
+    var kv = function (k, v, mono) { return '<div class="kv"><span>' + k + '</span><span' + (mono ? ' style="font-family: var(--f-ui)"' : '') + '>' + v + '</span></div>'; };
 
     return '' +
 '<div class="screen">' +
   topoVoltar('#/historico', 'DEMO · VALORES FICTÍCIOS') +
   '<div style="padding: 6px 24px 0; display: flex; flex-direction: column; gap: 4px">' +
     '<span class="lbl">EXAME LABORATORIAL · TRATAMENTO ATUAL</span>' +
-    '<h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 36px; line-height: 1.05">TSH</h1>' +
+    '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 36px; line-height: 1.05">TSH</h1>' +
     '<span style="font-size: 14px; color: #52636B">Hormônio estimulante da tireoide</span>' +
   '</div>' +
   '<div style="padding: 20px 24px 0; display: flex; gap: 20px; align-items: flex-end" aria-live="polite">' +
-    '<span style="display: flex; flex-direction: column"><span style="font-family: \'Gloock\', serif; font-size: 64px; line-height: 0.95; color: #0E4D5A">' + cur.v + '</span><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 12px; color: #52636B">mUI/L · ' + cur.mes.toLowerCase() + '/26</span></span>' +
-    '<span style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 4px; border-left: 1px solid #D7DFDE; padding-left: 16px"><span style="font-family: \'Gloock\', serif; font-size: 24px; line-height: 1">−4,0</span><span style="font-size: 12px; color: #52636B">desde março</span></span>' +
+    '<span style="display: flex; flex-direction: column"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 64px; line-height: 0.95; color: #0E4D5A">' + cur.v + '</span><span style="font-family: var(--f-ui); font-size: 12px; color: #52636B">mUI/L · ' + cur.mes.toLowerCase() + '/26</span></span>' +
+    '<span style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 4px; border-left: 1px solid #D7DFDE; padding-left: 16px"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 24px; line-height: 1">−4,0</span><span style="font-size: 12px; color: #52636B">desde março</span></span>' +
   '</div>' +
   '<div style="padding: 20px 24px 0">' +
     '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 20px; padding: 16px 12px 12px; display: flex; flex-direction: column; gap: 8px">' +
       '<svg width="100%" viewBox="0 0 342 236" role="img" aria-label="Gráfico da evolução do TSH: março 6,8; junho 4,9; setembro 3,6; novembro 2,8">' +
         '<rect x="0" y="120" width="342" height="90" fill="#0E4D5A" opacity="0.08"></rect>' +
-        '<text x="6" y="203" text-anchor="start" font-family="Spline Sans Mono, monospace" font-size="9" fill="#52636B">FAIXA DO LAUDO 0,4–4,0</text>' +
+        '<text x="6" y="203" text-anchor="start" font-family="Funnel Sans, sans-serif" font-weight="600" font-size="9" fill="#52636B">FAIXA DO LAUDO 0,4–4,0</text>' +
         '<line x1="0" y1="210" x2="342" y2="210" stroke="#D7DFDE" stroke-width="1"></line>' +
         '<polyline points="30,50 130,97 230,130 316,150" fill="none" stroke="#0E4D5A" stroke-width="1.75"></polyline>' +
         cada(d, ponto) +
@@ -1100,7 +1100,7 @@
       '<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px" role="group" aria-label="Escolher medição">' +
         cada(d, function (p, i) {
           var on = i === u.sel;
-          return '<button type="button" data-act="pontoExame" data-arg="' + i + '" aria-pressed="' + on + '" aria-label="' + p.longo.toLowerCase() + ': ' + p.v + ' mUI/L" style="border-radius: 999px; padding: 9px 0; font-family: \'Spline Sans Mono\', monospace; font-size: 11px; transition: background-color 180ms ease; ' + (on ? 'background: #13232A; color: #FFFFFF; border: 1px solid #13232A' : 'background: #FFFFFF; color: #13232A; border: 1px solid #D7DFDE') + '">' + p.mes + '</button>';
+          return '<button type="button" data-act="pontoExame" data-arg="' + i + '" aria-pressed="' + on + '" aria-label="' + p.longo.toLowerCase() + ': ' + p.v + ' mUI/L" style="border-radius: 999px; padding: 9px 0; font-family: var(--f-ui); font-size: 11px; transition: background-color 180ms ease; ' + (on ? 'background: #13232A; color: #FFFFFF; border: 1px solid #13232A' : 'background: #FFFFFF; color: #13232A; border: 1px solid #D7DFDE') + '">' + p.mes + '</button>';
         }) +
       '</div>' +
     '</div>' +
@@ -1112,7 +1112,7 @@
     kv('Laboratório', 'Laboratório Horizonte') +
     kv('Pedido por', 'Dra. Helena Prado') +
     kv('Origem', 'Laudo em PDF · revisado por você') +
-    '<a href="#laudo" data-toast="Na demo, o laudo original é ilustrativo" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 14px">Abrir laudo original</span><span style="font-size: 12px; color: #52636B">laudo_tsh_' + cur.arq + '.pdf</span></span><span style="font-size: 20px" aria-hidden="true">›</span></a>' +
+    '<a href="#laudo" data-toast="Na demo, o laudo original é ilustrativo" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 14px">Abrir laudo original</span><span style="font-size: 12px; color: #52636B">laudo_tsh_' + cur.arq + '.pdf</span></span><span style="font-size: 20px" aria-hidden="true">›</span></a>' +
   '</div>' +
 
   '<div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 10px">' +
@@ -1125,7 +1125,7 @@
   '</div>' +
 
   '<div style="margin-top: auto; padding: 20px 24px 24px">' +
-    '<div style="border-top: 1px solid #D7DFDE; padding-top: 14px; font-size: 12px; line-height: 1.55; color: #52636B">O Open Health mostra seus resultados e a faixa que veio no laudo, mas não interpreta se estão bons ou ruins. Quem avalia é o seu médico. <a href="#/acompanhante" data-act="abrirAcompanhante" data-arg="antes" style="font-weight: 700">Montar perguntas sobre este exame</a></div>' +
+    '<div style="border-top: 1px solid #D7DFDE; padding-top: 14px; font-size: 12px; line-height: 1.55; color: #52636B">O Open Health mostra seus resultados e a faixa que veio no laudo, mas não interpreta se estão bons ou ruins. Quem avalia é o seu médico. <a href="#/acompanhante" data-act="abrirAcompanhante" data-arg="antes" style="font-weight: 600">Montar perguntas sobre este exame</a></div>' +
   '</div>' +
 '</div>';
   };
@@ -1143,28 +1143,28 @@
 '<div class="screen">' +
   '<div style="background: #0E4D5A; color: #FFFFFF; padding: 18px 24px 28px; display: flex; flex-direction: column; gap: 18px">' +
     '<div style="display: flex; justify-content: space-between; align-items: center">' +
-      '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 11px; letter-spacing: 0.12em; color: #C9D8DA">PERFIL</span>' +
+      '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #C9D8DA">PERFIL</span>' +
       selo('DEMO · FICTÍCIO', true) +
     '</div>' +
     '<div style="display: flex; gap: 18px; align-items: center">' +
       '<span style="position: relative; flex-shrink: 0">' +
-        '<span style="width: 84px; height: 84px; border-radius: 999px; background: #F6F7F4; color: #0E4D5A; display: flex; align-items: center; justify-content: center; font-family: \'Gloock\', serif; font-size: 34px" aria-hidden="true">ME</span>' +
+        '<span style="width: 84px; height: 84px; border-radius: 999px; background: #F6F7F4; color: #0E4D5A; display: flex; align-items: center; justify-content: center; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 34px" aria-hidden="true">ME</span>' +
         '<button type="button" data-act="trocarFoto" aria-label="Trocar foto" style="position: absolute; right: -4px; bottom: -4px; width: 36px; height: 36px; border-radius: 999px; border: 2px solid #0E4D5A; background: #F26A4B; display: flex; align-items: center; justify-content: center">' + ICO.camera(16) + '</button>' +
       '</span>' +
       '<span style="display: flex; flex-direction: column; gap: 4px">' +
-        '<h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 30px; line-height: 1.05">' + p.nome + '</h1>' +
+        '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 30px; line-height: 1.05">' + p.nome + '</h1>' +
         '<span style="font-size: 14px; color: #C9D8DA">' + p.idade + ' · nasc. ' + p.nascimento + '</span>' +
       '</span>' +
     '</div>' +
     '<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,0.22); padding-top: 14px">' +
-      '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: \'Gloock\', serif; font-size: 24px; line-height: 1">' + p.peso + '</span><span style="font-size: 12px; color: #C9D8DA">peso · nov</span></span>' +
-      '<span style="display: flex; flex-direction: column; gap: 2px; border-left: 1px solid rgba(255,255,255,0.22); padding-left: 12px"><span style="font-family: \'Gloock\', serif; font-size: 24px; line-height: 1">' + p.altura + '</span><span style="font-size: 12px; color: #C9D8DA">altura</span></span>' +
-      '<span style="display: flex; flex-direction: column; gap: 2px; border-left: 1px solid rgba(255,255,255,0.22); padding-left: 12px"><span style="font-family: \'Gloock\', serif; font-size: 24px; line-height: 1">' + p.sangue + '</span><span style="font-size: 12px; color: #C9D8DA">tipo sanguíneo</span></span>' +
+      '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 24px; line-height: 1">' + p.peso + '</span><span style="font-size: 12px; color: #C9D8DA">peso · nov</span></span>' +
+      '<span style="display: flex; flex-direction: column; gap: 2px; border-left: 1px solid rgba(255,255,255,0.22); padding-left: 12px"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 24px; line-height: 1">' + p.altura + '</span><span style="font-size: 12px; color: #C9D8DA">altura</span></span>' +
+      '<span style="display: flex; flex-direction: column; gap: 2px; border-left: 1px solid rgba(255,255,255,0.22); padding-left: 12px"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 24px; line-height: 1">' + p.sangue + '</span><span style="font-size: 12px; color: #C9D8DA">tipo sanguíneo</span></span>' +
     '</div>' +
   '</div>' +
 
   '<div style="padding: 24px 24px 0; display: flex; flex-direction: column">' +
-    '<div class="sec" style="padding: 12px 0 4px; display: flex; justify-content: space-between"><span class="lbl">01 · SAÚDE</span><a href="#editar" data-toast="Na demo, a edição do perfil não está disponível" style="font-size: 13px; font-weight: 700; text-decoration: none">Editar<span class="sr-only"> dados de saúde</span></a></div>' +
+    '<div class="sec" style="padding: 12px 0 4px; display: flex; justify-content: space-between"><span class="lbl">01 · SAÚDE</span><a href="#editar" data-toast="Na demo, a edição do perfil não está disponível" style="font-size: 13px; font-weight: 600; text-decoration: none">Editar<span class="sr-only"> dados de saúde</span></a></div>' +
     '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: #52636B">Condições e patologias</span><span style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 14px; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 999px; padding: 6px 12px">Hipotireoidismo <span style="display: inline-block; width: 6px; height: 6px; border-radius: 999px; background: #F26A4B; margin-left: 4px; vertical-align: middle" aria-hidden="true"></span><span class="sr-only">(tratamento atual)</span></span></span></div>' +
     '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: #52636B">Alergias</span><span style="display: flex; flex-wrap: wrap; gap: 6px">' + alergia('Dipirona') + alergia('Camarão') + '</span></div>' +
     '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #52636B">Medicamentos de uso contínuo</span><span style="font-size: 15px; font-weight: 500">Levotiroxina 75 mcg · 1x ao dia</span><span style="font-size: 12px; color: #52636B">Da receita de 18/12 · Dra. Helena Prado</span></div>' +
@@ -1181,12 +1181,12 @@
 
   '<div style="padding: 24px 24px 24px; display: flex; flex-direction: column; gap: 10px">' +
     '<div class="sec"><span class="lbl">03 · PRIVACIDADE E ACESSOS</span></div>' +
-    '<a href="#/emergencia" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A"><span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 700; font-size: 15px">Carteira de emergência</span>' +
+    '<a href="#/emergencia" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A"><span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 600; font-size: 15px">Carteira de emergência</span>' +
       (S.carteira.ativa
         ? '<span style="font-size: 13px; color: #1E7A4C">Ativa · ' + nCarteira + (nCarteira === 1 ? ' informação' : ' informações') + '</span>'
         : '<span style="font-size: 13px; color: #52636B">Desativada</span>') +
     '</span><span style="font-size: 20px" aria-hidden="true">›</span></a>' +
-    '<a href="#/consulta" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A"><span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 700; font-size: 15px">Profissionais com acesso</span><span style="font-size: 13px; color: #52636B">' + (ativo ? '1 ativo · Dra. Helena Prado, até 19/12' : 'Nenhum acesso ativo') + '</span></span><span style="font-size: 20px" aria-hidden="true">›</span></a>' +
+    '<a href="#/consulta" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A"><span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 600; font-size: 15px">Profissionais com acesso</span><span style="font-size: 13px; color: #52636B">' + (ativo ? '1 ativo · Dra. Helena Prado, até 19/12' : 'Nenhum acesso ativo') + '</span></span><span style="font-size: 20px" aria-hidden="true">›</span></a>' +
     '<a href="#/" style="text-align: center; padding: 14px; font-size: 14px; font-weight: 500; color: #BE3329; text-decoration: none">Sair da conta demo</a>' +
   '</div>' +
   tabbar('/perfil') +
@@ -1203,29 +1203,29 @@
     var sos;
     if (u.sos === 'confirm') {
       sos = '<div class="revela" role="alertdialog" aria-labelledby="sos-titulo" aria-describedby="sos-desc" style="background: #FDECEA; border: 1px solid #BE3329; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px">' +
-        '<span id="sos-titulo" style="font-family: \'Gloock\', serif; font-size: 24px; line-height: 1.1">Chamar ajuda agora?</span>' +
+        '<span id="sos-titulo" style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 24px; line-height: 1.1">Chamar ajuda agora?</span>' +
         '<span id="sos-desc" style="font-size: 14px; line-height: 1.5">Vamos ligar para o SAMU 192 e compartilhar sua localização em tempo real com João Exemplo.</span>' +
-        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.08em; color: #52636B">SIMULAÇÃO · NA DEMO NADA É ACIONADO</span>' +
+        '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">SIMULAÇÃO · NA DEMO NADA É ACIONADO</span>' +
         '<div style="display: flex; gap: 8px">' +
-          '<button type="button" data-act="sos" data-arg="ativo" style="flex: 1; border: none; background: #BE3329; color: #FFFFFF; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 700">Sim, chamar</button>' +
+          '<button type="button" data-act="sos" data-arg="ativo" style="flex: 1; border: none; background: #BE3329; color: #FFFFFF; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 600">Sim, chamar</button>' +
           '<button type="button" data-act="sos" data-arg="idle" style="flex: 1; border: 1px solid #7D8E92; background: #FFFFFF; color: #13232A; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 500">Cancelar</button>' +
         '</div>' +
       '</div>';
     } else if (u.sos === 'ativo') {
       sos = '<div class="revela" role="alert" style="background: #BE3329; color: #FFFFFF; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px">' +
-        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.14em; color: #FDECEA">ALERTA ATIVO</span>' +
-        '<span style="font-family: \'Gloock\', serif; font-size: 26px; line-height: 1.05">Ajuda a caminho.</span>' +
+        '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #FDECEA">ALERTA ATIVO</span>' +
+        '<span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 26px; line-height: 1.05">Ajuda a caminho.</span>' +
         '<div style="display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.3)">' +
-          '<div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.2)"><span style="font-weight: 700; font-size: 15px">Ligando para o SAMU 192</span><span style="font-size: 13px; color: #FDECEA">Seus dados do cartão ficam abertos na tela</span></div>' +
-          '<div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.2)"><span style="font-weight: 700; font-size: 15px">Localização em tempo real com João</span><span style="font-size: 13px; color: #FDECEA">João Exemplo · (11) 90000-0000 · por SMS e no app</span></div>' +
+          '<div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.2)"><span style="font-weight: 600; font-size: 15px">Ligando para o SAMU 192</span><span style="font-size: 13px; color: #FDECEA">Seus dados do cartão ficam abertos na tela</span></div>' +
+          '<div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.2)"><span style="font-weight: 600; font-size: 15px">Localização em tempo real com João</span><span style="font-size: 13px; color: #FDECEA">João Exemplo · (11) 90000-0000 · por SMS e no app</span></div>' +
         '</div>' +
-        '<button type="button" data-act="sos" data-arg="idle" style="border: none; background: #FFFFFF; color: #BE3329; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 700">Estou bem, encerrar alerta</button>' +
-        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.08em; color: #FDECEA">DEMO · NENHUMA LIGAÇÃO OU LOCALIZAÇÃO É ENVIADA</span>' +
+        '<button type="button" data-act="sos" data-arg="idle" style="border: none; background: #FFFFFF; color: #BE3329; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 600">Estou bem, encerrar alerta</button>' +
+        '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #FDECEA">DEMO · NENHUMA LIGAÇÃO OU LOCALIZAÇÃO É ENVIADA</span>' +
       '</div>';
     } else {
       sos = '<button type="button" data-act="sos" data-arg="confirm" style="display: flex; align-items: center; gap: 14px; width: 100%; border: none; background: #BE3329; color: #FFFFFF; border-radius: 20px; padding: 18px; font-family: inherit; text-align: left">' +
-        '<span style="flex-shrink: 0; width: 56px; height: 56px; border-radius: 999px; background: #FFFFFF; color: #BE3329; display: flex; align-items: center; justify-content: center; font-family: \'Spline Sans Mono\', monospace; font-weight: 500; font-size: 15px; letter-spacing: 0.06em" aria-hidden="true">SOS</span>' +
-        '<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 700; font-size: 18px">Pedir ajuda agora</span><span style="font-size: 13px; line-height: 1.4; color: #FDECEA">Chama uma ambulância e envia sua localização em tempo real ao João</span></span>' +
+        '<span style="flex-shrink: 0; width: 56px; height: 56px; border-radius: 999px; background: #FFFFFF; color: #BE3329; display: flex; align-items: center; justify-content: center; font-family: var(--f-ui); font-weight: 500; font-size: 15px; letter-spacing: 0.06em" aria-hidden="true">SOS</span>' +
+        '<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600; font-size: 18px">Pedir ajuda agora</span><span style="font-size: 13px; line-height: 1.4; color: #FDECEA">Chama uma ambulância e envia sua localização em tempo real ao João</span></span>' +
       '</button>';
     }
 
@@ -1234,18 +1234,18 @@
   topoVoltar('#/painel', 'DEMO · FICTÍCIO') +
   '<div style="padding: 4px 24px 0; display: flex; flex-direction: column; gap: 6px">' +
     '<span class="lbl">CARTEIRA DE EMERGÊNCIA</span>' +
-    '<h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 32px; line-height: 1.05">O essencial, para quando você não puder falar.</h1>' +
+    '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 32px; line-height: 1.05">O essencial, para quando você não puder falar.</h1>' +
   '</div>' +
   '<div style="padding: 18px 24px 0; display: flex; flex-direction: column">' + sos + '</div>' +
 
   '<div style="padding: 20px 24px 0">' +
     '<div style="background: #0E4D5A; color: #FFFFFF; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 16px; position: relative; transition: opacity 180ms ease; ' + (cart.ativa ? '' : 'opacity: 0.45') + '" aria-label="Prévia do cartão de emergência">' +
       '<div style="display: flex; justify-content: space-between; align-items: center">' +
-        '<span style="display: flex; align-items: center; gap: 8px">' + logoSimbolo(22, '#FFFFFF') + '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.14em">EMERGÊNCIA</span></span>' +
-        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #C9D8DA">' + (cart.ativa ? 'ATIVA' : 'DESATIVADA') + '</span>' +
+        '<span style="display: flex; align-items: center; gap: 8px">' + logoSimbolo(22, '#FFFFFF') + '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em">EMERGÊNCIA</span></span>' +
+        '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #C9D8DA">' + (cart.ativa ? 'ATIVA' : 'DESATIVADA') + '</span>' +
       '</div>' +
       '<div style="display: flex; justify-content: space-between; gap: 14px; align-items: flex-end">' +
-        '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: \'Gloock\', serif; font-size: 26px; line-height: 1.05">Marina Exemplo</span><span style="font-size: 12px; color: #C9D8DA">38 anos</span></span>' +
+        '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 26px; line-height: 1.05">Marina Exemplo</span><span style="font-size: 12px; color: #C9D8DA">38 anos</span></span>' +
         '<span style="flex-shrink: 0; width: 72px; height: 72px; background: #FFFFFF; border-radius: 8px; padding: 6px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px" role="img" aria-label="QR code de acesso rápido, demonstração">' +
           cada(D.qrCarteira.split(''), function (b) { return '<span style="background: ' + (b === '1' ? '#13232A' : 'transparent') + '"></span>'; }) +
         '</span>' +
@@ -1253,7 +1253,7 @@
       '<div style="display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.22)">' +
         (vis.length
           ? cada(vis, function (v) {
-              return '<div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 13px"><span style="color: #C9D8DA">' + v.label + '</span><span style="font-weight: 700; text-align: right">' + v.valor.split(' · ')[0] + '</span></div>';
+              return '<div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 13px"><span style="color: #C9D8DA">' + v.label + '</span><span style="font-weight: 600; text-align: right">' + v.valor.split(' · ')[0] + '</span></div>';
             })
           : '<div style="padding: 10px 0; font-size: 13px; color: #C9D8DA">Nenhuma informação ligada.</div>') +
       '</div>' +
@@ -1265,7 +1265,7 @@
     cada(D.carteira, function (d) {
       var on = !!cart.on[d.k];
       return '<div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #D7DFDE">' +
-        '<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 15px">' + d.label + '</span><span style="font-size: 13px">' + d.valor + '</span><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; color: #52636B">' + d.origem + '</span></span>' +
+        '<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">' + d.label + '</span><span style="font-size: 13px">' + d.valor + '</span><span style="font-family: var(--f-ui); font-size: 10px; color: #52636B">' + d.origem + '</span></span>' +
         '<button type="button" class="switch" data-act="itemCarteira" data-arg="' + d.k + '" aria-pressed="' + on + '" aria-label="Mostrar ' + d.label + ' no cartão"><span></span></button>' +
       '</div>';
     }) +
@@ -1273,10 +1273,10 @@
 
   '<div style="padding: 20px 24px 0; display: flex; flex-direction: column; gap: 12px">' +
     '<span style="font-size: 13px; line-height: 1.5; color: #52636B">Quem ler o QR vê só o que está ligado acima, nunca o seu histórico completo. O cartão não garante atendimento e não substitui avaliação profissional.</span>' +
-    '<button type="button" data-act="ativarCarteira" style="border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 700; ' + (cart.ativa ? 'background: #FFFFFF; color: #BE3329; border: 1px solid #BE3329' : 'background: #0E4D5A; color: #FFFFFF; border: 1px solid #0E4D5A') + '">' + (cart.ativa ? 'Desativar carteira' : 'Ativar carteira') + '</button>' +
+    '<button type="button" data-act="ativarCarteira" style="border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 600; ' + (cart.ativa ? 'background: #FFFFFF; color: #BE3329; border: 1px solid #BE3329' : 'background: #0E4D5A; color: #FFFFFF; border: 1px solid #0E4D5A') + '">' + (cart.ativa ? 'Desativar carteira' : 'Ativar carteira') + '</button>' +
   '</div>' +
 
-  '<div style="margin-top: auto; padding: 20px 24px 24px; font-size: 12px; color: #BE3329; font-weight: 700">Em emergência, ligue 192.</div>' +
+  '<div style="margin-top: auto; padding: 20px 24px 24px; font-size: 12px; color: #BE3329; font-weight: 600">Em emergência, ligue 192.</div>' +
 '</div>';
   };
   ACOES.sos = function (arg) {
@@ -1299,21 +1299,21 @@
   function proShell(ativo, miolo) {
     function item(rota, rotulo, icone) {
       var on = ativo === rota;
-      return '<a href="#' + rota + '"' + (on ? ' aria-current="page"' : '') + ' style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; text-decoration: none; font-size: 15px; ' + (on ? 'background: rgba(255,255,255,0.12); color: #FFFFFF; font-weight: 700' : 'color: #C9D8DA') + '">' + icone + rotulo + '</a>';
+      return '<a href="#' + rota + '"' + (on ? ' aria-current="page"' : '') + ' style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; text-decoration: none; font-size: 15px; ' + (on ? 'background: rgba(255,255,255,0.12); color: #FFFFFF; font-weight: 600' : 'color: #C9D8DA') + '">' + icone + rotulo + '</a>';
     }
     return '' +
-'<div class="pro-root" style="background: #F6F7F4; color: #13232A; font-family: \'Schibsted Grotesk\', sans-serif; display: flex; flex-wrap: wrap">' +
+'<div class="pro-root" style="background: #F6F7F4; color: #13232A; font-family: var(--f-ui); display: flex; flex-wrap: wrap">' +
   '<nav class="pro-nav" aria-label="Área do profissional" style="flex: 1 1 240px; max-width: 280px; background: #0E4D5A; color: #FFFFFF; padding: 28px 20px; display: flex; flex-direction: column; gap: 28px">' +
     '<a href="#/pro" style="display: flex; align-items: center; gap: 10px; padding: 0 6px; color: #FFFFFF; text-decoration: none">' + logoSimbolo(28, '#FFFFFF') + wordmark(21) + '<span class="sr-only">Painel do profissional</span></a>' +
-    '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.14em; color: #C9D8DA; padding: 0 6px">ÁREA DO PROFISSIONAL</span>' +
+    '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #C9D8DA; padding: 0 6px">ÁREA DO PROFISSIONAL</span>' +
     '<div class="pro-nav-links" style="display: flex; flex-direction: column; gap: 4px">' +
       item('/pro', 'Agenda e painel', ICO.proInicio) +
       item('/pro/consulta', 'Consultas', ICO.proDoc) +
       item('/pro/financeiro', 'Financeiro', ICO.proBarras) +
       item('/pro/perfil', 'Meu perfil', ICO.proPessoa) +
     '</div>' +
-    '<div style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 18px; display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 999px; background: #F6F7F4; color: #0E4D5A; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0" aria-hidden="true">HP</span><span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><b>Dra. Helena Prado</b><span style="color: #C9D8DA">Endocrinologia</span></span></div>' +
-    '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 9px; letter-spacing: 0.1em; color: #C9D8DA; border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; padding: 5px 10px; align-self: flex-start">DEMO · DADOS FICTÍCIOS</span>' +
+    '<div style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 18px; display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 999px; background: #F6F7F4; color: #0E4D5A; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0" aria-hidden="true">HP</span><span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><b>Dra. Helena Prado</b><span style="color: #C9D8DA">Endocrinologia</span></span></div>' +
+    '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.08em; color: #C9D8DA; border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; padding: 5px 10px; align-self: flex-start">DEMO · DADOS FICTÍCIOS</span>' +
   '</nav>' +
   '<div class="pro-main" style="flex: 999 1 560px; min-width: 0; padding: 36px 40px 96px; display: flex; flex-direction: column; gap: 28px">' + miolo + '</div>' +
 '</div>';
@@ -1325,24 +1325,24 @@
     return '<div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">' + k + '</span><span style="font-weight: 500; text-align: right">' + v + '</span></div>';
   }
   function proStat(n, rot, cor) {
-    return '<div class="sec" style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: \'Gloock\', serif; font-size: 48px; line-height: 1' + (cor ? '; color: ' + cor : '') + '">' + n + '</span><span style="font-size: 14px; color: #52636B">' + rot + '</span></div>';
+    return '<div class="sec" style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 48px; line-height: 1' + (cor ? '; color: ' + cor : '') + '">' + n + '</span><span style="font-size: 14px; color: #52636B">' + rot + '</span></div>';
   }
 
   /* ---------------------- 11 · Painel do profissional -------------------- */
   TELAS.proPainel = function () {
     var g = S.agenda.g, o = S.agenda.o;
-    var st = function (on) { return 'border-radius: 999px; padding: 10px 16px; font-family: inherit; font-size: 14px; font-weight: 700; transition: background-color 180ms ease; ' + (on ? 'background: #E3F0E9; color: #1E7A4C; border: 1px solid #E3F0E9' : 'background: #FFFFFF; color: #0E4D5A; border: 1px solid #0E4D5A'); };
-    var chipTipo = function (t) { return '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.08em; color: #52636B; border: 1px solid #D7DFDE; border-radius: 999px; padding: 5px 10px">' + t + '</span>'; };
+    var st = function (on) { return 'border-radius: 999px; padding: 10px 16px; font-family: inherit; font-size: 14px; font-weight: 600; transition: background-color 180ms ease; ' + (on ? 'background: #E3F0E9; color: #1E7A4C; border: 1px solid #E3F0E9' : 'background: #FFFFFF; color: #0E4D5A; border: 1px solid #0E4D5A'); };
+    var chipTipo = function (t) { return '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B; border: 1px solid #D7DFDE; border-radius: 999px; padding: 5px 10px">' + t + '</span>'; };
     var chipVinculo = S.vinculo === 'ativo'
-      ? '<span style="font-size: 12px; font-weight: 700; color: #0E4D5A; background: #E3EEF0; border-radius: 999px; padding: 6px 12px">histórico compartilhado</span>'
+      ? '<span style="font-size: 12px; font-weight: 600; color: #0E4D5A; background: #E3EEF0; border-radius: 999px; padding: 6px 12px">histórico compartilhado</span>'
       : S.vinculo === 'revogado'
-        ? '<span style="font-size: 12px; font-weight: 700; color: #52636B; background: #EEF2F1; border-radius: 999px; padding: 6px 12px">acesso revogado</span>'
+        ? '<span style="font-size: 12px; font-weight: 600; color: #52636B; background: #EEF2F1; border-radius: 999px; padding: 6px 12px">acesso revogado</span>'
         : '<span style="font-size: 12px; font-weight: 500; color: #52636B; border: 1px dashed #7D8E92; border-radius: 999px; padding: 5px 12px">aguardando vínculo</span>';
     var exames = D.examesAndamento.filter(function (e) { return !e.marina || S.vinculo === 'ativo'; });
 
     return proShell('/pro', '' +
   '<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end">' +
-    '<div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">' + D.hoje.curto + '</span><h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 44px; line-height: 1.05">Bom dia, Dra. Helena.</h1></div>' +
+    '<div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">' + D.hoje.curto + '</span><h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 44px; line-height: 1.05">Bom dia, Dra. Helena.</h1></div>' +
     '<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center" role="group" aria-label="Sincronizar agenda (simulado)">' +
       '<span style="font-size: 13px; color: #52636B">Sincronizar agenda:</span>' +
       '<button type="button" data-act="syncAgenda" data-arg="g" aria-pressed="' + g + '" style="' + st(g) + '">' + (g ? '✓ Google Agenda' : 'Google Agenda') + '</button>' +
@@ -1354,25 +1354,25 @@
   '</div>' +
   '<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">' +
     '<section aria-label="Agenda de hoje" style="flex: 3 1 min(480px, 100%); min-width: 0; display: flex; flex-direction: column">' +
-      proSec('01 · AGENDA DE HOJE', '<a href="#/pro/consulta" style="font-size: 14px; font-weight: 700; text-decoration: none">+ Vincular paciente</a>') +
+      proSec('01 · AGENDA DE HOJE', '<a href="#/pro/consulta" style="font-size: 14px; font-weight: 600; text-decoration: none">+ Vincular paciente</a>') +
       cada(D.agendaHoje, function (a) {
         return '<a href="#/pro/consulta" style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid #D7DFDE; text-decoration: none; color: #13232A">' +
-          '<span style="width: 64px; flex-shrink: 0; font-family: \'Gloock\', serif; font-size: 24px">' + a.hora + '</span>' +
-          '<span style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 700; font-size: 16px">' + a.nome + '</span><span style="font-size: 14px; color: #52636B">' + a.motivo + '</span></span>' +
+          '<span style="width: 64px; flex-shrink: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 24px">' + a.hora + '</span>' +
+          '<span style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600; font-size: 16px">' + a.nome + '</span><span style="font-size: 14px; color: #52636B">' + a.motivo + '</span></span>' +
           se(a.marina, chipVinculo) + chipTipo(a.tipo) +
         '</a>';
       }) +
       '<div style="margin-top: 22px">' + proSec('02 · PRÓXIMOS DIAS') + '</div>' +
       '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px">' +
         cada(D.proximosDias, function (d) {
-          return '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 11px; color: #52636B">' + d.dia + '</span><span style="font-family: \'Gloock\', serif; font-size: 26px">' + d.n + '</span><span style="font-size: 13px; color: #52636B">' + d.sub + '</span></div>';
+          return '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: var(--f-ui); font-size: 11px; color: #52636B">' + d.dia + '</span><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 26px">' + d.n + '</span><span style="font-size: 13px; color: #52636B">' + d.sub + '</span></div>';
         }) +
       '</div>' +
     '</section>' +
     '<section aria-label="Exames em andamento" style="flex: 2 1 min(320px, 100%); min-width: 0; display: flex; flex-direction: column">' +
       proSec('03 · EXAMES EM ANDAMENTO') +
       cada(exames, function (e) {
-        return '<div style="padding: 14px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 700; font-size: 15px">' + e.nome + '</span><span style="font-size: 14px">' + e.exame + '</span><span style="font-size: 13px; color: ' + e.cor + '; font-weight: 500">' + e.status + '</span></div>';
+        return '<div style="padding: 14px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600; font-size: 15px">' + e.nome + '</span><span style="font-size: 14px">' + e.exame + '</span><span style="font-size: 13px; color: ' + e.cor + '; font-weight: 500">' + e.status + '</span></div>';
       }) +
       '<span style="font-size: 13px; line-height: 1.5; color: #52636B; margin-top: 14px">Você só vê exames de pacientes que compartilharam o histórico com você, e só enquanto o acesso estiver ativo.</span>' +
     '</section>' +
@@ -1388,15 +1388,15 @@
   TELAS.proConsulta = function () {
     var u = ui('/pro/consulta', { token: D.token, erro: '' });
     var an = S.anotacao;
-    var titulo = '<div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">CONSULTA · 18 DEZ 2026 · 16H</span><h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 44px; line-height: 1.05">Retorno · Marina Exemplo</h1></div>';
+    var titulo = '<div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">CONSULTA · 18 DEZ 2026 · 16H</span><h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 44px; line-height: 1.05">Retorno · Marina Exemplo</h1></div>';
 
     var formVinculo = '<div class="revela" style="display: flex; flex-wrap: wrap; gap: 32px; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 24px; padding: 32px">' +
-      '<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 30px; line-height: 1.1">Vincule a consulta ao Open Health da paciente.</h2><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #52636B">Leia o QR code no celular da paciente ou digite o token que ela mostrar. Você verá só o que ela liberou, pelo tempo que ela escolheu.</p></div>' +
+      '<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 30px; line-height: 1.1">Vincule a consulta ao Open Health da paciente.</h2><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #52636B">Leia o QR code no celular da paciente ou digite o token que ela mostrar. Você verá só o que ela liberou, pelo tempo que ela escolheu.</p></div>' +
       '<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px">' +
-        '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Token da paciente<input type="text" data-input="tokenPro" data-enter="vincularPro" data-foco="token" value="' + esc(u.token) + '" autocomplete="off" spellcheck="false" aria-describedby="token-ajuda' + (u.erro ? ' token-erro' : '') + '"' + (u.erro ? ' aria-invalid="true"' : '') + ' style="font-family: \'Spline Sans Mono\', monospace; font-size: 22px; letter-spacing: 0.12em; padding: 14px; border: 1px solid ' + (u.erro ? '#BE3329' : '#7D8E92') + '; border-radius: 12px; color: #0E4D5A; text-transform: uppercase"></label>' +
+        '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Token da paciente<input type="text" data-input="tokenPro" data-enter="vincularPro" data-foco="token" value="' + esc(u.token) + '" autocomplete="off" spellcheck="false" aria-describedby="token-ajuda' + (u.erro ? ' token-erro' : '') + '"' + (u.erro ? ' aria-invalid="true"' : '') + ' style="font-family: var(--f-ui); font-size: 22px; letter-spacing: 0.12em; padding: 14px; border: 1px solid ' + (u.erro ? '#BE3329' : '#7D8E92') + '; border-radius: 12px; color: #0E4D5A; text-transform: uppercase"></label>' +
         '<span id="token-ajuda" style="font-size: 12px; color: #52636B">Na demo, o token da Marina é ' + D.token + '.</span>' +
         se(u.erro, '<span id="token-erro" role="alert" style="font-size: 13px; color: #BE3329; font-weight: 500">' + u.erro + '</span>') +
-        '<div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" data-act="vincularPro" style="border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 14px 24px; font-family: inherit; font-size: 15px; font-weight: 700">Vincular</button><button type="button" data-act="vincularPro" data-arg="qr" style="border: 1px solid #0E4D5A; background: #FFFFFF; color: #0E4D5A; border-radius: 999px; padding: 13px 22px; font-family: inherit; font-size: 15px; font-weight: 700">Ler QR code</button></div>' +
+        '<div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" data-act="vincularPro" style="border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 14px 24px; font-family: inherit; font-size: 15px; font-weight: 600">Vincular</button><button type="button" data-act="vincularPro" data-arg="qr" style="border: 1px solid #0E4D5A; background: #FFFFFF; color: #0E4D5A; border-radius: 999px; padding: 13px 22px; font-family: inherit; font-size: 15px; font-weight: 600">Ler QR code</button></div>' +
       '</div></div>';
 
     if (S.vinculo !== 'ativo') {
@@ -1405,9 +1405,9 @@
         (revogado
           ? '<div role="status" style="display: flex; flex-direction: column; gap: 10px; background: #EEF2F1; border: 1px solid #D7DFDE; border-radius: 24px; padding: 28px 32px">' +
               '<span class="lbl">ACESSO INDISPONÍVEL</span>' +
-              '<h2 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 30px; line-height: 1.1">Acesso revogado pela paciente</h2>' +
+              '<h2 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 30px; line-height: 1.1">Acesso revogado pela paciente</h2>' +
               '<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #52636B; max-width: 640px">Marina Exemplo encerrou o compartilhamento. Exames, parecer, perguntas e dados desta consulta não ficam mais visíveis para você. Suas anotações já sincronizadas continuam no histórico dela.</p>' +
-              (u.novoToken ? '' : '<button type="button" data-act="novoTokenPro" style="align-self: flex-start; margin-top: 6px; border: 1px solid #0E4D5A; background: #FFFFFF; color: #0E4D5A; border-radius: 999px; padding: 12px 20px; font-family: inherit; font-size: 15px; font-weight: 700">Vincular com novo token</button>') +
+              (u.novoToken ? '' : '<button type="button" data-act="novoTokenPro" style="align-self: flex-start; margin-top: 6px; border: 1px solid #0E4D5A; background: #FFFFFF; color: #0E4D5A; border-radius: 999px; padding: 12px 20px; font-family: inherit; font-size: 15px; font-weight: 600">Vincular com novo token</button>') +
             '</div>' + se(u.novoToken, formVinculo)
           : formVinculo));
     }
@@ -1423,24 +1423,24 @@
     '<section aria-label="Compartilhado pela paciente" style="flex: 1 1 min(380px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 14px">' +
       proSec('01 · COMPARTILHADO PELA PACIENTE') +
       '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px">' +
-        '<span style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 16px">TSH · 4 resultados</b><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 11px; color: #52636B">LAB. HORIZONTE</span></span>' +
-        '<span style="display: flex; gap: 18px; align-items: flex-end"><span style="font-family: \'Gloock\', serif; font-size: 44px; line-height: 1; color: #0E4D5A">2,8</span><svg width="240" height="56" viewBox="0 0 240 56" aria-hidden="true" style="min-width: 0"><rect x="0" y="26" width="240" height="24" fill="#0E4D5A" opacity="0.07"></rect><polyline points="6,6 82,18 158,28 232,34" fill="none" stroke="#0E4D5A" stroke-width="1.5"></polyline><circle cx="6" cy="6" r="2.5" fill="#0E4D5A"></circle><circle cx="82" cy="18" r="2.5" fill="#0E4D5A"></circle><circle cx="158" cy="28" r="2.5" fill="#0E4D5A"></circle><circle cx="232" cy="34" r="4.5" fill="#F26A4B"></circle></svg></span>' +
-        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 11px; color: #52636B">MAR 6,8 · JUN 4,9 · SET 3,6 · NOV 2,8 mUI/L</span>' +
-        '<a href="#laudos" data-toast="Na demo, os laudos de origem são ilustrativos" style="font-size: 14px; font-weight: 700; text-decoration: none">Abrir laudos de origem</a>' +
+        '<span style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 16px">TSH · 4 resultados</b><span style="font-family: var(--f-ui); font-size: 11px; color: #52636B">LAB. HORIZONTE</span></span>' +
+        '<span style="display: flex; gap: 18px; align-items: flex-end"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 44px; line-height: 1; color: #0E4D5A">2,8</span><svg width="240" height="56" viewBox="0 0 240 56" aria-hidden="true" style="min-width: 0"><rect x="0" y="26" width="240" height="24" fill="#0E4D5A" opacity="0.07"></rect><polyline points="6,6 82,18 158,28 232,34" fill="none" stroke="#0E4D5A" stroke-width="1.5"></polyline><circle cx="6" cy="6" r="2.5" fill="#0E4D5A"></circle><circle cx="82" cy="18" r="2.5" fill="#0E4D5A"></circle><circle cx="158" cy="28" r="2.5" fill="#0E4D5A"></circle><circle cx="232" cy="34" r="4.5" fill="#F26A4B"></circle></svg></span>' +
+        '<span style="font-family: var(--f-ui); font-size: 11px; color: #52636B">MAR 6,8 · JUN 4,9 · SET 3,6 · NOV 2,8 mUI/L</span>' +
+        '<a href="#laudos" data-toast="Na demo, os laudos de origem são ilustrativos" style="font-size: 14px; font-weight: 600; text-decoration: none">Abrir laudos de origem</a>' +
       '</div>' +
       proKv('T4 livre', '1,2 ng/dL · nov/26') +
       proKv('Medicação em uso', 'Levotiroxina 75 mcg · 1x ao dia') +
       proKv('Parecer da última consulta', 'Ganho de peso repentino, queda de cabelo e fadiga intensa') +
       '<div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Alergias, perfil e outras consultas</span><span style="color: #52636B; font-style: italic">Não compartilhado</span></div>' +
       '<div style="border-left: 2px solid #F26A4B; padding: 4px 0 4px 14px; display: flex; flex-direction: column; gap: 4px">' +
-        '<span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #52636B">PERGUNTAS QUE A PACIENTE TROUXE · ' + perguntas.length + '</span>' +
+        '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">PERGUNTAS QUE A PACIENTE TROUXE · ' + perguntas.length + '</span>' +
         (perguntas.length
           ? '<ol style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.5">' + cada(perguntas, function (t) { return '<li>' + t + '</li>'; }) + '</ol>'
           : '<span style="font-size: 14px; line-height: 1.5; color: #52636B">A paciente ainda não marcou perguntas para esta consulta.</span>') +
       '</div>' +
     '</section>' +
     '<section aria-label="Dados da consulta e anotações" style="flex: 1 1 min(380px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 14px">' +
-      proSec('02 · DADOS DA CONSULTA', '<a href="#editar" data-toast="Na demo, os dados da consulta não são editáveis" style="font-size: 14px; font-weight: 700; text-decoration: none">Editar<span class="sr-only"> dados da consulta</span></a>') +
+      proSec('02 · DADOS DA CONSULTA', '<a href="#editar" data-toast="Na demo, os dados da consulta não são editáveis" style="font-size: 14px; font-weight: 600; text-decoration: none">Editar<span class="sr-only"> dados da consulta</span></a>') +
       '<div style="display: flex; flex-direction: column">' +
         proKv('Especialidade', 'Endocrinologia') + proKv('Tipo de profissional', 'Médica') + proKv('Profissional', 'Dra. Helena Prado') +
         proKv('Registro', 'CRM 000000-SP (fictício)') + proKv('Clínica', 'Clínica Aurora') + proKv('Endereço', 'Rua das Acácias, 120 · São Paulo') +
@@ -1448,8 +1448,8 @@
       '</div>' +
       proSec('03 · SUAS ANOTAÇÕES') +
       '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Anotação para a paciente<textarea rows="4" data-input="rascunhoPro" data-foco="anotacao" style="font-family: inherit; font-size: 16px; line-height: 1.5; padding: 14px; border: 1px solid #7D8E92; border-radius: 12px; color: #13232A; resize: vertical">' + esc(rascunho) + '</textarea></label>' +
-      '<div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap"><button type="button" data-act="salvarAnotacao" style="border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 14px 24px; font-family: inherit; font-size: 15px; font-weight: 700">Salvar e sincronizar</button>' +
-        '<span id="sync-status" aria-live="polite" style="font-size: 14px; ' + (an.salva && !alterado ? 'color: #1E7A4C; font-weight: 700' : 'color: #52636B') + '">' +
+      '<div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap"><button type="button" data-act="salvarAnotacao" style="border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 14px 24px; font-family: inherit; font-size: 15px; font-weight: 600">Salvar e sincronizar</button>' +
+        '<span id="sync-status" aria-live="polite" style="font-size: 14px; ' + (an.salva && !alterado ? 'color: #1E7A4C; font-weight: 600' : 'color: #52636B') + '">' +
           (an.salva ? (alterado ? 'Alterações ainda não sincronizadas' : '✓ Sincronizada com a paciente às ' + (an.hora || '16h41')) : 'A paciente vê a anotação no app dela') +
         '</span></div>' +
     '</section>' +
@@ -1506,32 +1506,32 @@
     };
     return proShell('/pro/perfil', '' +
   '<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center">' +
-    '<span style="position: relative; flex-shrink: 0"><span style="width: 112px; height: 112px; border-radius: 999px; background: #0E4D5A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: \'Gloock\', serif; font-size: 44px" aria-hidden="true">HP</span><button type="button" data-act="trocarFoto" aria-label="Trocar foto" style="position: absolute; right: 0; bottom: 0; width: 40px; height: 40px; border-radius: 999px; border: 3px solid #F6F7F4; background: #F26A4B; display: flex; align-items: center; justify-content: center">' + ICO.camera(18) + '</button></span>' +
-    '<div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">MEU PERFIL</span><h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 44px; line-height: 1.05">Dra. Helena Prado</h1><span style="font-size: 16px; color: #52636B">Médica · Endocrinologia · CRM 000000-SP (fictício)</span></div>' +
-    '<a href="#editar" data-toast="Na demo, a edição do perfil não está disponível" style="margin-left: auto; border: 1px solid #0E4D5A; border-radius: 999px; padding: 12px 22px; font-weight: 700; text-decoration: none">Editar perfil</a>' +
+    '<span style="position: relative; flex-shrink: 0"><span style="width: 112px; height: 112px; border-radius: 999px; background: #0E4D5A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 44px" aria-hidden="true">HP</span><button type="button" data-act="trocarFoto" aria-label="Trocar foto" style="position: absolute; right: 0; bottom: 0; width: 40px; height: 40px; border-radius: 999px; border: 3px solid #F6F7F4; background: #F26A4B; display: flex; align-items: center; justify-content: center">' + ICO.camera(18) + '</button></span>' +
+    '<div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">MEU PERFIL</span><h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 44px; line-height: 1.05">Dra. Helena Prado</h1><span style="font-size: 16px; color: #52636B">Médica · Endocrinologia · CRM 000000-SP (fictício)</span></div>' +
+    '<a href="#editar" data-toast="Na demo, a edição do perfil não está disponível" style="margin-left: auto; border: 1px solid #0E4D5A; border-radius: 999px; padding: 12px 22px; font-weight: 600; text-decoration: none">Editar perfil</a>' +
   '</div>' +
   '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 40px">' +
     bloco('01 · DADOS PROFISSIONAIS', proKv('Nome', 'Helena Prado') + proKv('Tipo de profissional', 'Médica') + proKv('Especialidade', 'Endocrinologia') + proKv('Registro', 'CRM 000000-SP (fictício)')) +
     bloco('02 · CONTATO', proKv('E-mail', 'helena@exemplo.com') + proKv('Telefone', '(11) 90000-0001') +
       (agendas.length ? proKv('Agenda sincronizada', agendas.join(' · ')) : '<div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Agenda sincronizada</span><a href="#/pro" style="font-weight: 500; text-align: right">Nenhuma · sincronizar</a></div>')) +
   '</div>' +
-  proSec('03 · LOCAIS DE ATENDIMENTO', '<a href="#novo-local" data-toast="Na demo, novos locais não podem ser adicionados" style="font-size: 14px; font-weight: 700; text-decoration: none">+ Adicionar local</a>') +
+  proSec('03 · LOCAIS DE ATENDIMENTO', '<a href="#novo-local" data-toast="Na demo, novos locais não podem ser adicionados" style="font-size: 14px; font-weight: 600; text-decoration: none">+ Adicionar local</a>') +
   '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">' +
     cada(D.locais, function (l) {
-      return '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #0E4D5A; background: #E3EEF0; border-radius: 999px; padding: 4px 10px; align-self: flex-start">' + l.tipo + '</span><span style="font-family: \'Gloock\', serif; font-size: 22px">' + l.nome + '</span><span style="font-size: 14px; color: #52636B">' + l.end + '</span><span style="font-size: 13px">' + l.dias + '</span></div>';
+      return '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #0E4D5A; background: #E3EEF0; border-radius: 999px; padding: 4px 10px; align-self: flex-start">' + l.tipo + '</span><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 22px">' + l.nome + '</span><span style="font-size: 14px; color: #52636B">' + l.end + '</span><span style="font-size: 13px">' + l.dias + '</span></div>';
     }) +
   '</div>');
   };
 
   /* ------------------------ 14 · Painel financeiro ----------------------- */
   TELAS.proFinanceiro = function () {
-    var mono11 = 'font-family: \'Spline Sans Mono\', monospace; font-size: 11px; color: #52636B';
+    var mono11 = 'font-family: var(--f-ui); font-size: 12px; color: #52636B';
     return proShell('/pro/financeiro', '' +
-  '<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end"><div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">PAINEL FINANCEIRO · DEZEMBRO 2026</span><h1 style="margin: 0; font-family: \'Gloock\', serif; font-weight: 400; font-size: 44px; line-height: 1.05">Seu mês, sem planilha.</h1></div><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.1em; color: #2A5FA8; border: 1px solid #2A5FA8; border-radius: 999px; padding: 5px 10px">VALORES FICTÍCIOS</span></div>' +
+  '<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end"><div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">PAINEL FINANCEIRO · DEZEMBRO 2026</span><h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 44px; line-height: 1.05">Seu mês, sem planilha.</h1></div><span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #2A5FA8; border: 1px solid #2A5FA8; border-radius: 999px; padding: 5px 10px">VALORES FICTÍCIOS</span></div>' +
   '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px">' +
-    '<div class="sec" style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #52636B">Faturamento do mês</span><span style="font-family: \'Gloock\', serif; font-size: 48px; line-height: 1">R$ 18.720</span><span style="font-size: 13px; color: #1E7A4C; font-weight: 500">+11% vs. novembro</span></div>' +
-    '<div class="sec" style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #52636B">A receber</span><span style="font-family: \'Gloock\', serif; font-size: 48px; line-height: 1">R$ 8.350</span><span style="font-size: 13px; color: #52636B">3 fontes pagadoras</span></div>' +
-    '<div class="sec" style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #52636B">Consultas no mês</span><span style="font-family: \'Gloock\', serif; font-size: 48px; line-height: 1">52</span><span style="font-size: 13px; color: #52636B">ticket médio R$ 360</span></div>' +
+    '<div class="sec" style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #52636B">Faturamento do mês</span><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 48px; line-height: 1">R$ 18.720</span><span style="font-size: 13px; color: #1E7A4C; font-weight: 500">+11% vs. novembro</span></div>' +
+    '<div class="sec" style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #52636B">A receber</span><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 48px; line-height: 1">R$ 8.350</span><span style="font-size: 13px; color: #52636B">3 fontes pagadoras</span></div>' +
+    '<div class="sec" style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #52636B">Consultas no mês</span><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 48px; line-height: 1">52</span><span style="font-size: 13px; color: #52636B">ticket médio R$ 360</span></div>' +
   '</div>' +
   '<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">' +
     '<section aria-label="Consultas por mês e particular × convênio" style="flex: 3 1 min(420px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 18px">' +
@@ -1549,7 +1549,7 @@
     '<section aria-label="A receber" style="flex: 2 1 min(300px, 100%); min-width: 0; display: flex; flex-direction: column">' +
       proSec('03 · A RECEBER') +
       cada(D.aReceber, function (r) {
-        return '<div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px; align-items: baseline"><span style="display: flex; flex-direction: column; gap: 2px"><b>' + r.fonte + '</b><span style="color: #52636B; font-size: 13px">' + r.tipo + '</span></span><span style="display: flex; flex-direction: column; gap: 2px; text-align: right"><span style="font-family: \'Spline Sans Mono\', monospace; font-size: 15px">' + r.valor + '</span><span style="color: #52636B; font-size: 12px">' + r.ate + '</span></span></div>';
+        return '<div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px; align-items: baseline"><span style="display: flex; flex-direction: column; gap: 2px"><b>' + r.fonte + '</b><span style="color: #52636B; font-size: 13px">' + r.tipo + '</span></span><span style="display: flex; flex-direction: column; gap: 2px; text-align: right"><span style="font-family: var(--f-ui); font-size: 15px">' + r.valor + '</span><span style="color: #52636B; font-size: 12px">' + r.ate + '</span></span></div>';
       }) +
       '<span style="font-size: 13px; line-height: 1.5; color: #52636B; margin-top: 14px">Painel de gestão, não contábil. Os valores vêm das consultas registradas na sua agenda.</span>' +
     '</section>' +
@@ -1623,7 +1623,7 @@
     } catch (erro) {
       // nunca deixa a demo em branco
       if (window.console) console.error(erro);
-      conteudo = '<div class="screen" style="padding: 24px"><h1 style="font-family: \'Gloock\', serif; font-weight: 400">Algo saiu do roteiro.</h1><p>Use "Reiniciar demo" na barra de demonstração.</p></div>';
+      conteudo = '<div class="screen" style="padding: 24px"><h1 style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600">Algo saiu do roteiro.</h1><p>Use "Reiniciar demo" na barra de demonstração.</p></div>';
     }
     viewEl.innerHTML = conteudo;
     if (!trocouTela && (!revelarAgora || reduzMovimento)) {

@@ -1,6 +1,8 @@
 /* ==========================================================================
    Open Health — estilos do protótipo
-   Tokens da identidade aprovada (D28 · Direção D "Fio + Caderno").
+   Tokens da identidade aprovada (D28 · Direção D "Fio + Caderno"),
+   com a tipografia v2 (D41): Funnel Display (títulos e números de destaque)
+   + Funnel Sans (interface, texto e rótulos). Sem serifa e sem mono.
    As telas usam bastante estilo inline, copiado das telas aprovadas
    (design-source/*.dc.html) para manter a fidelidade visual. Aqui ficam
    tokens, layout (moldura de celular / página larga), padrões repetidos,
@@ -23,10 +25,8 @@
   --claro-sobre-petroleo: #C9D8DA;
   --petroleo-claro: #DCE7E8;
 
-  --f-logo: 'Familjen Grotesk', sans-serif;
-  --f-titulo: 'Gloock', serif;
-  --f-ui: 'Schibsted Grotesk', sans-serif;
-  --f-mono: 'Spline Sans Mono', monospace;
+  --f-titulo: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;  /* 500 / 600 / 700, tracking −0,02 a −0,03em */
+  --f-ui: 'Funnel Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; /* 400 / 500 / 600 */
 
   --dur: 180ms;
 }
@@ -39,7 +39,10 @@ body {
   color: var(--texto);
   font-family: var(--f-ui);
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'tnum';   /* números tabulares em datas, valores e contagens */
 }
+b, strong { font-weight: 600; }
+h1, h2, h3 { font-family: var(--f-titulo); font-weight: 600; letter-spacing: -0.02em; }
 
 a { color: var(--petroleo); }
 a:hover { color: var(--texto); }
@@ -64,7 +67,7 @@ a:focus-visible, button:focus-visible {
 .skip-link {
   position: absolute; left: 12px; top: -60px; z-index: 100;
   background: var(--texto); color: #fff; padding: 10px 16px; border-radius: 999px;
-  text-decoration: none; font-weight: 700; font-size: 14px;
+  text-decoration: none; font-weight: 600; font-size: 14px;
 }
 .skip-link:focus { top: 12px; color: #fff; }
 
@@ -135,7 +138,7 @@ a:focus-visible, button:focus-visible {
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   text-decoration: none; color: var(--texto-2); font-size: 11px; padding: 6px 0;
 }
-.tabbar a[aria-current="page"] { color: var(--petroleo); font-weight: 700; }
+.tabbar a[aria-current="page"] { color: var(--petroleo); font-weight: 600; }
 .tabbar a.tabbar-plus {
   justify-self: center; width: 52px; height: 52px; border-radius: 999px;
   background: var(--petroleo); color: #FFFFFF; align-items: center; justify-content: center;
@@ -145,13 +148,15 @@ a:focus-visible, button:focus-visible {
 /* --------------------------------------------------------------------------
    Padrões repetidos das telas aprovadas
    -------------------------------------------------------------------------- */
-.mono { font-family: var(--f-mono); }
+/* Rótulos (antes em mono): Funnel Sans 12px, 600, caixa-alta, tracking 0,08em */
 .lbl {
-  font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--texto-2);
+  font-family: var(--f-ui); font-size: 12px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--texto-2);
 }
 .sec { border-top: 1px solid var(--texto); padding-top: 12px; }
 .selo {
-  font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.1em; color: var(--info);
+  font-family: var(--f-ui); font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--info);
   border: 1px solid var(--info); border-radius: 999px; padding: 4px 8px; white-space: nowrap;
 }
 .selo-claro { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.5); }
@@ -164,14 +169,14 @@ a:focus-visible, button:focus-visible {
 
 .btn-primario {
   display: block; border: none; background: var(--petroleo); color: #FFFFFF;
-  text-decoration: none; text-align: center; font-weight: 700; font-size: 16px;
+  text-decoration: none; text-align: center; font-weight: 600; font-size: 16px;
   padding: 15px; border-radius: 999px; font-family: inherit; width: 100%;
 }
 a.btn-primario:hover { color: #FFFFFF; background: #0B3F4A; }
 button.btn-primario:hover:not(:disabled) { background: #0B3F4A; }
 .btn-contorno {
   display: block; border: 1px solid var(--petroleo); background: transparent; color: var(--petroleo);
-  text-decoration: none; text-align: center; font-weight: 700; font-size: 15px;
+  text-decoration: none; text-align: center; font-weight: 600; font-size: 15px;
   padding: 13px; border-radius: 999px; font-family: inherit; width: 100%;
 }
 .btn-contorno:hover { background: #FFFFFF; color: var(--petroleo); }
@@ -188,7 +193,7 @@ button.btn-primario:hover:not(:disabled) { background: #0B3F4A; }
   background: transparent; color: var(--texto); font-weight: 500;
   transition: background-color var(--dur) ease, color var(--dur) ease;
 }
-.seg button[aria-pressed="true"] { background: var(--petroleo); color: #FFFFFF; font-weight: 700; }
+.seg button[aria-pressed="true"] { background: var(--petroleo); color: #FFFFFF; font-weight: 600; }
 
 /* Interruptor (carteira) */
 .switch {
@@ -210,7 +215,7 @@ button.btn-primario:hover:not(:disabled) { background: #0B3F4A; }
 }
 
 /* Links internos que não existem na demo */
-.nota-demo { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.08em; color: var(--texto-2); }
+.nota-demo { font-family: var(--f-ui); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--texto-2); }
 
 /* Página do profissional: em telas estreitas o menu vira faixa no topo */
 .pro-root { min-height: 100vh; }
@@ -234,7 +239,7 @@ button.btn-primario:hover:not(:disabled) { background: #0B3F4A; }
   box-shadow: 0 10px 30px -10px rgba(19, 35, 42, 0.5);
 }
 .demo-selo {
-  font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--f-ui); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--claro-sobre-petroleo); margin-right: 6px; white-space: nowrap;
 }
 .demo-bar a, .demo-bar button {
@@ -242,7 +247,7 @@ button.btn-primario:hover:not(:disabled) { background: #0B3F4A; }
   padding: 8px 10px; border-radius: 999px; white-space: nowrap;
 }
 .demo-bar a:hover, .demo-bar button:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
-.demo-bar a[aria-current="true"] { background: rgba(255, 255, 255, 0.16); font-weight: 700; }
+.demo-bar a[aria-current="true"] { background: rgba(255, 255, 255, 0.16); font-weight: 600; }
 .demo-bar .demo-sep { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.25); margin: 0 4px; }
 .demo-bar .demo-reset { border: 1px solid rgba(255, 255, 255, 0.35); }
 .demo-toggle { display: none; }
