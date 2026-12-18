@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cadastro e entrada — Open Health</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Gloock&family=Schibsted+Grotesk:wght@400;500;700&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:#0E4D5A}a:hover{color:#13232A}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #F26A4B;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F7F4; color: #13232A; font-family: 'Schibsted Grotesk', sans-serif; display: flex; flex-direction: column">
+  <div style="background: #0E4D5A; color: #FFFFFF; padding: 28px 24px 32px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="display: flex; align-items: center; gap: 8px">
+        <svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><path d="M40 24 A16 16 0 1 1 32 10.14" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path><circle cx="37.86" cy="16" r="4" fill="#F26A4B"></circle></svg>
+        <span style="font-family: 'Familjen Grotesk', sans-serif; font-size: 19px; letter-spacing: -0.02em"><b style="font-weight: 700">open</b> <span style="font-weight: 600">health</span></span>
+      </span>
+      <span style="font-family: 'Spline Sans Mono', monospace; font-size: 9px; letter-spacing: 0.1em; border: 1px solid rgba(255,255,255,0.5); border-radius: 999px; padding: 4px 8px">DEMO · FICTÍCIO</span>
+    </div>
+    <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ false }}">
+      <h1 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 38px; line-height: 1.05">Que bom te ver de volta.</h1>
+    </sc-if>
+    <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ true }}">
+      <h1 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 38px; line-height: 1.05">Abra o seu caderno de saúde.</h1>
+    </sc-if>
+  </div>
+
+  <div style="padding: 24px; display: flex; flex-direction: column; gap: 16px; flex-grow: 1">
+    <div style="display: flex; border-bottom: 1px solid #D7DFDE">
+      <button type="button" onClick="{{ toSignup }}" style="{{ tabSignupStyle }}">Criar conta</button>
+      <button type="button" onClick="{{ toLogin }}" style="{{ tabLoginStyle }}">Entrar</button>
+    </div>
+
+    <div style="display: flex; gap: 6px; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 999px; padding: 4px">
+      <button type="button" onClick="{{ toPaciente }}" style="{{ pacStyle }}">Sou paciente</button>
+      <button type="button" onClick="{{ toPro }}" style="{{ proStyle }}">Sou profissional</button>
+    </div>
+
+    <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ true }}">
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Nome<input type="text" value="Marina Exemplo" style="font-family: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #7D8E92; border-radius: 12px; color: #13232A; background: #FFFFFF"></label>
+    </sc-if>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">E-mail<input type="email" value="marina@exemplo.com" style="font-family: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #7D8E92; border-radius: 12px; color: #13232A; background: #FFFFFF"></label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Senha<input type="password" value="demo1234" style="font-family: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #7D8E92; border-radius: 12px; color: #13232A; background: #FFFFFF"></label>
+
+    <a href="Painel.dc.html" style="margin-top: 6px; background: #0E4D5A; color: #FFFFFF; text-decoration: none; text-align: center; font-weight: 700; font-size: 16px; padding: 15px; border-radius: 999px">{{ cta }}</a>
+    <a href="Painel.dc.html" style="text-align: center; color: #0E4D5A; font-weight: 500; font-size: 14px; text-decoration: none; padding: 6px">Explorar com a conta demo da Marina</a>
+
+    <span style="margin-top: auto; font-size: 12px; line-height: 1.5; color: #52636B; border-top: 1px solid #D7DFDE; padding-top: 14px">Protótipo acadêmico. Use só dados fictícios: nada é enviado nem armazenado fora do seu navegador.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 'signup', role: 'paciente' }; }
+  renderVals() {
+    const s = this.state;
+    const tab = (on) => 'flex: 1; background: none; border: none; border-bottom: 2px solid ' + (on ? '#0E4D5A' : 'transparent') + '; margin-bottom: -1px; padding: 12px 4px; font-family: inherit; font-size: 15px; font-weight: ' + (on ? '700' : '500') + '; color: ' + (on ? '#13232A' : '#52636B') + '; cursor: pointer';
+    const pill = (on) => 'flex: 1; border: none; border-radius: 999px; padding: 11px; font-family: inherit; font-size: 14px; cursor: pointer; background: ' + (on ? '#0E4D5A' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#13232A') + '; font-weight: ' + (on ? '700' : '500');
+    return {
+      isLogin: s.mode === 'login', isSignup: s.mode === 'signup',
+      cta: s.mode === 'login' ? 'Entrar' : 'Criar minha conta',
+      tabSignupStyle: tab(s.mode === 'signup'), tabLoginStyle: tab(s.mode === 'login'),
+      pacStyle: pill(s.role === 'paciente'), proStyle: pill(s.role === 'pro'),
+      toSignup: () => this.setState({ mode: 'signup' }), toLogin: () => this.setState({ mode: 'login' }),
+      toPaciente: () => this.setState({ role: 'paciente' }), toPro: () => this.setState({ role: 'pro' })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Consulta do profissional — Open Health</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Gloock&family=Schibsted+Grotesk:wght@400;500;700&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:#0E4D5A}a:hover{color:#13232A}
+input:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #F26A4B;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 1100px; background: #F6F7F4; color: #13232A; font-family: 'Schibsted Grotesk', sans-serif; display: flex; flex-wrap: wrap">
+<nav style="flex: 1 1 240px; max-width: 280px; background: #0E4D5A; color: #FFFFFF; padding: 28px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+  <span style="display: flex; align-items: center; gap: 10px; padding: 0 6px"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><path d="M40 24 A16 16 0 1 1 32 10.14" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path><circle cx="37.86" cy="16" r="4" fill="#F26A4B"></circle></svg><span style="font-family: 'Familjen Grotesk', sans-serif; font-size: 21px; letter-spacing: -0.02em"><b style="font-weight: 700">open</b> <span style="font-weight: 600">health</span></span></span>
+  <span style="font-family: 'Spline Sans Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #C9D8DA; padding: 0 6px">ÁREA DO PROFISSIONAL</span>
+  <div style="display: flex; flex-direction: column; gap: 4px"><a href="ProPainel.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; text-decoration: none; font-size: 15px; color: #C9D8DA"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path></svg>Agenda e painel</a>
+<a href="ProConsulta.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; text-decoration: none; font-size: 15px; background: rgba(255,255,255,0.12); color: #FFFFFF; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6"></path></svg>Consultas</a>
+<a href="ProFinanceiro.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; text-decoration: none; font-size: 15px; color: #C9D8DA"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Financeiro</a>
+<a href="ProPerfil.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; text-decoration: none; font-size: 15px; color: #C9D8DA"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Meu perfil</a>
+</div>
+  <div style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 18px; display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 999px; background: #F6F7F4; color: #0E4D5A; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0">HP</span><span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><b>Dra. Helena Prado</b><span style="color: #C9D8DA">Endocrinologia</span></span></div>
+  <span style="font-family: 'Spline Sans Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: #C9D8DA; border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; padding: 5px 10px; align-self: flex-start">DEMO · DADOS FICTÍCIOS</span>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 36px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">CONSULTA · 18 DEZ 2026 · 16H</span><h1 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 44px; line-height: 1.05">Retorno · Marina Exemplo</h1></div>
+<sc-if value="{{ semVinculo }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 24px; padding: 32px">
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 30px; line-height: 1.1">Vincule a consulta ao Open Health da paciente.</h2><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #52636B">Leia o QR code no celular da paciente ou digite o token que ela mostrar. Você verá só o que ela liberou, pelo tempo que ela escolheu.</p></div>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Token da paciente<input type="text" value="OH-7K2-94Q" style="font-family: 'Spline Sans Mono', monospace; font-size: 22px; letter-spacing: 0.12em; padding: 14px; border: 1px solid #7D8E92; border-radius: 12px; color: #0E4D5A"></label>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" onClick="{{ vincular }}" style="border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 14px 24px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Vincular</button><button type="button" onClick="{{ vincular }}" style="border: 1px solid #0E4D5A; background: #FFFFFF; color: #0E4D5A; border-radius: 999px; padding: 13px 22px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Ler QR code</button></div>
+</div></div>
+</sc-if>
+<sc-if value="{{ vinculado }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: #E3EEF0; border-radius: 14px; padding: 14px 18px; font-size: 14px; line-height: 1.5"><b style="color: #0E4D5A">Acesso concedido pela paciente até 19/12, 23h59.</b><span>Você vê esta consulta e os exames do tratamento de hipotireoidismo. Você não pode editar o histórico.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<section style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="border-top: 1px solid #13232A; padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">01 · COMPARTILHADO PELA PACIENTE</span></div>
+<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<span style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 16px">TSH · 4 resultados</b><span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; color: #52636B">LAB. HORIZONTE</span></span>
+<span style="display: flex; gap: 18px; align-items: flex-end"><span style="font-family: 'Gloock', serif; font-size: 44px; line-height: 1; color: #0E4D5A">2,8</span><svg width="240" height="56" viewBox="0 0 240 56" aria-hidden="true"><rect x="0" y="26" width="240" height="24" fill="#0E4D5A" opacity="0.07"></rect><polyline points="6,6 82,18 158,28 232,34" fill="none" stroke="#0E4D5A" stroke-width="1.5"></polyline><circle cx="6" cy="6" r="2.5" fill="#0E4D5A"></circle><circle cx="82" cy="18" r="2.5" fill="#0E4D5A"></circle><circle cx="158" cy="28" r="2.5" fill="#0E4D5A"></circle><circle cx="232" cy="34" r="4.5" fill="#F26A4B"></circle></svg></span>
+<span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; color: #52636B">MAR 6,8 · JUN 4,9 · SET 3,6 · NOV 2,8 mUI/L</span>
+<a href="#laudos" style="font-size: 14px; font-weight: 700; text-decoration: none">Abrir laudos de origem</a></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">T4 livre</span><span style="font-weight: 500; text-align: right">1,2 ng/dL · nov/26</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Medicação em uso</span><span style="font-weight: 500; text-align: right">Levotiroxina 75 mcg · 1x ao dia</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Parecer da última consulta</span><span style="font-weight: 500; text-align: right">Ganho de peso repentino, queda de cabelo e fadiga intensa</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Alergias, perfil e outras consultas</span><span style="color: #52636B; font-style: italic">Não compartilhado</span></div>
+<div style="border-left: 2px solid #F26A4B; padding: 4px 0 4px 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Spline Sans Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #52636B">PERGUNTAS QUE A PACIENTE TROUXE</span><span style="font-size: 14px; line-height: 1.5">1. Meu TSH caiu de 6,8 para 2,8. Em que faixa a senhora quer que ele fique para mim?<br>2. Com o cansaço que ainda sinto, faz sentido ajustar a dose?</span></div>
+</section>
+<section style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="border-top: 1px solid #13232A; padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">02 · DADOS DA CONSULTA</span><a href="#editar" style="font-size: 14px; font-weight: 700; text-decoration: none">Editar</a></div>
+<div style="display: flex; flex-direction: column"><div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Especialidade</span><span style="font-weight: 500; text-align: right">Endocrinologia</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Tipo de profissional</span><span style="font-weight: 500; text-align: right">Médica</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Profissional</span><span style="font-weight: 500; text-align: right">Dra. Helena Prado</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Registro</span><span style="font-weight: 500; text-align: right">CRM 000000-SP (fictício)</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Clínica</span><span style="font-weight: 500; text-align: right">Clínica Aurora</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Endereço</span><span style="font-weight: 500; text-align: right">Rua das Acácias, 120 · São Paulo</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Data</span><span style="font-weight: 500; text-align: right">18/12/2026 · 16h</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Informações adicionais</span><span style="font-weight: 500; text-align: right">“Cansaço à tarde”</span></div></div>
+<div style="border-top: 1px solid #13232A; padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">03 · SUAS ANOTAÇÕES</span></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Anotação para a paciente<textarea rows="4" style="font-family: inherit; font-size: 16px; line-height: 1.5; padding: 14px; border: 1px solid #7D8E92; border-radius: 12px; color: #13232A; resize: vertical">Manter a dose atual. Repetir TSH e T4 livre em 8 semanas. Agendar a nutrição antes do próximo retorno.</textarea></label>
+<div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap"><button type="button" onClick="{{ salvar }}" style="border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 14px 24px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Salvar e sincronizar</button><span style="{{ syncStyle }}">{{ syncLabel }}</span></div>
+</section></div>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { linked: true, saved: false }; }
+  renderVals() {
+    const s = this.state;
+    return { semVinculo: !s.linked, vinculado: s.linked,
+      vincular: () => this.setState({ linked: true }), salvar: () => this.setState({ saved: true }),
+      syncLabel: s.saved ? '✓ Sincronizada com a paciente às 16h41' : 'A paciente vê a anotação no app dela',
+      syncStyle: 'font-size: 14px; ' + (s.saved ? 'color: #1E7A4C; font-weight: 700' : 'color: #52636B') };
+  }
+}
+</script>
+</body>
+</html>

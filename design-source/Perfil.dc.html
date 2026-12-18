@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Perfil do paciente — Open Health</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Schibsted+Grotesk:wght@400;500;700&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:#0E4D5A}a:hover{color:#13232A}
+a:focus-visible,button:focus-visible{outline:2px solid #F26A4B;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 1280px; box-sizing: border-box; background: #F6F7F4; color: #13232A; font-family: 'Schibsted Grotesk', sans-serif; display: flex; flex-direction: column">
+
+  <div style="background: #0E4D5A; color: #FFFFFF; padding: 18px 24px 28px; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #C9D8DA">PERFIL</span>
+      <span style="font-family: 'Spline Sans Mono', monospace; font-size: 9px; letter-spacing: 0.1em; border: 1px solid rgba(255,255,255,0.5); border-radius: 999px; padding: 4px 8px">DEMO · FICTÍCIO</span>
+    </div>
+    <div style="display: flex; gap: 18px; align-items: center">
+      <span style="position: relative; flex-shrink: 0">
+        <span style="width: 84px; height: 84px; border-radius: 999px; background: #F6F7F4; color: #0E4D5A; display: flex; align-items: center; justify-content: center; font-family: 'Gloock', serif; font-size: 34px">ME</span>
+        <button type="button" aria-label="Trocar foto" style="position: absolute; right: -4px; bottom: -4px; width: 36px; height: 36px; border-radius: 999px; border: 2px solid #0E4D5A; background: #F26A4B; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#13232A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></button>
+      </span>
+      <span style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 30px; line-height: 1.05">Marina Exemplo</h1>
+        <span style="font-size: 14px; color: #C9D8DA">38 anos · nasc. 14/05/1988</span>
+      </span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,0.22); padding-top: 14px">
+      <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Gloock', serif; font-size: 24px; line-height: 1">68 kg</span><span style="font-size: 12px; color: #C9D8DA">peso · nov</span></span>
+      <span style="display: flex; flex-direction: column; gap: 2px; border-left: 1px solid rgba(255,255,255,0.22); padding-left: 12px"><span style="font-family: 'Gloock', serif; font-size: 24px; line-height: 1">1,65 m</span><span style="font-size: 12px; color: #C9D8DA">altura</span></span>
+      <span style="display: flex; flex-direction: column; gap: 2px; border-left: 1px solid rgba(255,255,255,0.22); padding-left: 12px"><span style="font-family: 'Gloock', serif; font-size: 24px; line-height: 1">O+</span><span style="font-size: 12px; color: #C9D8DA">tipo sanguíneo</span></span>
+    </div>
+  </div>
+
+  <div style="padding: 24px 24px 0; display: flex; flex-direction: column">
+    <div style="border-top: 1px solid #13232A; padding: 12px 0 4px; display: flex; justify-content: space-between"><span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">01 · SAÚDE</span><a href="#editar" style="font-size: 13px; font-weight: 700; text-decoration: none">Editar</a></div>
+    <div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: #52636B">Condições e patologias</span><span style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 14px; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 999px; padding: 6px 12px; position: relative">Hipotireoidismo <span style="display: inline-block; width: 6px; height: 6px; border-radius: 999px; background: #F26A4B; margin-left: 4px; vertical-align: middle"></span></span></span></div>
+    <div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: #52636B">Alergias</span><span style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 14px; background: #FDECEA; color: #BE3329; border: 1px solid #F3C5C0; border-radius: 999px; padding: 6px 12px; font-weight: 500">Dipirona</span><span style="font-size: 14px; background: #FDECEA; color: #BE3329; border: 1px solid #F3C5C0; border-radius: 999px; padding: 6px 12px; font-weight: 500">Camarão</span></span></div>
+    <div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #52636B">Medicamentos de uso contínuo</span><span style="font-size: 15px; font-weight: 500">Levotiroxina 75 mcg · 1x ao dia</span><span style="font-size: 12px; color: #52636B">Da receita de 18/12 · Dra. Helena Prado</span></div>
+    <div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><span style="font-size: 12px; color: #52636B">Cirurgias</span><span style="font-size: 14px; color: #52636B; font-style: italic">Não informado</span></div>
+  </div>
+
+  <div style="padding: 24px 24px 0; display: flex; flex-direction: column">
+    <div style="border-top: 1px solid #13232A; padding: 12px 0 4px"><span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">02 · CADASTRO</span></div>
+    <div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: #52636B">E-mail</span><span style="font-weight: 500; text-align: right">marina@exemplo.com</span></div>
+    <div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: #52636B">Telefone</span><span style="font-weight: 500; text-align: right">(11) 90000-1234</span></div>
+    <div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: #52636B">Endereço</span><span style="font-weight: 500; text-align: right">Rua dos Ipês, 45 · São Paulo, SP</span></div>
+    <div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: #52636B">Contato de emergência</span><span style="display: flex; flex-direction: column; gap: 2px; text-align: right"><span style="font-weight: 500">João Exemplo · irmão</span><span style="font-weight: 500">(11) 90000-0000</span></span></div>
+  </div>
+
+  <div style="padding: 24px 24px 0; display: flex; flex-direction: column; gap: 10px">
+    <div style="border-top: 1px solid #13232A; padding-top: 12px"><span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">03 · PRIVACIDADE E ACESSOS</span></div>
+    <a href="Carteira.dc.html" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A"><span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 700; font-size: 15px">Carteira de emergência</span><span style="font-size: 13px; color: #1E7A4C">Ativa · 5 informações</span></span><span style="font-size: 20px" aria-hidden="true">›</span></a>
+    <a href="Consulta.dc.html" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A"><span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 700; font-size: 15px">Profissionais com acesso</span><span style="font-size: 13px; color: #52636B">1 ativo · Dra. Helena Prado, até 19/12</span></span><span style="font-size: 20px" aria-hidden="true">›</span></a>
+    <a href="Main.dc.html" style="text-align: center; padding: 14px; font-size: 14px; font-weight: 500; color: #BE3329; text-decoration: none">Sair da conta demo</a>
+  </div>
+
+  <div style="margin-top: auto; background: #FFFFFF; border-top: 1px solid #D7DFDE; padding: 8px 12px 18px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end">
+    <a href="Painel.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #52636B; font-size: 11px; padding: 6px 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path></svg>Início</a>
+    <a href="Historico.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #52636B; font-size: 11px; padding: 6px 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"></path><circle cx="12" cy="12" r="9"></circle></svg>Histórico</a>
+    <a href="NovaConsulta.dc.html" aria-label="Nova consulta" style="justify-self: center; width: 52px; height: 52px; border-radius: 999px; background: #0E4D5A; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 28px; line-height: 1">+</a>
+    <a href="Carteira.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #52636B; font-size: 11px; padding: 6px 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M12 10v5M9.5 12.5h5"></path></svg>Emergência</a>
+    <a href="Perfil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #0E4D5A; font-weight: 700; font-size: 11px; padding: 6px 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Perfil</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1280}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

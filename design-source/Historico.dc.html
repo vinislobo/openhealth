@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Histórico — Open Health</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Schibsted+Grotesk:wght@400;500;700&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:#0E4D5A}a:hover{color:#13232A}
+a:focus-visible,button:focus-visible{outline:2px solid #F26A4B;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 1260px; box-sizing: border-box; background: #F6F7F4; color: #13232A; font-family: 'Schibsted Grotesk', sans-serif; display: flex; flex-direction: column">
+
+  <div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <h1 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 36px; line-height: 1.05">Histórico</h1>
+      <span style="font-family: 'Spline Sans Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: #2A5FA8; border: 1px solid #2A5FA8; border-radius: 999px; padding: 4px 8px">DEMO · FICTÍCIO</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #13232A; border-bottom: 1px solid #D7DFDE">
+      <div style="padding: 12px 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Gloock', serif; font-size: 30px; line-height: 1">6</span><span style="font-size: 12px; color: #52636B">consultas em 2026</span></div>
+      <div style="padding: 12px 0 12px 12px; border-left: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Gloock', serif; font-size: 30px; line-height: 1">9</span><span style="font-size: 12px; color: #52636B">exames</span></div>
+      <div style="padding: 12px 0 12px 12px; border-left: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Gloock', serif; font-size: 30px; line-height: 1">4</span><span style="font-size: 12px; color: #52636B">prestadores</span></div>
+    </div>
+    <div style="display: flex; gap: 6px; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 999px; padding: 4px">
+      <button type="button" onClick="{{ verConsultas }}" style="{{ tabC }}">Consultas</button>
+      <button type="button" onClick="{{ verExames }}" style="{{ tabE }}">Exames</button>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+      <div style="display: flex; gap: 6px; overflow: hidden">
+        <span style="font-size: 13px; font-weight: 700; background: #13232A; color: #FFFFFF; border-radius: 999px; padding: 7px 12px">Todos</span>
+        <span style="font-size: 13px; border: 1px solid #D7DFDE; background: #FFFFFF; border-radius: 999px; padding: 7px 12px">Tireoide</span>
+        <span style="font-size: 13px; border: 1px solid #D7DFDE; background: #FFFFFF; border-radius: 999px; padding: 7px 12px">2026</span>
+      </div>
+      <button type="button" onClick="{{ trocarVista }}" style="flex-shrink: 0; border: none; background: none; color: #0E4D5A; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; padding: 10px 0">{{ vistaLabel }}</button>
+    </div>
+  </div>
+
+  <sc-if value="{{ consultasLinha }}" hint-placeholder-val="{{ true }}">
+    <div style="padding: 10px 24px 0; display: flex; flex-direction: column">
+      <sc-for list="{{ consultas }}" as="c" hint-placeholder-count="6">
+        <a href="Consulta.dc.html" style="display: flex; gap: 14px; text-decoration: none; color: #13232A">
+          <span style="width: 44px; flex-shrink: 0; padding-top: 16px; display: flex; flex-direction: column; align-items: flex-start"><span style="font-family: 'Gloock', serif; font-size: 22px; line-height: 1">{{ c.dia }}</span><span style="font-family: 'Spline Sans Mono', monospace; font-size: 10px; color: #52636B">{{ c.mes }}</span></span>
+          <span style="width: 12px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center"><span style="width: 1px; height: 20px; background: #D7DFDE"></span><span style="{{ c.dot }}"></span><span style="width: 1px; flex-grow: 1; background: #D7DFDE"></span></span>
+          <span style="flex-grow: 1; padding: 14px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 700; font-size: 15px">{{ c.esp }}</span><span style="font-size: 13px; color: #52636B">{{ c.prof }}</span><span style="font-size: 12px; color: #0E4D5A">{{ c.extra }}</span></span>
+        </a>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ consultasCards }}" hint-placeholder-val="{{ false }}">
+    <div style="padding: 14px 24px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{ consultas }}" as="c" hint-placeholder-count="6">
+        <a href="Consulta.dc.html" style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 16px; padding: 14px; text-decoration: none; color: #13232A; display: flex; flex-direction: column; gap: 6px; min-height: 120px">
+          <span style="font-family: 'Spline Sans Mono', monospace; font-size: 10px; color: #52636B">{{ c.dia }} {{ c.mes }}</span>
+          <span style="font-family: 'Gloock', serif; font-size: 19px; line-height: 1.15">{{ c.esp }}</span>
+          <span style="font-size: 12px; color: #52636B; margin-top: auto">{{ c.prof }}</span>
+        </a>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isExames }}" hint-placeholder-val="{{ false }}">
+    <div style="padding: 14px 24px 0; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">EXAMES REPETIDOS · EVOLUÇÃO</span>
+      <a href="Exame.dc.html" style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 16px; padding: 16px; text-decoration: none; color: #13232A; display: flex; flex-direction: column; gap: 8px; position: relative">
+        <span style="position: absolute; top: 0; right: 18px; width: 10px; height: 24px; background: #F26A4B" aria-hidden="true"></span>
+        <span style="display: flex; justify-content: space-between; align-items: baseline; padding-right: 24px"><span style="font-weight: 700; font-size: 16px">TSH</span><span style="font-size: 12px; color: #52636B">4 resultados</span></span>
+        <span style="display: flex; align-items: flex-end; gap: 14px">
+          <span style="display: flex; flex-direction: column"><span style="font-family: 'Gloock', serif; font-size: 34px; line-height: 1; color: #0E4D5A">2,8</span><span style="font-family: 'Spline Sans Mono', monospace; font-size: 10px; color: #52636B">mUI/L · NOV</span></span>
+          <svg width="180" height="52" viewBox="0 0 180 52" aria-hidden="true"><rect x="0" y="24" width="180" height="22" fill="#0E4D5A" opacity="0.07"></rect><polyline points="6,6 62,18 118,27 172,33" fill="none" stroke="#0E4D5A" stroke-width="1.5"></polyline><circle cx="6" cy="6" r="2.5" fill="#0E4D5A"></circle><circle cx="62" cy="18" r="2.5" fill="#0E4D5A"></circle><circle cx="118" cy="27" r="2.5" fill="#0E4D5A"></circle><circle cx="172" cy="33" r="4.5" fill="#F26A4B"></circle></svg>
+        </span>
+        <span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; color: #52636B">MAR 6,8 · JUN 4,9 · SET 3,6 · NOV 2,8</span>
+      </a>
+      <a href="Exame.dc.html" style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 16px; padding: 16px; text-decoration: none; color: #13232A; display: flex; flex-direction: column; gap: 8px">
+        <span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 700; font-size: 16px">T4 livre</span><span style="font-size: 12px; color: #52636B">2 resultados</span></span>
+        <span style="display: flex; align-items: flex-end; gap: 14px">
+          <span style="display: flex; flex-direction: column"><span style="font-family: 'Gloock', serif; font-size: 34px; line-height: 1; color: #0E4D5A">1,2</span><span style="font-family: 'Spline Sans Mono', monospace; font-size: 10px; color: #52636B">ng/dL · NOV</span></span>
+          <svg width="180" height="52" viewBox="0 0 180 52" aria-hidden="true"><rect x="0" y="14" width="180" height="26" fill="#0E4D5A" opacity="0.07"></rect><polyline points="6,34 172,22" fill="none" stroke="#0E4D5A" stroke-width="1.5"></polyline><circle cx="6" cy="34" r="2.5" fill="#0E4D5A"></circle><circle cx="172" cy="22" r="4.5" fill="#F26A4B"></circle></svg>
+        </span>
+        <span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; color: #52636B">MAR 0,8 · NOV 1,2</span>
+      </a>
+      <span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B; margin-top: 10px">LINHA DO TEMPO</span>
+      <div style="display: flex; flex-direction: column">
+        <sc-for list="{{ exames }}" as="e" hint-placeholder-count="5">
+          <a href="Exame.dc.html" style="display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid #D7DFDE; text-decoration: none; color: #13232A; align-items: center">
+            <span style="width: 44px; flex-shrink: 0; font-family: 'Spline Sans Mono', monospace; font-size: 11px; color: #52636B">{{ e.data }}</span>
+            <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 14px">{{ e.nome }}</span><span style="font-size: 12px; color: #52636B">{{ e.lab }}</span></span>
+            <span style="font-family: 'Spline Sans Mono', monospace; font-size: 10px; letter-spacing: 0.06em; border: 1px solid #D7DFDE; border-radius: 999px; padding: 4px 8px; color: #52636B">{{ e.tipo }}</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <div style="margin-top: auto; background: #FFFFFF; border-top: 1px solid #D7DFDE; padding: 8px 12px 18px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end">
+    <a href="Painel.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #52636B; font-size: 11px; padding: 6px 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path></svg>Início</a>
+    <a href="Historico.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #0E4D5A; font-weight: 700; font-size: 11px; padding: 6px 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"></path><circle cx="12" cy="12" r="9"></circle></svg>Histórico</a>
+    <a href="NovaConsulta.dc.html" aria-label="Nova consulta" style="justify-self: center; width: 52px; height: 52px; border-radius: 999px; background: #0E4D5A; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 28px; line-height: 1">+</a>
+    <a href="Carteira.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #52636B; font-size: 11px; padding: 6px 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M12 10v5M9.5 12.5h5"></path></svg>Emergência</a>
+    <a href="Perfil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #52636B; font-size: 11px; padding: 6px 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Perfil</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1260}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'consultas', vista: 'linha' }; }
+  renderVals() {
+    const s = this.state;
+    const pill = (on) => 'flex: 1; border: none; border-radius: 999px; padding: 11px; font-family: inherit; font-size: 14px; cursor: pointer; background: ' + (on ? '#0E4D5A' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#13232A') + '; font-weight: ' + (on ? '700' : '500');
+    const dot = (on) => 'width: 11px; height: 11px; border-radius: 999px; box-sizing: border-box; ' + (on ? 'background: #F26A4B' : 'background: #F6F7F4; border: 2px solid #0E4D5A');
+    const consultas = [
+      { dia: '18', mes: 'DEZ', esp: 'Endocrinologia · retorno', prof: 'Dra. Helena Prado · Clínica Aurora', extra: 'Hoje · médica vinculada', atual: true },
+      { dia: '12', mes: 'NOV', esp: 'Endocrinologia', prof: 'Dra. Helena Prado · Clínica Aurora', extra: '2 pedidos de exame' },
+      { dia: '28', mes: 'OUT', esp: 'Nutrição', prof: 'Lucas Andrade · Espaço Vital', extra: '' },
+      { dia: '10', mes: 'JUN', esp: 'Endocrinologia', prof: 'Dra. Helena Prado · Clínica Aurora', extra: '1 receita' },
+      { dia: '15', mes: 'MAR', esp: 'Clínica geral', prof: 'Dr. Rafael Moura · Centro Médico Lago', extra: 'Encaminhamento para endocrinologia' },
+      { dia: '02', mes: 'FEV', esp: 'Fisioterapia', prof: 'Bianca Reis · Movimento Fisio', extra: '' }
+    ].map((c) => ({ ...c, dot: dot(c.atual) }));
+    return {
+      isExames: s.tab === 'exames',
+      consultasLinha: s.tab === 'consultas' && s.vista === 'linha',
+      consultasCards: s.tab === 'consultas' && s.vista === 'cards',
+      tabC: pill(s.tab === 'consultas'), tabE: pill(s.tab === 'exames'),
+      verConsultas: () => this.setState({ tab: 'consultas' }), verExames: () => this.setState({ tab: 'exames' }),
+      vistaLabel: s.vista === 'linha' ? 'Ver em cards' : 'Ver linha do tempo',
+      trocarVista: () => this.setState({ vista: s.vista === 'linha' ? 'cards' : 'linha' }),
+      consultas,
+      exames: [
+        { data: '12/11', nome: 'TSH e T4 livre', lab: 'Laboratório Horizonte', tipo: 'LAB' },
+        { data: '22/09', nome: 'TSH', lab: 'Laboratório Horizonte', tipo: 'LAB' },
+        { data: '03/09', nome: 'Hemograma', lab: 'Laboratório Horizonte', tipo: 'LAB' },
+        { data: '20/08', nome: 'Ultrassom de tireoide', lab: 'Centro Médico Lago', tipo: 'IMAGEM' },
+        { data: '06/06', nome: 'TSH', lab: 'Laboratório Horizonte', tipo: 'LAB' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

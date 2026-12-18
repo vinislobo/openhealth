@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Revisar dados extraídos — Open Health</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Schibsted+Grotesk:wght@400;500;700&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:#0E4D5A}a:hover{color:#13232A}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #F26A4B;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 1520px; box-sizing: border-box; background: #F6F7F4; color: #13232A; font-family: 'Schibsted Grotesk', sans-serif; display: flex; flex-direction: column">
+
+  <div style="padding: 18px 16px 0; display: flex; justify-content: space-between; align-items: center">
+    <a href="NovaConsulta.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #13232A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <span style="font-family: 'Spline Sans Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: #2A5FA8; border: 1px solid #2A5FA8; border-radius: 999px; padding: 4px 8px">DEMO · LEITURA SIMULADA</span>
+  </div>
+
+  <div style="padding: 8px 24px 0; display: flex; flex-direction: column; gap: 6px">
+    <span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">PASSO 2 DE 2 · REVISÃO</span>
+    <h1 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 34px; line-height: 1.05">Confira o que a gente leu.</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #52636B">Tudo aqui é sugestão até você confirmar. Toque em qualquer campo para editar.</p>
+  </div>
+
+  <div style="padding: 18px 24px 0">
+    <div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 10px">
+      <div style="width: 44px; height: 56px; background: #F6F7F4; border: 1px solid #D7DFDE; transform: rotate(-3deg); flex-shrink: 0"></div>
+      <span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 700; font-size: 14px">receita_clinica_aurora.jpg</span><span style="font-size: 12px; color: #52636B">Documento de origem · fica anexado</span></span>
+      <a href="#origem" style="font-size: 13px; font-weight: 700; text-decoration: none; padding: 8px">Ver</a>
+    </div>
+  </div>
+
+  <div style="padding: 22px 24px 0; display: flex; flex-direction: column">
+    <div style="border-top: 1px solid #13232A; padding: 12px 0 4px; display: flex; justify-content: space-between">
+      <span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">01 · DADOS DA CONSULTA</span>
+      <span style="font-size: 12px; color: #52636B">{{ revisados }}</span>
+    </div>
+
+    <sc-if value="{{ dataErrada }}" hint-placeholder-val="{{ true }}">
+      <div style="margin: 10px 0 4px; background: #FFF6E5; border: 1px solid #8F5C00; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+        <span style="display: flex; gap: 8px; align-items: center; color: #8F5C00; font-weight: 700; font-size: 13px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"></path><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>Confira esta data</span>
+        <span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 13px; color: #52636B">Data da consulta</span><span style="font-family: 'Spline Sans Mono', monospace; font-size: 16px; text-decoration: line-through; color: #52636B">18/12/2025</span></span>
+        <span style="font-size: 13px; line-height: 1.45">A data lida é de um ano atrás, mas a receita parece nova. Era 18/12/2026?</span>
+        <div style="display: flex; gap: 8px">
+          <button type="button" onClick="{{ corrigir }}" style="flex: 1; border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 12px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Sim, corrigir</button>
+          <button type="button" onClick="{{ manter }}" style="flex: 1; border: 1px solid #7D8E92; background: #FFFFFF; color: #13232A; border-radius: 999px; padding: 12px; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Manter 2025</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-for list="{{ campos }}" as="f" hint-placeholder-count="7">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #D7DFDE">
+        <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 12px; color: #52636B">{{ f.label }}</span><span style="font-size: 15px; font-weight: 500">{{ f.valor }}</span></span>
+        <span style="{{ f.chipStyle }}">{{ f.status }}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="padding: 26px 24px 0; display: flex; flex-direction: column; gap: 10px">
+    <div style="border-top: 1px solid #13232A; padding-top: 12px">
+      <span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">02 · TAMBÉM ENCONTRAMOS</span>
+    </div>
+    <sc-for list="{{ itens }}" as="i" hint-placeholder-count="4">
+      <div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; display: flex; gap: 12px; align-items: flex-start">
+        <span style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1">
+          <span style="font-family: 'Spline Sans Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #52636B">{{ i.tipo }}</span>
+          <span style="font-weight: 700; font-size: 15px">{{ i.nome }}</span>
+          <span style="font-size: 13px; color: #0E4D5A">{{ i.destino }}</span>
+        </span>
+        <button type="button" onClick="{{ i.toggle }}" aria-label="{{ i.aria }}" style="{{ i.boxStyle }}">{{ i.check }}</button>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="padding: 24px 24px 24px; margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+    <sc-if value="{{ pronto }}" hint-placeholder-val="{{ false }}">
+      <a href="Consulta.dc.html" style="background: #0E4D5A; color: #FFFFFF; text-decoration: none; text-align: center; font-weight: 700; font-size: 16px; padding: 15px; border-radius: 999px">Confirmar e salvar</a>
+    </sc-if>
+    <sc-if value="{{ naoPronto }}" hint-placeholder-val="{{ true }}">
+      <span style="background: #D7DFDE; color: #52636B; text-align: center; font-weight: 700; font-size: 16px; padding: 15px; border-radius: 999px">Confira a data para salvar</span>
+    </sc-if>
+    <span style="font-size: 12px; line-height: 1.5; color: #52636B; text-align: center">Revisado por você não significa validado por um profissional de saúde.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1520}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { data: null, sel: { par: true, ex: true, enc: true, med: true } }; }
+  renderVals() {
+    const s = this.state;
+    const chip = (ok) => 'flex-shrink: 0; font-family: \'Spline Sans Mono\', monospace; font-size: 10px; letter-spacing: 0.08em; border-radius: 999px; padding: 4px 9px; ' + (ok ? 'background: #E3F0E9; color: #1E7A4C' : 'background: #EEF2F1; color: #52636B');
+    const dataVal = s.data === 'fix' ? '18/12/2026 · 16h' : s.data === 'keep' ? '18/12/2025 · 16h' : null;
+    const campos = [
+      { label: 'Especialidade', valor: 'Endocrinologia', ok: false },
+      { label: 'Tipo de profissional', valor: 'Médica', ok: false },
+      { label: 'Profissional', valor: 'Dra. Helena Prado', ok: false },
+      { label: 'Registro', valor: 'CRM 000000-SP (fictício)', ok: false },
+      { label: 'Clínica', valor: 'Clínica Aurora', ok: false },
+      { label: 'Endereço', valor: 'Rua das Acácias, 120 · São Paulo', ok: false }
+    ];
+    if (dataVal) campos.unshift({ label: 'Data da consulta', valor: dataVal, ok: true, corrigido: true });
+    const tog = (k) => () => this.setState({ sel: { ...s.sel, [k]: !s.sel[k] } });
+    const box = (on) => 'flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; font-size: 18px; font-weight: 700; cursor: pointer; font-family: inherit; ' + (on ? 'background: #0E4D5A; color: #FFFFFF; border: 1px solid #0E4D5A' : 'background: #FFFFFF; color: #52636B; border: 1px solid #7D8E92');
+    const itens = [
+      { k: 'par', tipo: 'PARECER MÉDICO', nome: 'Paciente com ganho de peso repentino, queda de cabelo e fadiga intensa.', destino: 'Fica registrado no detalhe da consulta' },
+      { k: 'ex', tipo: 'PEDIDO DE EXAME', nome: 'TSH e T4 livre', destino: 'Vai para Exames · coleta em ~8 semanas' },
+      { k: 'enc', tipo: 'ENCAMINHAMENTO', nome: 'Nutrição', destino: 'Cria uma nova consulta para agendar' },
+      { k: 'med', tipo: 'MEDICAÇÃO', nome: 'Levotiroxina 75 mcg · manter', destino: 'Atualiza seu tratamento atual' }
+    ].map((i) => ({ ...i, toggle: tog(i.k), check: s.sel[i.k] ? '✓' : '', boxStyle: box(s.sel[i.k]), aria: (s.sel[i.k] ? 'Remover ' : 'Associar ') + i.nome }));
+    return {
+      dataErrada: !s.data, pronto: !!s.data, naoPronto: !s.data,
+      revisados: s.data ? 'data conferida' : '1 campo para conferir',
+      campos: campos.map((c) => ({ ...c, status: c.ok ? 'CONFERIDO' : 'SUGERIDO', chipStyle: chip(c.ok) })),
+      itens,
+      corrigir: () => this.setState({ data: 'fix' }), manter: () => this.setState({ data: 'keep' })
+    };
+  }
+}
+</script>
+</body>
+</html>

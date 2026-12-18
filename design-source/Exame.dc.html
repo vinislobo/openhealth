@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Detalhe do exame — Open Health</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Schibsted+Grotesk:wght@400;500;700&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:#0E4D5A}a:hover{color:#13232A}
+a:focus-visible,button:focus-visible{outline:2px solid #F26A4B;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 1180px; box-sizing: border-box; background: #F6F7F4; color: #13232A; font-family: 'Schibsted Grotesk', sans-serif; display: flex; flex-direction: column">
+
+  <div style="padding: 18px 16px 0; display: flex; justify-content: space-between; align-items: center">
+    <a href="Historico.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #13232A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <span style="font-family: 'Spline Sans Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: #2A5FA8; border: 1px solid #2A5FA8; border-radius: 999px; padding: 4px 8px">DEMO · VALORES FICTÍCIOS</span>
+  </div>
+
+  <div style="padding: 6px 24px 0; display: flex; flex-direction: column; gap: 4px">
+    <span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">EXAME LABORATORIAL · TRATAMENTO ATUAL</span>
+    <h1 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 36px; line-height: 1.05">TSH</h1>
+    <span style="font-size: 14px; color: #52636B">Hormônio estimulante da tireoide</span>
+  </div>
+
+  <div style="padding: 20px 24px 0; display: flex; gap: 20px; align-items: flex-end">
+    <span style="display: flex; flex-direction: column"><span style="font-family: 'Gloock', serif; font-size: 64px; line-height: 0.95; color: #0E4D5A">{{ valor }}</span><span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #52636B">mUI/L · {{ quando }}</span></span>
+    <span style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 4px; border-left: 1px solid #D7DFDE; padding-left: 16px"><span style="font-family: 'Gloock', serif; font-size: 24px; line-height: 1">{{ variacao }}</span><span style="font-size: 12px; color: #52636B">desde março</span></span>
+  </div>
+
+  <div style="padding: 20px 24px 0">
+    <div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 20px; padding: 16px 12px 12px; display: flex; flex-direction: column; gap: 8px">
+      <svg width="100%" viewBox="0 0 342 236" role="img" aria-label="Gráfico da evolução do TSH: março 6,8; junho 4,9; setembro 3,6; novembro 2,8">
+        <rect x="0" y="120" width="342" height="90" fill="#0E4D5A" opacity="0.08"></rect>
+        <text x="6" y="203" text-anchor="start" font-family="Spline Sans Mono, monospace" font-size="9" fill="#52636B">FAIXA DO LAUDO 0,4–4,0</text>
+        <line x1="0" y1="210" x2="342" y2="210" stroke="#D7DFDE" stroke-width="1"></line>
+        <polyline points="30,50 130,97 230,130 316,150" fill="none" stroke="#0E4D5A" stroke-width="1.75"></polyline>
+        <text x="30" y="36" text-anchor="middle" font-family="Gloock, serif" font-size="16" fill="#13232A">6,8</text>
+        <circle cx="30" cy="50" r="6" fill="{{ f0 }}" stroke="#FFFFFF" stroke-width="2"></circle>
+        <text x="30" y="228" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="10" fill="#52636B">MAR</text>
+        <text x="130" y="83" text-anchor="middle" font-family="Gloock, serif" font-size="16" fill="#13232A">4,9</text>
+        <circle cx="130" cy="97" r="6" fill="{{ f1 }}" stroke="#FFFFFF" stroke-width="2"></circle>
+        <text x="130" y="228" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="10" fill="#52636B">JUN</text>
+        <text x="230" y="116" text-anchor="middle" font-family="Gloock, serif" font-size="16" fill="#13232A">3,6</text>
+        <circle cx="230" cy="130" r="6" fill="{{ f2 }}" stroke="#FFFFFF" stroke-width="2"></circle>
+        <text x="230" y="228" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="10" fill="#52636B">SET</text>
+        <text x="316" y="136" text-anchor="middle" font-family="Gloock, serif" font-size="16" fill="#13232A">2,8</text>
+        <circle cx="316" cy="150" r="6" fill="{{ f3 }}" stroke="#FFFFFF" stroke-width="2"></circle>
+        <text x="316" y="228" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="10" fill="#52636B">NOV</text>
+      </svg>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{ pontos }}" as="p" hint-placeholder-count="4">
+          <button type="button" onClick="{{ p.pick }}" style="{{ p.btn }}">{{ p.mes }}</button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 22px 24px 0; display: flex; flex-direction: column">
+    <div style="border-top: 1px solid #13232A; padding: 12px 0 4px"><span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">RESULTADO DE {{ quandoLongo }}</span></div>
+    <div style="display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Valor</span><span style="font-family: 'Spline Sans Mono', monospace; font-weight: 500">{{ valor }} mUI/L</span></div>
+    <div style="display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Laboratório</span><span style="font-weight: 500">Laboratório Horizonte</span></div>
+    <div style="display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Pedido por</span><span style="font-weight: 500">Dra. Helena Prado</span></div>
+    <div style="display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Origem</span><span style="font-weight: 500">Laudo em PDF · revisado por você</span></div>
+    <a href="#laudo" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 14px">Abrir laudo original</span><span style="font-size: 12px; color: #52636B">laudo_tsh_{{ arquivo }}.pdf</span></span><span style="font-size: 20px" aria-hidden="true">›</span></a>
+  </div>
+
+  <div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 10px">
+    <div style="border-top: 1px solid #13232A; padding-top: 12px"><span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">LIGADO A</span></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <a href="Consulta.dc.html" style="font-size: 13px; border: 1px solid #D7DFDE; background: #FFFFFF; border-radius: 999px; padding: 8px 12px; text-decoration: none; color: #13232A">Endocrinologia · 18/12</a>
+      <span style="font-size: 13px; border: 1px solid #D7DFDE; background: #FFFFFF; border-radius: 999px; padding: 8px 12px">Hipotireoidismo</span>
+      <span style="font-size: 13px; border: 1px dashed #8F5C00; color: #8F5C00; border-radius: 999px; padding: 8px 12px">Próxima coleta até fev/2027</span>
+    </div>
+  </div>
+
+  <div style="margin-top: auto; padding: 20px 24px 24px">
+    <div style="border-top: 1px solid #D7DFDE; padding-top: 14px; font-size: 12px; line-height: 1.55; color: #52636B">O Open Health mostra seus resultados e a faixa que veio no laudo, mas não interpreta se estão bons ou ruins. Quem avalia é o seu médico. <a href="Conselheiro.dc.html" style="font-weight: 700">Montar perguntas sobre este exame</a></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 3 }; }
+  renderVals() {
+    const s = this.state;
+    const d = [
+      { mes: 'MAR', longo: 'MARÇO/2026', v: '6,8', x: 30, y: 50, arq: '2026-03' },
+      { mes: 'JUN', longo: 'JUNHO/2026', v: '4,9', x: 130, y: 97, arq: '2026-06' },
+      { mes: 'SET', longo: 'SETEMBRO/2026', v: '3,6', x: 230, y: 130, arq: '2026-09' },
+      { mes: 'NOV', longo: 'NOVEMBRO/2026', v: '2,8', x: 316, y: 150, arq: '2026-11' }
+    ];
+    const cur = d[s.sel];
+    return {
+      valor: cur.v, quando: cur.mes.toLowerCase() + '/26', quandoLongo: cur.longo, arquivo: cur.arq,
+      variacao: '−4,0',
+      f0: s.sel === 0 ? '#F26A4B' : '#0E4D5A', f1: s.sel === 1 ? '#F26A4B' : '#0E4D5A', f2: s.sel === 2 ? '#F26A4B' : '#0E4D5A', f3: s.sel === 3 ? '#F26A4B' : '#0E4D5A',
+      pontos: d.map((p, i) => {
+        const on = i === s.sel;
+        return { ...p, ly: p.y - 14, r: on ? 7 : 4.5, fill: on ? '#F26A4B' : '#0E4D5A',
+          pick: () => this.setState({ sel: i }),
+          btn: 'border-radius: 999px; padding: 9px 0; font-family: \'Spline Sans Mono\', monospace; font-size: 11px; cursor: pointer; ' + (on ? 'background: #13232A; color: #FFFFFF; border: 1px solid #13232A' : 'background: #FFFFFF; color: #13232A; border: 1px solid #D7DFDE') };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

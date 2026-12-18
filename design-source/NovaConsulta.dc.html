@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nova consulta — Open Health</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Schibsted+Grotesk:wght@400;500;700&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:#0E4D5A}a:hover{color:#13232A}
+input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #F26A4B;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 1500px; box-sizing: border-box; background: #F6F7F4; color: #13232A; font-family: 'Schibsted Grotesk', sans-serif; display: flex; flex-direction: column">
+
+  <div style="padding: 18px 16px 0; display: flex; justify-content: space-between; align-items: center">
+    <a href="Painel.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #13232A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <span style="font-family: 'Spline Sans Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: #2A5FA8; border: 1px solid #2A5FA8; border-radius: 999px; padding: 4px 8px">DEMO · FICTÍCIO</span>
+  </div>
+
+  <div style="padding: 8px 24px 0; display: flex; flex-direction: column; gap: 6px">
+    <span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">NOVA CONSULTA</span>
+    <h1 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 34px; line-height: 1.05">Como você quer começar?</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #52636B">Vale para consulta que já aconteceu ou para pré-agendar a próxima.</p>
+  </div>
+
+  <div style="padding: 20px 24px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <sc-for list="{{ modos }}" as="m" hint-placeholder-count="4">
+      <button type="button" onClick="{{ m.pick }}" style="{{ m.style }}">
+        <span style="font-family: 'Spline Sans Mono', monospace; font-size: 10px; letter-spacing: 0.1em; opacity: 0.8">{{ m.tag }}</span>
+        <span style="font-weight: 700; font-size: 15px; line-height: 1.25">{{ m.titulo }}</span>
+        <span style="font-size: 12px; line-height: 1.4; opacity: 0.85">{{ m.sub }}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="padding: 24px 24px 0; display: flex; flex-direction: column; gap: 14px">
+    <sc-if value="{{ isFoto }}" hint-placeholder-val="{{ true }}">
+      <div style="border-top: 1px solid #13232A; padding-top: 12px; font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">FOTO DA RECEITA OU PRONTUÁRIO</div>
+      <div style="background: #13232A; border-radius: 20px; height: 300px; position: relative; display: flex; align-items: center; justify-content: center">
+        <div style="width: 190px; height: 240px; background: #FFFFFF; transform: rotate(-3deg); padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 7px">
+          <span style="font-family: 'Gloock', serif; font-size: 13px">Clínica Aurora</span>
+          <span style="height: 1px; background: #D7DFDE"></span>
+          <span style="height: 5px; width: 80%; background: #D7DFDE"></span>
+          <span style="height: 5px; width: 60%; background: #D7DFDE"></span>
+          <span style="font-family: 'Spline Sans Mono', monospace; font-size: 8px; color: #52636B; margin-top: 6px">USO CONTÍNUO</span>
+          <span style="height: 5px; width: 90%; background: #7D8E92"></span>
+          <span style="height: 5px; width: 70%; background: #D7DFDE"></span>
+          <span style="font-family: 'Spline Sans Mono', monospace; font-size: 8px; color: #52636B; margin-top: 6px">SOLICITO</span>
+          <span style="height: 5px; width: 75%; background: #7D8E92"></span>
+          <span style="height: 5px; width: 50%; background: #D7DFDE"></span>
+          <span style="margin-top: auto; font-family: 'Spline Sans Mono', monospace; font-size: 8px; color: #52636B">RECEITA FICTÍCIA</span>
+        </div>
+        <span style="position: absolute; left: 24px; top: 24px; width: 28px; height: 28px; border-left: 2px solid #F26A4B; border-top: 2px solid #F26A4B"></span>
+        <span style="position: absolute; right: 24px; top: 24px; width: 28px; height: 28px; border-right: 2px solid #F26A4B; border-top: 2px solid #F26A4B"></span>
+        <span style="position: absolute; left: 24px; bottom: 24px; width: 28px; height: 28px; border-left: 2px solid #F26A4B; border-bottom: 2px solid #F26A4B"></span>
+        <span style="position: absolute; right: 24px; bottom: 24px; width: 28px; height: 28px; border-right: 2px solid #F26A4B; border-bottom: 2px solid #F26A4B"></span>
+      </div>
+      <span style="font-size: 13px; line-height: 1.5; color: #52636B">Na demo, usamos uma receita de exemplo. A leitura é simulada e você confere tudo antes de salvar.</span>
+      <a href="Revisar.dc.html" style="background: #0E4D5A; color: #FFFFFF; text-decoration: none; text-align: center; font-weight: 700; font-size: 16px; padding: 15px; border-radius: 999px">Ler receita</a>
+    </sc-if>
+
+    <sc-if value="{{ isGravar }}" hint-placeholder-val="{{ false }}">
+      <div style="border-top: 1px solid #13232A; padding-top: 12px; font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">GRAVAR CONSULTA</div>
+      <div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+        <span style="font-family: 'Gloock', serif; font-size: 22px; line-height: 1.15">Combine antes com o profissional.</span>
+        <span style="font-size: 14px; line-height: 1.5; color: #52636B">Gravar só com o consentimento de todos que estão na sala. O áudio vira texto e você escolhe o que entra na consulta.</span>
+        <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.45"><input type="checkbox" checked="{{ consent }}" onChange="{{ toggleConsent }}" style="width: 22px; height: 22px; accent-color: #0E4D5A; margin: 0; flex-shrink: 0">O profissional concordou com a gravação.</label>
+        <button type="button" style="{{ recStyle }}" disabled="{{ noConsent }}"><span style="width: 14px; height: 14px; border-radius: 999px; background: #F26A4B"></span>Começar a gravar</button>
+        <span style="font-family: 'Spline Sans Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #52636B">NA DEMO, NENHUM ÁUDIO É CAPTADO</span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isTranscricao }}" hint-placeholder-val="{{ false }}">
+      <div style="border-top: 1px solid #13232A; padding-top: 12px; font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">ENVIAR TRANSCRIÇÃO</div>
+      <div style="border: 1.5px dashed #7D8E92; border-radius: 20px; padding: 32px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; background: #FFFFFF">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E4D5A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M12 18v-6M9 15l3-3 3 3"></path></svg>
+        <span style="font-weight: 700; font-size: 15px">Escolher arquivo de texto</span>
+        <span style="font-size: 13px; color: #52636B">.txt, .docx ou .pdf de uma consulta que já aconteceu</span>
+      </div>
+      <a href="Revisar.dc.html" style="border: 1px solid #0E4D5A; color: #0E4D5A; text-decoration: none; text-align: center; font-weight: 700; font-size: 15px; padding: 14px; border-radius: 999px">Usar transcrição de exemplo</a>
+    </sc-if>
+
+    <sc-if value="{{ isManual }}" hint-placeholder-val="{{ false }}">
+      <div style="border-top: 1px solid #13232A; padding-top: 12px; font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">DADOS DA CONSULTA</div>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Especialidade<select style="font-family: inherit; font-size: 16px; padding: 12px; border: 1px solid #7D8E92; border-radius: 12px; background: #FFFFFF; color: #13232A"><option>Endocrinologia</option><option>Cardiologia</option><option>Ortopedia</option><option>Nutrição esportiva</option><option>Nutrologia</option><option>Fisioterapia</option><option>Acupuntura</option></select></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Tipo de profissional<select style="font-family: inherit; font-size: 16px; padding: 12px; border: 1px solid #7D8E92; border-radius: 12px; background: #FFFFFF; color: #13232A"><option>Médico(a)</option><option>Nutricionista</option><option>Fisioterapeuta</option><option>Fonoaudiólogo(a)</option></select></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Nome do profissional<input type="text" value="Dra. Helena Prado" style="font-family: inherit; font-size: 16px; padding: 12px; border: 1px solid #7D8E92; border-radius: 12px; background: #FFFFFF; color: #13232A"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Registro profissional <span style="font-weight: 400; color: #52636B">opcional</span><input type="text" placeholder="Ex.: CRM 000000-SP" style="font-family: inherit; font-size: 16px; padding: 12px; border: 1px solid #7D8E92; border-radius: 12px; background: #FFFFFF; color: #13232A"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Clínica ou hospital<input type="text" value="Clínica Aurora" style="font-family: inherit; font-size: 16px; padding: 12px; border: 1px solid #7D8E92; border-radius: 12px; background: #FFFFFF; color: #13232A"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Endereço<input type="text" value="Rua das Acácias, 120 · São Paulo" style="font-family: inherit; font-size: 16px; padding: 12px; border: 1px solid #7D8E92; border-radius: 12px; background: #FFFFFF; color: #13232A"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Data e hora<input type="datetime-local" value="2026-12-18T16:00" style="font-family: inherit; font-size: 16px; padding: 12px; border: 1px solid #7D8E92; border-radius: 12px; background: #FFFFFF; color: #13232A"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Informações adicionais<textarea rows="3" placeholder="Motivo, sintomas, o que você quer perguntar…" style="font-family: inherit; font-size: 16px; padding: 12px; border: 1px solid #7D8E92; border-radius: 12px; background: #FFFFFF; color: #13232A; resize: vertical"></textarea></label>
+      <a href="Consulta.dc.html" style="background: #0E4D5A; color: #FFFFFF; text-decoration: none; text-align: center; font-weight: 700; font-size: 16px; padding: 15px; border-radius: 999px">Salvar consulta</a>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { modo: 'foto', consent: false }; }
+  renderVals() {
+    const s = this.state;
+    const base = 'text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 16px; font-family: inherit; cursor: pointer; min-height: 112px; ';
+    const defs = [
+      { id: 'foto', tag: 'MAIS RÁPIDO', titulo: 'Foto da receita', sub: 'A gente lê e preenche' },
+      { id: 'gravar', tag: 'NA CONSULTA', titulo: 'Gravar consulta', sub: 'Com consentimento' },
+      { id: 'transcricao', tag: 'JÁ ACONTECEU', titulo: 'Enviar transcrição', sub: 'De uma consulta passada' },
+      { id: 'manual', tag: 'DO SEU JEITO', titulo: 'Preencher à mão', sub: 'Ou pré-agendar' }
+    ];
+    return {
+      modos: defs.map((d) => ({ ...d,
+        style: base + (s.modo === d.id ? 'background: #0E4D5A; color: #FFFFFF; border: 1px solid #0E4D5A' : 'background: #FFFFFF; color: #13232A; border: 1px solid #D7DFDE'),
+        pick: () => this.setState({ modo: d.id }) })),
+      isFoto: s.modo === 'foto', isGravar: s.modo === 'gravar', isTranscricao: s.modo === 'transcricao', isManual: s.modo === 'manual',
+      consent: s.consent, noConsent: !s.consent,
+      toggleConsent: () => this.setState({ consent: !s.consent }),
+      recStyle: 'display: flex; align-items: center; justify-content: center; gap: 10px; border: none; border-radius: 999px; padding: 15px; font-family: inherit; font-size: 16px; font-weight: 700; ' + (s.consent ? 'background: #13232A; color: #FFFFFF; cursor: pointer' : 'background: #D7DFDE; color: #52636B; cursor: not-allowed')
+    };
+  }
+}
+</script>
+</body>
+</html>

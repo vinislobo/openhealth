@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Painel do paciente — Open Health</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Gloock&family=Schibsted+Grotesk:wght@400;500;700&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:#0E4D5A}a:hover{color:#13232A}
+a:focus-visible,button:focus-visible{outline:2px solid #F26A4B;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 1560px; box-sizing: border-box; background: #F6F7F4; color: #13232A; font-family: 'Schibsted Grotesk', sans-serif; display: flex; flex-direction: column">
+
+  <div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><path d="M40 24 A16 16 0 1 1 32 10.14" fill="none" stroke="#0E4D5A" stroke-width="5" stroke-linecap="round"></path><circle cx="37.86" cy="16" r="4" fill="#F26A4B"></circle></svg>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <span style="font-family: 'Spline Sans Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: #2A5FA8; border: 1px solid #2A5FA8; border-radius: 999px; padding: 4px 8px">DEMO · FICTÍCIO</span>
+        <button type="button" aria-label="Notificações" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #D7DFDE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; position: relative">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13232A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+          <span style="position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 999px; background: #F26A4B"></span>
+        </button>
+        <a href="Perfil.dc.html" aria-label="Perfil" style="width: 44px; height: 44px; border-radius: 999px; background: #0E4D5A; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px">ME</a>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">QUINTA, 18 DE DEZEMBRO</span>
+      <h1 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 36px; line-height: 1.05">Olá, Marina.</h1>
+    </div>
+    <div style="background: #0E4D5A; color: #FFFFFF; border-radius: 16px; padding: 16px; display: flex; gap: 14px; align-items: center">
+      <span style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.12); display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-family: 'Spline Sans Mono', monospace; font-size: 9px; letter-spacing: 0.08em; color: #C9D8DA">HOJE</span><span style="font-family: 'Gloock', serif; font-size: 18px; line-height: 1">16h</span></span>
+      <div style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1">
+        <span style="font-weight: 700; font-size: 15px">Retorno · Endocrinologia</span>
+        <span style="font-size: 13px; color: #C9D8DA">Dra. Helena Prado · Clínica Aurora</span>
+      </div>
+      <a href="Consulta.dc.html" aria-label="Ver consulta" style="color: #FFFFFF; text-decoration: none; font-size: 22px; padding: 6px">›</a>
+    </div>
+  </div>
+
+  <div style="padding: 28px 24px 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #13232A; padding-top: 12px">
+      <span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">01 · TRATAMENTO ATUAL</span>
+      <a href="Historico.dc.html" style="font-size: 13px; font-weight: 500; text-decoration: none">Ver tudo</a>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 18px; position: relative">
+      <div style="position: absolute; top: 0; right: 22px; width: 12px; height: 30px; background: #F26A4B" aria-hidden="true"></div>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding-right: 28px">
+        <span style="font-family: 'Gloock', serif; font-size: 26px; line-height: 1.1">Hipotireoidismo</span>
+        <span style="font-size: 14px; color: #52636B">Endocrinologia · desde mar/2026</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #D7DFDE; border-bottom: 1px solid #D7DFDE">
+        <div style="padding: 12px 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Gloock', serif; font-size: 26px; line-height: 1">5</span><span style="font-size: 12px; color: #52636B">consultas</span></div>
+        <div style="padding: 12px 0 12px 12px; border-left: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Gloock', serif; font-size: 26px; line-height: 1">12/11</span><span style="font-size: 12px; color: #52636B">última visita</span></div>
+        <div style="padding: 12px 0 12px 12px; border-left: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Gloock', serif; font-size: 26px; line-height: 1">4</span><span style="font-size: 12px; color: #52636B">exames</span></div>
+      </div>
+      <a href="Exame.dc.html" style="display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: #13232A">
+        <span style="font-family: 'Spline Sans Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: #52636B">EVOLUÇÃO · TSH</span>
+        <span style="display: flex; align-items: flex-end; gap: 14px">
+          <span style="display: flex; flex-direction: column"><span style="font-family: 'Gloock', serif; font-size: 44px; line-height: 1; color: #0E4D5A">2,8</span><span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; color: #52636B">mUI/L · 12/11</span></span>
+          <svg width="170" height="56" viewBox="0 0 170 56" aria-hidden="true"><rect x="0" y="26" width="170" height="24" fill="#0E4D5A" opacity="0.07"></rect><polyline points="6,6 58,20 112,30 162,36" fill="none" stroke="#0E4D5A" stroke-width="1.5"></polyline><circle cx="6" cy="6" r="2.5" fill="#0E4D5A"></circle><circle cx="58" cy="20" r="2.5" fill="#0E4D5A"></circle><circle cx="112" cy="30" r="2.5" fill="#0E4D5A"></circle><circle cx="162" cy="36" r="4.5" fill="#F26A4B"></circle></svg>
+        </span>
+        <span style="font-size: 12px; color: #52636B">4 medições desde março · faixa do laudo sombreada</span>
+      </a>
+      <div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #D7DFDE; padding-top: 14px">
+        <span style="font-family: 'Spline Sans Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: #52636B">MEDICAÇÃO</span>
+        <span style="font-size: 15px; font-weight: 500">Levotiroxina 75 mcg</span>
+        <span style="font-size: 13px; color: #52636B">1x ao dia, em jejum · conforme receita de 12/11</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <span style="font-size: 13px; border: 1px solid #D7DFDE; border-radius: 999px; padding: 6px 12px">TSH</span>
+        <span style="font-size: 13px; border: 1px solid #D7DFDE; border-radius: 999px; padding: 6px 12px">T4 livre</span>
+        <span style="font-size: 13px; border: 1px solid #D7DFDE; border-radius: 999px; padding: 6px 12px">Ultrassom de tireoide</span>
+      </div>
+    </div>
+    <a href="Conselheiro.dc.html" style="display: flex; gap: 14px; align-items: center; text-decoration: none; color: #13232A; border: 1px solid #13232A; border-radius: 16px; padding: 16px">
+      <span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 999px; background: #F26A4B; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13232A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+      <span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 700; font-size: 15px">Separei 4 perguntas para hoje</span><span style="font-size: 13px; color: #52636B">Seu acompanhante para o retorno das 16h</span></span>
+      <span style="font-size: 22px" aria-hidden="true">›</span>
+    </a>
+  </div>
+
+  <div style="padding: 32px 24px 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="border-top: 1px solid #13232A; padding-top: 12px">
+      <span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">02 · SEU HISTÓRICO</span>
+    </div>
+    <div style="display: flex; gap: 6px; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 999px; padding: 4px">
+      <button type="button" onClick="{{ showConsultas }}" style="{{ tabConsultas }}">Consultas</button>
+      <button type="button" onClick="{{ showExames }}" style="{{ tabExames }}">Exames</button>
+    </div>
+    <sc-if value="{{ isConsultas }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column">
+        <sc-for list="{{ consultas }}" as="c" hint-placeholder-count="3">
+          <a href="Consulta.dc.html" style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid #D7DFDE; text-decoration: none; color: #13232A">
+            <span style="width: 52px; flex-shrink: 0; font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #52636B; padding-top: 2px">{{ c.data }}</span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 15px">{{ c.esp }}</span><span style="font-size: 13px; color: #52636B">{{ c.prof }}</span></span>
+          </a>
+        </sc-for>
+      </div>
+      <a href="NovaConsulta.dc.html" style="background: #0E4D5A; color: #FFFFFF; text-decoration: none; text-align: center; font-weight: 700; font-size: 15px; padding: 14px; border-radius: 999px">+ Nova consulta</a>
+    </sc-if>
+    <sc-if value="{{ isExames }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column">
+        <sc-for list="{{ exames }}" as="e" hint-placeholder-count="4">
+          <a href="Exame.dc.html" style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid #D7DFDE; text-decoration: none; color: #13232A; align-items: baseline">
+            <span style="width: 52px; flex-shrink: 0; font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #52636B">{{ e.data }}</span>
+            <span style="flex-grow: 1; font-weight: 700; font-size: 15px">{{ e.nome }}</span>
+            <span style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; color: #0E4D5A">{{ e.valor }}</span>
+          </a>
+        </sc-for>
+      </div>
+      <a href="Historico.dc.html" style="border: 1px solid #0E4D5A; color: #0E4D5A; text-decoration: none; text-align: center; font-weight: 700; font-size: 15px; padding: 13px; border-radius: 999px">Ver evolução dos exames</a>
+    </sc-if>
+  </div>
+
+  <div style="padding: 32px 24px 0; display: flex; flex-direction: column; gap: 4px">
+    <div style="border-top: 1px solid #13232A; padding-top: 12px; margin-bottom: 6px">
+      <span style="font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #52636B">03 · PRÓXIMAS CONSULTAS</span>
+    </div>
+    <div style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #D7DFDE; align-items: center">
+      <span style="width: 52px; flex-shrink: 0; display: flex; flex-direction: column"><span style="font-family: 'Gloock', serif; font-size: 24px; line-height: 1">08</span><span style="font-family: 'Spline Sans Mono', monospace; font-size: 10px; color: #52636B">JAN · 9H</span></span>
+      <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 15px">Nutrição</span><span style="font-size: 13px; color: #52636B">Lucas Andrade · encaminhamento</span></span>
+    </div>
+    <div style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #D7DFDE; align-items: center">
+      <span style="width: 52px; flex-shrink: 0; display: flex; flex-direction: column"><span style="font-family: 'Gloock', serif; font-size: 24px; line-height: 1">22</span><span style="font-family: 'Spline Sans Mono', monospace; font-size: 10px; color: #52636B">JAN · 7H</span></span>
+      <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 15px">Coleta · TSH e T4 livre</span><span style="font-size: 13px; color: #52636B">Laboratório Horizonte · pedido de 12/11</span></span>
+    </div>
+  </div>
+
+  <div style="margin-top: auto; background: #FFFFFF; border-top: 1px solid #D7DFDE; padding: 8px 12px 18px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end">
+    <a href="Painel.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #0E4D5A; font-size: 11px; font-weight: 700; padding: 6px 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path></svg>Início</a>
+    <a href="Historico.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #52636B; font-size: 11px; padding: 6px 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"></path><circle cx="12" cy="12" r="9"></circle></svg>Histórico</a>
+    <a href="NovaConsulta.dc.html" aria-label="Nova consulta" style="justify-self: center; width: 52px; height: 52px; border-radius: 999px; background: #0E4D5A; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 28px; line-height: 1">+</a>
+    <a href="Carteira.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #52636B; font-size: 11px; padding: 6px 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M12 10v5M9.5 12.5h5"></path></svg>Emergência</a>
+    <a href="Perfil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #52636B; font-size: 11px; padding: 6px 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Perfil</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1560}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'consultas' }; }
+  renderVals() {
+    const t = this.state.tab;
+    const pill = (on) => 'flex: 1; border: none; border-radius: 999px; padding: 11px; font-family: inherit; font-size: 14px; cursor: pointer; background: ' + (on ? '#0E4D5A' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#13232A') + '; font-weight: ' + (on ? '700' : '500');
+    return {
+      isConsultas: t === 'consultas', isExames: t === 'exames',
+      tabConsultas: pill(t === 'consultas'), tabExames: pill(t === 'exames'),
+      showConsultas: () => this.setState({ tab: 'consultas' }), showExames: () => this.setState({ tab: 'exames' }),
+      consultas: [
+        { data: '12/11', esp: 'Endocrinologia', prof: 'Dra. Helena Prado · Clínica Aurora' },
+        { data: '28/10', esp: 'Nutrição', prof: 'Lucas Andrade · Espaço Vital' },
+        { data: '15/08', esp: 'Clínica geral', prof: 'Dr. Rafael Moura · Centro Médico Lago' }
+      ],
+      exames: [
+        { data: '12/11', nome: 'TSH', valor: '2,8 mUI/L' },
+        { data: '12/11', nome: 'T4 livre', valor: '1,2 ng/dL' },
+        { data: '03/09', nome: 'Hemograma', valor: 'laudo' },
+        { data: '20/08', nome: 'Ultrassom de tireoide', valor: 'laudo' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

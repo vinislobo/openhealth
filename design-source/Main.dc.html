@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Landing — Open Health</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Gloock&family=Schibsted+Grotesk:wght@400;500;700&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:#0E4D5A}a:hover{color:#13232A}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #F26A4B;outline-offset:2px}
+</style>
+</helmet>
+<div style="background: #F6F7F4; color: #13232A; font-family: 'Schibsted Grotesk', sans-serif">
+
+  <div style="background: #0E4D5A; color: #FFFFFF">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.18)">
+      <a href="#topo" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none">
+        <svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true"><path d="M40 24 A16 16 0 1 1 32 10.14" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path><circle cx="37.86" cy="16" r="4" fill="#F26A4B"></circle></svg>
+        <span style="font-family: 'Familjen Grotesk', sans-serif; font-size: 24px; letter-spacing: -0.02em"><b style="font-weight: 700">open</b> <span style="font-weight: 600">health</span></span>
+      </a>
+      <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 15px">
+        <a href="#como" style="color: #C9D8DA; text-decoration: none">Como funciona</a>
+        <a href="#recursos" style="color: #C9D8DA; text-decoration: none">Recursos</a>
+        <a href="#profissionais" style="color: #C9D8DA; text-decoration: none">Para profissionais</a>
+        <a href="Login.dc.html" style="color: #FFFFFF; text-decoration: none; font-weight: 500">Entrar</a>
+        <a href="#cadastro" style="background: #FFFFFF; color: #0E4D5A; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 999px">Criar conta</a>
+      </div>
+    </div>
+
+    <div id="topo" style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+      <div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 28px">
+        <span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #C9D8DA">SEU REGISTRO PESSOAL DE SAÚDE</span>
+        <h1 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: clamp(44px, 6vw, 80px); line-height: 1.0; letter-spacing: -0.015em">Toda a sua história de saúde, num caderno que é só seu.</h1>
+        <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #C9D8DA; max-width: 520px">Receita, exame e consulta num lugar só. Você chega preparado na próxima consulta e decide quem vê o quê, por quanto tempo.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px">
+          <a href="#cadastro" style="background: #F26A4B; color: #13232A; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 28px; border-radius: 999px">Criar minha conta grátis</a>
+          <a href="#profissionais" style="color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 16px; padding: 15px 26px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.45)">Sou profissional de saúde</a>
+        </div>
+      </div>
+      <div data-picture-slot style="flex: 1 1 420px; aspect-ratio: 4 / 5; max-height: 560px; background: #13414B; border: 1px dashed rgba(255,255,255,0.35); color: #C9D8DA; display: flex; align-items: center; justify-content: center; font-size: 14px">Banner principal · imagem do produto</div>
+    </div>
+  </div>
+
+  <div style="max-width: 1240px; margin: 0 auto; padding: 72px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px">
+    <div style="border-top: 1px solid #13232A; padding-top: 18px; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-family: 'Gloock', serif; font-size: 64px; line-height: 1; color: #0E4D5A">76%</span>
+      <span style="font-size: 16px; line-height: 1.5">guardam exames em arquivos soltos, pastas ou acabam perdendo.</span>
+    </div>
+    <div style="border-top: 1px solid #13232A; padding-top: 18px; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-family: 'Gloock', serif; font-size: 64px; line-height: 1; color: #0E4D5A">42%</span>
+      <span style="font-size: 16px; line-height: 1.5">de quem guarda assim já precisou refazer um exame.</span>
+    </div>
+    <div style="border-top: 1px solid #13232A; padding-top: 18px; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-family: 'Gloock', serif; font-size: 64px; line-height: 1; color: #0E4D5A">4 de 5</span>
+      <span style="font-size: 16px; line-height: 1.5">profissionais ouvidos recebem pacientes sem os exames essenciais.</span>
+    </div>
+    <span style="grid-column: 1 / -1; font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #52636B">PESQUISA OPEN HEALTH · AGO/2026 · 66 PACIENTES E 5 PROFISSIONAIS · AMOSTRA NÃO REPRESENTATIVA</span>
+  </div>
+
+  <div id="como" style="background: #FFFFFF; border-top: 1px solid #D7DFDE; border-bottom: 1px solid #D7DFDE">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 48px">
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+        <h2 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: clamp(36px, 4vw, 52px); line-height: 1.05; max-width: 640px">Do papel solto ao histórico que se explica sozinho.</h2>
+        <span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #52636B">01 · COMO FUNCIONA</span>
+      </div>
+      <div style="position: relative">
+        <div style="position: absolute; left: 0; right: 0; top: 23px; height: 2px; background: #0E4D5A" aria-hidden="true"></div>
+        <div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <span style="width: 48px; height: 48px; border-radius: 999px; background: #F6F7F4; border: 2px solid #0E4D5A; display: flex; align-items: center; justify-content: center; font-family: 'Spline Sans Mono', monospace; font-size: 14px; font-weight: 500">1</span>
+            <h3 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 26px">Reúna</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #52636B">Tire uma foto da receita ou do pedido. A gente sugere os dados, você confere.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <span style="width: 48px; height: 48px; border-radius: 999px; background: #F6F7F4; border: 2px solid #0E4D5A; display: flex; align-items: center; justify-content: center; font-family: 'Spline Sans Mono', monospace; font-size: 14px; font-weight: 500">2</span>
+            <h3 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 26px">Organize</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #52636B">Consultas e exames viram uma linha do tempo, com a evolução de cada exame em gráfico.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <span style="width: 48px; height: 48px; border-radius: 999px; background: #F6F7F4; border: 2px solid #0E4D5A; display: flex; align-items: center; justify-content: center; font-family: 'Spline Sans Mono', monospace; font-size: 14px; font-weight: 500">3</span>
+            <h3 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 26px">Prepare</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #52636B">Seu acompanhante inteligente sugere as perguntas certas para levar ao médico.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <span style="width: 48px; height: 48px; border-radius: 999px; background: #F26A4B; border: 2px solid #F26A4B; display: flex; align-items: center; justify-content: center; font-family: 'Spline Sans Mono', monospace; font-size: 14px; font-weight: 500; color: #13232A">4</span>
+            <h3 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 26px">Compartilhe com seu médico</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #52636B">Um QR code libera o que você escolheu para o seu médico. Quando quiser, você revoga.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="recursos" style="max-width: 1240px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+      <h2 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: clamp(36px, 4vw, 52px); line-height: 1.05; max-width: 640px">Tudo o que a sua saúde precisa lembrar.</h2>
+      <span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #52636B">02 · RECURSOS</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); column-gap: 48px">
+      <div style="border-top: 1px solid #D7DFDE; padding: 22px 0; display: flex; gap: 20px"><span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #52636B; padding-top: 6px">A</span><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 24px">Painel de saúde</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #52636B">O tratamento atual em primeiro lugar, com consultas, medicação e exames ligados a ele.</p></div></div>
+      <div style="border-top: 1px solid #D7DFDE; padding: 22px 0; display: flex; gap: 20px"><span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #52636B; padding-top: 6px">B</span><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 24px">Nova consulta em segundos</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #52636B">Por foto da receita, gravação (com consentimento) ou transcrição. Você revisa antes de salvar.</p></div></div>
+      <div style="border-top: 1px solid #D7DFDE; padding: 22px 0; display: flex; gap: 20px"><span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #52636B; padding-top: 6px">C</span><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 24px">Evolução dos exames</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #52636B">O mesmo exame ao longo do tempo, num gráfico simples, sempre com o laudo de origem.</p></div></div>
+      <div style="border-top: 1px solid #D7DFDE; padding: 22px 0; display: flex; gap: 20px"><span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #52636B; padding-top: 6px">D</span><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 24px">Acompanhante inteligente</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #52636B">Te ajuda a fazer as perguntas que fazem diferença. Não diagnostica: quem orienta é o seu médico.</p></div></div>
+      <div style="border-top: 1px solid #D7DFDE; padding: 22px 0; display: flex; gap: 20px"><span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #52636B; padding-top: 6px">E</span><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 24px">Seu médico, conectado</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #52636B">Vincule por QR code ou token. Ele lê o que você liberou e deixa anotações para você.</p></div></div>
+      <div style="border-top: 1px solid #D7DFDE; padding: 22px 0; display: flex; gap: 20px"><span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #52636B; padding-top: 6px">F</span><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: 24px">Carteira de emergência</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #52636B">Alergias, medicamentos e contato de emergência num cartão que você controla.</p></div></div>
+    </div>
+  </div>
+
+  <div id="profissionais" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+    <div data-picture-slot style="flex: 1 1 460px; aspect-ratio: 16 / 10; background: #E7ECEA; border: 1px dashed #7D8E92; color: #52636B; display: flex; align-items: center; justify-content: center; font-size: 14px">Banner · área do profissional</div>
+    <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 18px">
+      <span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #52636B">03 · PARA PROFISSIONAIS</span>
+      <h2 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.08">Menos tempo reconstruindo histórico. Mais tempo de consulta.</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #52636B">Agenda do dia, pacientes com exames em andamento e um painel financeiro enxuto. O paciente compartilha, você lê com origem e data de cada informação.</p>
+      <a href="#cadastro" style="align-self: flex-start; color: #0E4D5A; font-weight: 700; text-decoration: none; border-bottom: 2px solid #0E4D5A; padding-bottom: 2px">Criar conta profissional</a>
+    </div>
+  </div>
+
+  <div style="border-top: 1px solid #D7DFDE; border-bottom: 1px solid #D7DFDE">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+      <span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #52636B">PARCEIROS</span>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 20px; flex: 1 1 640px">
+        <div data-picture-slot="contain" style="height: 56px; background: #FFFFFF; border: 1px dashed #7D8E92; color: #52636B; display: flex; align-items: center; justify-content: center; font-size: 12px">Logo parceiro</div>
+        <div data-picture-slot="contain" style="height: 56px; background: #FFFFFF; border: 1px dashed #7D8E92; color: #52636B; display: flex; align-items: center; justify-content: center; font-size: 12px">Logo parceiro</div>
+        <div data-picture-slot="contain" style="height: 56px; background: #FFFFFF; border: 1px dashed #7D8E92; color: #52636B; display: flex; align-items: center; justify-content: center; font-size: 12px">Logo parceiro</div>
+        <div data-picture-slot="contain" style="height: 56px; background: #FFFFFF; border: 1px dashed #7D8E92; color: #52636B; display: flex; align-items: center; justify-content: center; font-size: 12px">Logo parceiro</div>
+        <div data-picture-slot="contain" style="height: 56px; background: #FFFFFF; border: 1px dashed #7D8E92; color: #52636B; display: flex; align-items: center; justify-content: center; font-size: 12px">Logo parceiro</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cadastro" style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 56px">
+    <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px">
+      <span style="font-family: 'Spline Sans Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #52636B">04 · COMECE AGORA</span>
+      <h2 style="margin: 0; font-family: 'Gloock', serif; font-weight: 400; font-size: clamp(36px, 4vw, 56px); line-height: 1.02">Abra o seu caderno. Leva um minuto.</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #52636B; max-width: 440px">Seus dados são seus. Nada é compartilhado sem a sua escolha, e você pode revogar qualquer acesso.</p>
+    </div>
+    <form style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; gap: 8px; background: #F6F7F4; border-radius: 999px; padding: 4px">
+        <button type="button" style="flex: 1; border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 11px; font-family: inherit; font-size: 14px; font-weight: 700">Sou paciente</button>
+        <button type="button" style="flex: 1; border: none; background: transparent; color: #13232A; border-radius: 999px; padding: 11px; font-family: inherit; font-size: 14px; font-weight: 500">Sou profissional</button>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Nome<input type="text" value="Marina Exemplo" style="font-family: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid #7D8E92; border-radius: 12px; color: #13232A"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">E-mail<input type="email" value="marina@exemplo.com" style="font-family: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid #7D8E92; border-radius: 12px; color: #13232A"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Senha<input type="password" value="demo1234" style="font-family: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid #7D8E92; border-radius: 12px; color: #13232A"><span style="font-size: 13px; font-weight: 400; color: #52636B">Mínimo de 8 caracteres.</span></label>
+      <a href="Painel.dc.html" style="background: #0E4D5A; color: #FFFFFF; text-decoration: none; text-align: center; font-weight: 700; font-size: 16px; padding: 16px; border-radius: 999px">Criar minha conta</a>
+      <span style="font-size: 13px; line-height: 1.5; color: #2A5FA8; border-top: 1px solid #D7DFDE; padding-top: 14px">Protótipo acadêmico: use só dados fictícios. Nenhuma informação é enviada.</span>
+    </form>
+  </div>
+
+  <div style="background: #13232A; color: #C9D8DA">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; font-size: 13px; line-height: 1.5">
+      <span style="font-family: 'Familjen Grotesk', sans-serif; font-size: 20px; color: #FFFFFF"><b style="font-weight: 700">open</b> <span style="font-weight: 600">health</span></span>
+      <span style="max-width: 620px">Open Health é um registro pessoal de saúde. Não é prontuário oficial, não faz diagnóstico e não substitui orientação profissional. Em emergência, ligue 192.</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3660}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
