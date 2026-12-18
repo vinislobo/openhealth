@@ -102,7 +102,12 @@ Antes de começar, clique em **Reiniciar → Histórico preenchido**.
 10. Toque em **Revogar acesso**. Se quiser, volte em Profissional → Consultas para mostrar "Acesso revogado pela paciente".
 11. Abra **Emergência** e ligue ou desligue itens do cartão. Toque em **Pedir ajuda agora**, depois em "Sim, chamar", e mostre o alerta ativo. Termine em "Estou bem, encerrar alerta".
 
-Para mostrar o primeiro uso, clique em **Reiniciar → Primeiro uso (vazio)**.
+**Extras (cerca de 2 minutos, se houver tempo)**
+12. No painel, troque o perfil para **Theo · 2 anos** e abra a **curva de crescimento**. Toque no ponto dos 10 meses (bronquiolite, perto do P15) e depois no dos 15 meses (recuperação). Mostre o aviso "quem avalia é o pediatra".
+13. Em **Histórico**, mostre as sessões de psicologia com cadeado. No detalhe da consulta, mostre "Saúde mental · privado por padrão" desligado.
+14. Na landing, preencha um nome em **Criar minha conta** para mostrar os **primeiros passos** de quem começa do zero.
+
+Para mostrar só o primeiro uso, clique em **Reiniciar → Primeiro uso (vazio)**.
 
 ## Como funciona por dentro
 
@@ -121,6 +126,9 @@ Para mostrar o primeiro uso, clique em **Reiniciar → Primeiro uso (vazio)**.
 ## Limitações conhecidas
 
 - Os filtros do histórico (Todos, Tireoide, 2026) são ilustrativos.
+- O seletor de perfil troca só o painel; histórico, perfil e carteira são sempre da Marina. A curva do Theo abre pelo link mesmo numa conta nova.
+- As sessões de psicologia não abrem detalhe próprio.
+- Na conta nova, o primeiro documento usa a mesma receita da Clínica Aurora.
 - Há só um exame detalhado (TSH). Os demais links de exame abrem a mesma tela.
 - Os itens antigos do histórico abrem o detalhe da consulta de hoje.
 - O formulário manual de nova consulta não cria uma consulta nova no histórico.

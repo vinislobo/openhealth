@@ -510,7 +510,10 @@
     var z = ZS[i] + (v - c[i]) / (c[i + 1] - c[i]) * (ZS[i + 1] - ZS[i]);
     z = Math.max(-3, Math.min(3, z));
     var p = Math.round(phi(z) * 100);
-    var faixa = v < c[0] ? 'abaixo do P3' : v > c[4] ? 'acima do P97' : 'entre ' + PCT[i] + ' e ' + PCT[i + 1];
+    var naLinha = -1;
+    c.forEach(function (cv, k) { if (Math.abs(v - cv) < 0.05) naLinha = k; });
+    var faixa = naLinha >= 0 ? 'na linha do ' + PCT[naLinha]
+      : v < c[0] ? 'abaixo do P3' : v > c[4] ? 'acima do P97' : 'entre ' + PCT[i] + ' e ' + PCT[i + 1];
     return { p: Math.max(1, Math.min(99, p)), faixa: faixa };
   }
   function num(v, casas) { return v.toFixed(casas).replace('.', ','); }

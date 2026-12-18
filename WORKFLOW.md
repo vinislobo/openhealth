@@ -10,9 +10,9 @@ Ponto de partida: Produto (etapas 01–03) e wireframe (etapa 04) já aprovados 
 | 0 | Escopo da rodada | PM | Eng: esforço/risco · Designer: impacto nas telas | Escopo confirmado, o que entra e o que fica fora, riscos | 🔒 **Aprovar escopo** |
 | 1 | Identidade visual | Designer | PM: aderência ao posicionamento (PHR, confiança, controle) | 2–3 direções para "Open Health" | 🔒 **Aprovar identidade visual** |
 | 2 | Design system + telas | Designer | PM: regras e fluxos · Eng: viabilidade | Tokens, componentes, telas da jornada em alta fidelidade | 🔒 **Aprovar telas** |
-| 3 | Arquitetura | Eng | Designer: tokens · PM: estados e regras | Estrutura de arquivos, modelo de dados fictício, o que é simulado | 🔒 Aprovar arquitetura (rápido) |
+| 3 | Arquitetura | Eng | Designer: tokens · PM: estados e regras | Estrutura de arquivos, modelo de dados, o que roda por roteiro | 🔒 Aprovar arquitetura (rápido) |
 | 4 | Build | Eng | Designer: QA visual · PM: aceite por critério | Protótipo navegável no repo | — revisão interna |
-| 5 | Publicação & demo | Eng + PM | Todos | GitHub Pages + README + roteiro da banca | 🔒 **Aprovar entrega final** |
+| 5 | Publicação & apresentação | Eng + PM | Todos | GitHub Pages + README + roteiro da banca | 🔒 **Aprovar entrega final** |
 
 ## Regras de interação
 1. Cada fase termina com um **handoff** curto: feito, decisões, pendências.
