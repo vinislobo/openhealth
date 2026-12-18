@@ -11,5 +11,7 @@ Decisões D01–D16 estão no Product Plan v0.2 (`docs/`). Novas decisões a par
 | D21 | 2026-12-18 | Painel financeiro enxuto | 0 | Fundador |
 | D22 | 2026-12-18 | Médico vinculado lê e anota; nunca edita o histórico | 0 | Fundador |
 | D23 | 2026-12-18 | IA (conselheiro, transcrição, receita) simulada com roteiro, sem envio externo | 0 | Fundador |
-| D24 | 2026-12-18 | Login, agendas e notificações simulados | 0 | Proposta — pendente gate de escopo |
+| D24 | 2026-12-18 | Login, agendas e notificações simulados | 0 | Fundador |
 | D25 | 2026-12-18 | Carteira de emergência entra no escopo (tela 15, funcional) | 0 | Fundador |
+| D26 | 2026-12-18 | 🔒 Gate 0 aprovado: escopo v1 (15 telas) | 0 | Fundador |
+| D27 | 2026-12-18 | Diretriz de design: tipografia incomum em protótipos de IA (evitar Inter, Roboto, Poppins, Montserrat, Space Grotesk, DM Sans etc.), identidade original | 1 | Fundador |

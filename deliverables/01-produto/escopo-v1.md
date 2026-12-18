@@ -1,6 +1,6 @@
 # Open Health — Escopo do protótipo v1
 
-**Data:** 18/12/2026 · **Dono:** PM · **Revisão:** Designer, Eng · **Status:** aguardando aprovação do fundador 🔒
+**Data:** 18/12/2026 · **Dono:** PM · **Revisão:** Designer, Eng · **Status:** aprovado pelo fundador em 18/12/2026 (D26)
 **Fonte:** escopo enviado pelo fundador em 18/12/2026, após teste do wireframe. Este documento **substitui** o Product Plan v0.2 como fonte de escopo. A pesquisa (F1/F2) e a regra de usar só dados fictícios continuam valendo.
 
 ## 1. Decisões desta rodada
