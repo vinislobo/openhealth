@@ -28,3 +28,4 @@ Decisões D01–D16 estão no Product Plan v0.2 (`docs/`). Novas decisões a par
 | D38 | 2026-12-18 | Build v1 concluído (184 verificações automáticas, 0 falhas); revisão visual e aceite funcional internos OK; publicado no GitHub Pages | 4–5 | PM / Designer |
 | D39 | 2026-12-18 | Mapa de funcionalidades (banner 1920×1080) e PRD final v1 criados para a banca | 5 | PM / Designer |
 | D40 | 2026-12-18 | Revisão R1 após teste do fundador (a executar em lote): nova tipografia sem serifa (3 opções: Hanken Grotesk / Funnel / Host Grotesk), logo maior e proporcional, remover selos de demo e menções a protótipo acadêmico, corrigir landing no mobile, link do painel para a home. Avisos de saúde permanecem | R1 | Fundador / PM |
+| D41 | 2026-12-18 | 🔒 Tipografia v2 aprovada: opção 2, Funnel Display (títulos e números) + Funnel Sans (interface); substitui Gloock/Schibsted/Spline na execução da R1 | R1 | Fundador |
