@@ -422,7 +422,7 @@
     var cabecalho = '' +
   '<div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 18px">' +
     '<div style="display: flex; justify-content: space-between; align-items: center">' +
-      logo({ tema: 'claro', simbolo: 32 }) +
+      '<a href="#/" aria-label="Ir para o site Open Health" class="icon-btn" style="margin-left: -6px">' + logo({ tema: 'claro', simbolo: 32 }) + '</a>' +
       '<div style="display: flex; align-items: center; gap: 10px">' +
         '<button type="button" data-act="notificacoes" aria-label="Notificações' + (vazio ? '' : ' · 1 nova') + '" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #D7DFDE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; position: relative">' + ICO.sino +
           se(!vazio, '<span style="position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 999px; background: #F26A4B"></span>') +
@@ -1223,6 +1223,7 @@
         : '<span style="font-size: 13px; color: #52636B">Desativada</span>') +
     '</span><span style="font-size: 20px" aria-hidden="true">›</span></a>' +
     '<a href="#/consulta" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A"><span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 600; font-size: 15px">Profissionais com acesso</span><span style="font-size: 13px; color: #52636B">' + (ativo ? '1 ativo · Dra. Helena Prado, até 19/12' : 'Nenhum acesso ativo') + '</span></span><span style="font-size: 20px" aria-hidden="true">›</span></a>' +
+    '<a href="#/" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A">' + logo({ tema: 'claro', simbolo: 24 }) + '<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 600; font-size: 15px">Site do Open Health</span><span style="font-size: 13px; color: #52636B">Como funciona, recursos e privacidade</span></span><span style="font-size: 20px" aria-hidden="true">›</span></a>' +
     '<a href="#/" style="text-align: center; padding: 14px; font-size: 14px; font-weight: 500; color: #BE3329; text-decoration: none">Sair da conta</a>' +
   '</div>' +
   tabbar('/perfil') +
