@@ -25,7 +25,7 @@ Caso fictício **Marina Exemplo, 38 anos**, que está tratando hipotireoidismo c
 5. **Histórico:** consultas e exames ficam separados. Os exames aparecem em linha do tempo, e o **TSH mostra um gráfico de evolução** com 4 medições.
 6. **Vincula a médica** pela consulta, com QR code ou token.
 7. **Visão da profissional:** a médica vê a consulta vinculada e os exames compartilhados, e escreve uma anotação.
-8. De volta ao paciente, a **anotação aparece sincronizada**. Como há retorno marcado, Marina abre o **Conselheiro**, que sugere perguntas para levar ao retorno.
+8. De volta ao paciente, a **anotação aparece sincronizada**. Como há retorno marcado, Marina abre o **Conselheiro**, seu acompanhante inteligente. Ele monta perguntas para o retorno a partir da evolução do TSH e da receita. Por exemplo: "Meu TSH caiu, mas ainda me sinto cansada. Faz sentido rever a dose?"
 
 ## 3. Mapa de telas
 
@@ -39,7 +39,7 @@ F = funcional (formulário, estado e lógica) · N = navegável (dados fictício
 | 4 | Nova consulta | F | 4 modos de entrada: manual, foto da receita/prontuário, gravar consulta, enviar transcrição. Campos abaixo |
 | 5 | Revisar dados extraídos | F | Campos sugeridos pela IA, campo errado sinalizado, corrigir e confirmar |
 | 6 | Detalhe da consulta | F | Editar; anexar pedidos médicos, pedidos de exame e encaminhamentos; vincular médico (QR/token); anotações do médico |
-| 7 | Conselheiro | F | Chat roteirizado: sugere perguntas para o retorno e explica orientações em linguagem simples. Limites visíveis |
+| 7 | Conselheiro (acompanhante inteligente) | F | Chat roteirizado. Antes da consulta: perguntas personalizadas pelo contexto. Depois: explica as orientações registradas e lista o que levar ao médico. Limites visíveis |
 | 8 | Histórico | F | Abas Consultas | Exames, alternando entre cards e linha do tempo, com filtros |
 | 9 | Detalhe do exame | F | Evolução do mesmo exame em gráfico, faixa de referência do laudo, documento de origem |
 | 10 | Perfil do paciente | N | Foto, nascimento/idade, patologias, alergias, medicamentos contínuos, endereço, peso, altura |
@@ -51,7 +51,10 @@ F = funcional (formulário, estado e lógica) · N = navegável (dados fictício
 **Campos da consulta:** especialidade (lista), tipo de profissional (lista), nome do profissional, registro (opcional), clínica/hospital, endereço, data, informações adicionais.
 
 ## 4. Guardrails de saúde e confiança
-- **Conselheiro:** só sugere perguntas e reformula orientações que já estão registradas. Não diagnostica, não altera dose, não interpreta exame como normal ou anormal e manda procurar o médico ou o 192 em sinais de urgência. Exibe sempre o aviso "não substitui orientação profissional".
+- **Conselheiro, o "acompanhante inteligente":** é aquela pessoa que vai junto na consulta e estimula o paciente a fazer as boas perguntas que um leigo não saberia fazer.
+  - **Antes da consulta:** sugere perguntas personalizadas com base no contexto (tratamento, exames recentes, receita, motivo do retorno).
+  - **Depois da consulta:** ajuda a entender as orientações registradas e aponta o que ficou sem resposta, para o paciente levar ao médico.
+  - **Limites:** não diagnostica, não altera dose e não interpreta exame como normal ou anormal. Quando o paciente traz uma dúvida clínica, o conselheiro a transforma em pergunta para o médico. Em sinais de urgência, orienta procurar atendimento ou ligar para o 192. Exibe sempre o aviso "não substitui orientação profissional".
 - **IA de receita/transcrição:** tudo o que ela preenche fica como "sugerido" até o paciente confirmar. Nenhuma informação extraída vira dado verificado sem revisão (mantém RB06).
 - **Gravação:** pede o consentimento das duas partes antes de gravar; na demo, o áudio não é capturado de verdade.
 - **Selo "Demo · dados fictícios"** em todas as telas. "Não informado" nunca aparece como se fosse ausência de condição (RB07).
