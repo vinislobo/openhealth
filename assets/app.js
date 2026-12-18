@@ -48,7 +48,10 @@
       carteira: { ativa: true, on: { al: true, med: true, cond: true, sang: true, cont: true, end: false } },
       agenda: { g: false, o: false },
       perfil: 'marina',                                // perfil exibido no painel: 'marina' | 'theo' (R1.7)
-      saudeMental: false                               // incluir saúde mental no compartilhamento (privado por padrão, R1.8)
+      saudeMental: false,                              // incluir saúde mental no compartilhamento (privado por padrão, R1.8)
+      conta: null,                                     // conta criada no cadastro: { nome } (R1.9)
+      passos: { carteira: false, documento: false, checkup: false },  // primeiros passos (R1.9)
+      carteiraNova: null                               // carteira montada por quem começou do zero
     };
   }
 
@@ -353,10 +356,11 @@
       '<div style="display: flex; gap: 8px; background: #F6F7F4; border-radius: 999px; padding: 4px" role="group" aria-label="Tipo de conta">' +
         papelBtn('paciente', 'Sou paciente') + papelBtn('pro', 'Sou profissional') +
       '</div>' +
-      '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Nome<input type="text" autocomplete="off" value="' + (pro ? 'Dra. Helena Prado' : 'Marina Exemplo') + '" style="' + campo + '"></label>' +
-      '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">E-mail<input type="email" autocomplete="off" value="' + (pro ? 'helena@exemplo.com' : 'marina@exemplo.com') + '" style="' + campo + '"></label>' +
-      '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Senha<input type="password" autocomplete="off" value="caderno2026" aria-describedby="senha-dica" style="' + campo + '"><span id="senha-dica" style="font-size: 13px; font-weight: 400; color: #52636B">Mínimo de 8 caracteres.</span></label>' +
-      '<a href="' + (pro ? '#/pro' : '#/painel') + '" class="btn-primario">Criar minha conta</a>' +
+      '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Nome<input type="text" data-campo="nome" autocomplete="name" placeholder="' + (pro ? 'Dra. Helena Prado' : 'Seu nome') + '" aria-describedby="cad-nome-erro" style="' + campo + '"></label>' +
+      '<span id="cad-nome-erro" role="alert" data-erro="nome" style="font-size: 13px; color: #BE3329; font-weight: 500; margin-top: -10px" hidden></span>' +
+      '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">E-mail<input type="email" autocomplete="email" placeholder="voce@email.com" style="' + campo + '"></label>' +
+      '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Senha<input type="password" autocomplete="new-password" aria-describedby="senha-dica" style="' + campo + '"><span id="senha-dica" style="font-size: 13px; font-weight: 400; color: #52636B">Mínimo de 8 caracteres.</span></label>' +
+      '<button type="button" class="btn-primario" data-act="criarConta" data-arg="' + (pro ? 'pro' : 'paciente') + '">Criar minha conta</button>' +
       '<span style="font-size: 13px; line-height: 1.5; color: #52636B; border-top: 1px solid #D7DFDE; padding-top: 14px">Ao criar a conta, você aceita os <a href="#termos">Termos de uso</a> e a <a href="#privacidade">Política de privacidade</a>.</span>' +
     '</form>' +
   '</div>' +
@@ -404,21 +408,60 @@
       { rotulo: 'Sou paciente', act: 'papelEntrar', arg: 'paciente', on: !pro },
       { rotulo: 'Sou profissional', act: 'papelEntrar', arg: 'pro', on: pro }
     ]) +
-    se(!login, '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Nome<input type="text" autocomplete="off" value="' + (pro ? 'Dra. Helena Prado' : 'Marina Exemplo') + '" style="' + campo + '"></label>') +
-    '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">E-mail<input type="email" autocomplete="off" value="' + (pro ? 'helena@exemplo.com' : 'marina@exemplo.com') + '" style="' + campo + '"></label>' +
-    '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Senha<input type="password" autocomplete="off" value="caderno2026" style="' + campo + '"></label>' +
-    '<a href="' + (pro ? '#/pro' : '#/painel') + '" class="btn-primario" style="margin-top: 6px">' + (login ? 'Entrar' : 'Criar minha conta') + '</a>' +
-    '<a href="#/painel" style="text-align: center; color: #0E4D5A; font-weight: 500; font-size: 14px; text-decoration: none; padding: 6px">Explorar com a conta da Marina</a>' +
+    se(!login, '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Nome<input type="text" data-campo="nome" autocomplete="name" placeholder="' + (pro ? 'Dra. Helena Prado' : 'Seu nome') + '" aria-describedby="ent-nome-erro" style="' + campo + '"></label>' +
+      '<span id="ent-nome-erro" role="alert" data-erro="nome" style="font-size: 13px; color: #BE3329; font-weight: 500; margin-top: -8px" hidden></span>') +
+    '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">E-mail<input type="email" autocomplete="email" ' + (login ? 'value="' + (pro ? 'helena@exemplo.com' : 'marina@exemplo.com') + '"' : 'placeholder="voce@email.com"') + ' style="' + campo + '"></label>' +
+    '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Senha<input type="password" autocomplete="' + (login ? 'current-password' : 'new-password') + '"' + (login ? ' value="caderno2026"' : '') + ' style="' + campo + '"></label>' +
+    (login
+      ? '<a href="' + (pro ? '#/pro' : '#/painel') + '" class="btn-primario" style="margin-top: 6px"' + (pro ? '' : ' data-act="explorarMarina"') + '>Entrar</a>'
+      : '<button type="button" class="btn-primario" style="margin-top: 6px" data-act="criarConta" data-arg="' + (pro ? 'pro' : 'paciente') + '">Criar minha conta</button>') +
+    '<a href="#/painel" data-act="explorarMarina" style="text-align: center; color: #0E4D5A; font-weight: 500; font-size: 14px; text-decoration: none; padding: 6px">Explorar com a conta da Marina</a>' +
     '<span style="margin-top: auto; font-size: 12px; line-height: 1.5; color: #52636B; border-top: 1px solid #D7DFDE; padding-top: 14px">Seus dados são seus: nada é compartilhado sem a sua escolha, e você pode revogar qualquer acesso.</span>' +
   '</form>' +
 '</div>';
+  };
+  /* Cadastro: usa o nome digitado e começa uma conta vazia, nos primeiros passos (R1.9) */
+  ACOES.criarConta = function (arg, el) {
+    var form = el.closest('form') || viewEl;
+    var campo = form.querySelector('[data-campo="nome"]');
+    var nome = campo ? campo.value.trim().replace(/\s+/g, ' ').slice(0, 60) : '';
+    if (arg === 'pro') { ir('#/pro'); return; }
+    var erro = form.querySelector('[data-erro="nome"]');
+    if (!nome) {
+      if (erro) { erro.textContent = 'Digite seu nome para criar a conta.'; erro.hidden = false; }
+      if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
+      return;
+    }
+    S = estadoInicial('vazio');
+    S.conta = { nome: nome };
+    persistir();
+    UI = {};
+    toast('Conta criada');
+    ir('#/primeiros-passos');
+  };
+  ACOES.explorarMarina = function () {
+    if (S.seed !== 'cheio' || S.conta) { S = estadoInicial('cheio'); persistir(); UI = {}; }
+    ir('#/painel');
   };
   ACOES.modoEntrar = function (arg) { mudarUI('/entrar', function (u) { u.modo = arg; }); };
   ACOES.papelEntrar = function (arg) { mudarUI('/entrar', function (u) { u.papel = arg; }); };
 
   /* ---------------- Painel: topo, seletor de perfil e dependente ---------- */
-  function primeiroNome() { return D.paciente.primeiroNome; }
-  function iniciaisConta() { return D.paciente.iniciais; }
+  function nomeConta() { return (S.conta && S.conta.nome) || D.paciente.nome; }
+  function primeiroNome() { return (S.conta && S.conta.nome) ? S.conta.nome.split(/\s+/)[0] : D.paciente.primeiroNome; }
+  function iniciaisConta() {
+    if (!(S.conta && S.conta.nome)) return D.paciente.iniciais;
+    var p = S.conta.nome.trim().split(/\s+/);
+    return ((p[0] || '').charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase();
+  }
+  function passosFeitos() { return ['carteira', 'documento', 'checkup'].filter(function (k) { return S.passos[k]; }).length; }
+  /** Depois de concluir um passo: volta aos primeiros passos enquanto houver passo pendente */
+  function concluirPasso(k, msg) {
+    var antes = passosFeitos();
+    mudar(function (s) { s.passos[k] = true; });
+    toast(msg + (passosFeitos() > antes ? ' · passo ' + passosFeitos() + ' de 3' : ''));
+    ir('#/primeiros-passos');
+  }
 
   /** Linha do topo do painel: logo (leva ao site), notificações e perfil */
   function topoPainel(vazio) {
@@ -678,6 +721,7 @@
     if (vazio) {
       return '<div class="screen">' + cabecalho +
         '<div style="padding: 28px 24px 0; display: flex; flex-direction: column; gap: 14px">' +
+          (passosFeitos() < 3 ? cardPassos() : '') +
           '<div class="sec"><span class="lbl">01 · TRATAMENTO ATUAL</span></div>' +
           (c.salva
             ? '<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #52636B">Sua primeira consulta já está registrada. O tratamento aparece aqui conforme você reúne consultas, receitas e exames.</p>'
@@ -787,7 +831,7 @@
   ACOES.historicoExames = function () { ui('/historico', { aba: 'consultas', vista: 'linha' }).aba = 'exames'; ir('#/historico'); };
   ACOES.novaConsulta = function (arg) {
     var u = ui('/consulta/nova', { modo: 'foto', consent: false });
-    u.modo = arg || 'foto'; u.lendo = false; u.gravando = false;
+    u.modo = arg || 'foto'; u.lendo = false; u.gravando = false; u.preCheckup = false; u.preNutri = false;
     ir('#/consulta/nova');
   };
 
@@ -848,16 +892,19 @@
         '</button>' +
         '<button type="button" class="btn-contorno" data-act="lerReceita" data-arg="transcricao" style="padding: 14px">Usar a transcrição de 18/12</button>';
     } else {
-      painel = cab('DADOS DA CONSULTA') +
-        '<label style="' + rotulo + '">Especialidade<select style="' + campo + '"><option>Endocrinologia</option><option>Cardiologia</option><option>Ortopedia</option><option' + se(u.preNutri, ' selected') + '>Nutrição esportiva</option><option>Nutrologia</option><option>Fisioterapia</option><option>Acupuntura</option></select></label>' +
+      var limpo = u.preNutri || u.preCheckup || S.seed === 'vazio';
+      painel = cab(u.preCheckup ? 'PRÉ-AGENDAR CHECK-UP' : 'DADOS DA CONSULTA') +
+        '<label style="' + rotulo + '">Especialidade<select style="' + campo + '"><option' + se(u.preCheckup, ' selected') + '>Clínica geral</option><option' + se(!u.preCheckup && !u.preNutri, ' selected') + '>Endocrinologia</option><option>Cardiologia</option><option>Ortopedia</option><option' + se(u.preNutri, ' selected') + '>Nutrição esportiva</option><option>Nutrologia</option><option>Fisioterapia</option><option>Acupuntura</option></select></label>' +
         '<label style="' + rotulo + '">Tipo de profissional<select style="' + campo + '"><option>Médico(a)</option><option' + se(u.preNutri, ' selected') + '>Nutricionista</option><option>Fisioterapeuta</option><option>Fonoaudiólogo(a)</option></select></label>' +
-        '<label style="' + rotulo + '">Nome do profissional<input type="text" value="' + (u.preNutri ? '' : 'Dra. Helena Prado') + '" style="' + campo + '"></label>' +
+        '<label style="' + rotulo + '">Nome do profissional<input type="text" value="' + (limpo ? '' : 'Dra. Helena Prado') + '" placeholder="Se já souber" style="' + campo + '"></label>' +
         '<label style="' + rotulo + '"><span>Registro profissional <span style="font-weight: 400; color: #52636B">opcional</span></span><input type="text" placeholder="Ex.: CRM 000000-SP" style="' + campo + '"></label>' +
-        '<label style="' + rotulo + '">Clínica ou hospital<input type="text" value="' + (u.preNutri ? '' : 'Clínica Aurora') + '" style="' + campo + '"></label>' +
-        '<label style="' + rotulo + '">Endereço<input type="text" value="' + (u.preNutri ? '' : 'Rua das Acácias, 120 · São Paulo') + '" style="' + campo + '"></label>' +
-        '<label style="' + rotulo + '">Data e hora<input type="datetime-local" value="' + (u.preNutri ? '2027-01-08T09:00' : '2026-12-18T16:00') + '" style="' + campo + '"></label>' +
-        '<label style="' + rotulo + '">Informações adicionais<textarea rows="3" placeholder="Motivo, sintomas, o que você quer perguntar…" style="' + campo + '; resize: vertical">' + (u.preNutri ? 'Encaminhamento da Dra. Helena Prado' : '') + '</textarea></label>' +
-        '<button type="button" class="btn-primario" data-act="salvarManual">Salvar consulta</button>';
+        '<label style="' + rotulo + '">Clínica ou hospital<input type="text" value="' + (limpo ? '' : 'Clínica Aurora') + '" style="' + campo + '"></label>' +
+        '<label style="' + rotulo + '">Endereço<input type="text" value="' + (limpo ? '' : 'Rua das Acácias, 120 · São Paulo') + '" style="' + campo + '"></label>' +
+        '<label style="' + rotulo + '">Data e hora<input type="datetime-local" value="' + (u.preNutri ? '2027-01-08T09:00' : u.preCheckup ? '2027-01-20T08:30' : '2026-12-18T16:00') + '" style="' + campo + '"></label>' +
+        '<label style="' + rotulo + '">Informações adicionais<textarea rows="3" placeholder="Motivo, sintomas, o que você quer perguntar…" style="' + campo + '; resize: vertical">' + (u.preNutri ? 'Encaminhamento da Dra. Helena Prado' : u.preCheckup ? 'Check-up anual: levar a lista de remédios e perguntar sobre exames de rotina.' : '') + '</textarea></label>' +
+        (u.preCheckup
+          ? '<button type="button" class="btn-primario" data-act="salvarManual" data-arg="checkup">Pré-agendar check-up</button><span style="font-size: 12px; line-height: 1.5; color: #52636B">Fica na sua agenda do Open Health. A marcação com a clínica é feita por você.</span>'
+          : '<button type="button" class="btn-primario" data-act="salvarManual">Salvar consulta</button>');
     }
 
     return '' +
@@ -880,11 +927,20 @@
   '<div class="revela" style="padding: 24px 24px 32px; display: flex; flex-direction: column; gap: 14px">' + painel + '</div>' +
 '</div>';
   };
-  ACOES.modoNova = function (arg) { mudarUI('/consulta/nova', function (u) { u.modo = arg; u.lendo = false; u.gravando = false; u.preNutri = false; }); };
+  ACOES.modoNova = function (arg) { mudarUI('/consulta/nova', function (u) { u.modo = arg; u.lendo = false; u.gravando = false; u.preNutri = false; u.preCheckup = false; }); };
+  ACOES.preCheckup = function () {
+    var u = ui('/consulta/nova', { modo: 'foto', consent: false });
+    u.modo = 'manual'; u.preCheckup = true; u.preNutri = false; u.lendo = false; u.gravando = false;
+    ir('#/consulta/nova');
+  };
   ACOES.consentimento = function (marcado) { mudarUI('/consulta/nova', function (u) { u.consent = !!marcado; if (!marcado) u.gravando = false; }); };
   ACOES.gravar = function () { mudarUI('/consulta/nova', function (u) { u.gravando = true; }); toast('Gravação iniciada'); };
   ACOES.escolherArquivo = function () { toast('Em breve'); };
-  ACOES.salvarManual = function () { toast('Salvo'); ir('#/consulta'); };
+  ACOES.salvarManual = function (arg) {
+    if (arg === 'checkup') { concluirPasso('checkup', 'Check-up pré-agendado'); return; }
+    if (S.seed === 'vazio' && !S.passos.documento) { concluirPasso('documento', 'Salvo'); return; }
+    toast('Salvo'); ir('#/consulta');
+  };
   /* Leitura (foto, gravação ou transcrição) → sempre cai na mesma revisão */
   ACOES.lerReceita = function (arg) {
     S.revisao = { data: null, sel: { par: true, ex: true, enc: true, med: true }, salva: false };
@@ -980,6 +1036,7 @@
   ACOES.confirmarRevisao = function () {
     if (!S.revisao.data) return;
     mudar(function (s) { s.revisao.salva = true; });
+    if (S.seed === 'vazio' && !S.passos.documento) { concluirPasso('documento', 'Salvo'); return; }
     toast('Salvo');
     ir('#/consulta');
   };
@@ -1110,7 +1167,7 @@
   ACOES.editarConsulta = function () { ACOES.novaConsulta('manual'); };
   ACOES.preAgendar = function () {
     var u = ui('/consulta/nova', { modo: 'foto', consent: false });
-    u.modo = 'manual'; u.preNutri = true; u.lendo = false; u.gravando = false;
+    u.modo = 'manual'; u.preNutri = true; u.preCheckup = false; u.lendo = false; u.gravando = false;
     ir('#/consulta/nova');
   };
   ACOES.abrirAcompanhante = function (arg) { ui('/acompanhante', { modo: 'antes' }).modo = arg || 'antes'; ir('#/acompanhante'); };
@@ -1431,8 +1488,16 @@
 
   /* ---------------------------- 10 · Perfil ------------------------------ */
   TELAS.perfil = function () {
-    var p = D.paciente;
-    var nCarteira = D.carteira.filter(function (d) { return S.carteira.on[d.k]; }).length;
+    var vazio = S.seed === 'vazio';
+    // Conta nova: só o nome é conhecido; o resto fica "Não informado" até a pessoa preencher
+    var cn = S.carteiraNova || {};
+    var p = vazio
+      ? { nome: nomeConta(), idade: '', nascimento: '', peso: '—', altura: '—', sangue: cn.sang || '—', email: 'Não informado', telefone: 'Não informado', endereco: 'Não informado', contato: null }
+      : D.paciente;
+    var nCarteira = vazio
+      ? ['al', 'med', 'sang', 'cont'].filter(function (k) { return cn[k]; }).length
+      : D.carteira.filter(function (d) { return S.carteira.on[d.k]; }).length;
+    var naoInf = '<span style="font-size: 14px; color: #52636B; font-style: italic">Não informado</span>';
     var ativo = S.vinculo === 'ativo';
     var linha = function (k, v) { return '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: #52636B">' + k + '</span>' + v + '</div>'; };
     var alergia = function (t) { return '<span style="font-size: 14px; background: #FDECEA; color: #BE3329; border: 1px solid #F3C5C0; border-radius: 999px; padding: 6px 12px; font-weight: 500">' + t + '</span>'; };
@@ -1445,12 +1510,12 @@
     '</div>' +
     '<div style="display: flex; gap: 18px; align-items: center">' +
       '<span style="position: relative; flex-shrink: 0">' +
-        '<span style="width: 84px; height: 84px; border-radius: 999px; background: #F6F7F4; color: #0E4D5A; display: flex; align-items: center; justify-content: center; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 34px" aria-hidden="true">ME</span>' +
+        '<span style="width: 84px; height: 84px; border-radius: 999px; background: #F6F7F4; color: #0E4D5A; display: flex; align-items: center; justify-content: center; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 34px" aria-hidden="true">' + esc(iniciaisConta()) + '</span>' +
         '<button type="button" data-act="trocarFoto" aria-label="Trocar foto" style="position: absolute; right: -4px; bottom: -4px; width: 36px; height: 36px; border-radius: 999px; border: 2px solid #0E4D5A; background: #F26A4B; display: flex; align-items: center; justify-content: center">' + ICO.camera(16) + '</button>' +
       '</span>' +
       '<span style="display: flex; flex-direction: column; gap: 4px">' +
-        '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 30px; line-height: 1.05">' + p.nome + '</h1>' +
-        '<span style="font-size: 14px; color: #C9D8DA">' + p.idade + ' · nasc. ' + p.nascimento + '</span>' +
+        '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 30px; line-height: 1.05">' + esc(p.nome) + '</h1>' +
+        '<span style="font-size: 14px; color: #C9D8DA">' + (vazio ? 'Complete seu perfil quando quiser' : p.idade + ' · nasc. ' + p.nascimento) + '</span>' +
       '</span>' +
     '</div>' +
     '<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,0.22); padding-top: 14px">' +
@@ -1460,26 +1525,37 @@
     '</div>' +
   '</div>' +
 
-  '<div style="padding: 24px 24px 0; display: flex; flex-direction: column">' +
-    '<div class="sec" style="padding: 12px 0 4px; display: flex; justify-content: space-between"><span class="lbl">01 · SAÚDE</span><a href="#editar" data-toast="Em breve" style="font-size: 13px; font-weight: 600; text-decoration: none">Editar<span class="sr-only"> dados de saúde</span></a></div>' +
-    '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: #52636B">Condições e patologias</span><span style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 14px; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 999px; padding: 6px 12px">Hipotireoidismo <span style="display: inline-block; width: 6px; height: 6px; border-radius: 999px; background: #F26A4B; margin-left: 4px; vertical-align: middle" aria-hidden="true"></span><span class="sr-only">(tratamento atual)</span></span></span></div>' +
-    '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: #52636B">Alergias</span><span style="display: flex; flex-wrap: wrap; gap: 6px">' + alergia('Dipirona') + alergia('Camarão') + '</span></div>' +
-    '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #52636B">Medicamentos de uso contínuo</span><span style="font-size: 15px; font-weight: 500">Levotiroxina 75 mcg · 1x ao dia</span><span style="font-size: 12px; color: #52636B">Da receita de 18/12 · Dra. Helena Prado</span></div>' +
-    '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><span style="font-size: 12px; color: #52636B">Cirurgias</span><span style="font-size: 14px; color: #52636B; font-style: italic">Não informado</span></div>' +
-  '</div>' +
+  (vazio
+    ? '<div style="padding: 24px 24px 0; display: flex; flex-direction: column">' +
+        '<div class="sec" style="padding: 12px 0 4px"><span class="lbl">01 · SAÚDE</span></div>' +
+        cada([['Condições e patologias', ''], ['Alergias', cn.al], ['Medicamentos de uso contínuo', cn.med], ['Cirurgias', '']], function (l) {
+          return '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><span style="font-size: 12px; color: #52636B">' + l[0] + '</span>' + (l[1] ? '<span style="font-size: 14px; font-weight: 500; text-align: right">' + esc(l[1]) + '</span>' : naoInf) + '</div>';
+        }) +
+      '</div>'
+    : '<div style="padding: 24px 24px 0; display: flex; flex-direction: column">' +
+        '<div class="sec" style="padding: 12px 0 4px; display: flex; justify-content: space-between"><span class="lbl">01 · SAÚDE</span><a href="#editar" data-toast="Em breve" style="font-size: 13px; font-weight: 600; text-decoration: none">Editar<span class="sr-only"> dados de saúde</span></a></div>' +
+        '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: #52636B">Condições e patologias</span><span style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 14px; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 999px; padding: 6px 12px">Hipotireoidismo <span style="display: inline-block; width: 6px; height: 6px; border-radius: 999px; background: #F26A4B; margin-left: 4px; vertical-align: middle" aria-hidden="true"></span><span class="sr-only">(tratamento atual)</span></span></span></div>' +
+        '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: #52636B">Alergias</span><span style="display: flex; flex-wrap: wrap; gap: 6px">' + alergia('Dipirona') + alergia('Camarão') + '</span></div>' +
+        '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #52636B">Medicamentos de uso contínuo</span><span style="font-size: 15px; font-weight: 500">Levotiroxina 75 mcg · 1x ao dia</span><span style="font-size: 12px; color: #52636B">Da receita de 18/12 · Dra. Helena Prado</span></div>' +
+        '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><span style="font-size: 12px; color: #52636B">Cirurgias</span><span style="font-size: 14px; color: #52636B; font-style: italic">Não informado</span></div>' +
+      '</div>') +
 
   '<div style="padding: 24px 24px 0; display: flex; flex-direction: column">' +
     '<div class="sec" style="padding: 12px 0 4px"><span class="lbl">02 · CADASTRO</span></div>' +
-    linha('E-mail', '<span style="font-weight: 500; text-align: right">' + p.email + '</span>') +
-    linha('Telefone', '<span style="font-weight: 500; text-align: right">' + p.telefone + '</span>') +
-    linha('Endereço', '<span style="font-weight: 500; text-align: right">' + p.endereco + '</span>') +
-    linha('Contato de emergência', '<span style="display: flex; flex-direction: column; gap: 2px; text-align: right"><span style="font-weight: 500">' + p.contato.nome + ' · ' + p.contato.relacao + '</span><span style="font-weight: 500">' + p.contato.telefone + '</span></span>') +
+    (vazio
+      ? linha('E-mail', naoInf) + linha('Telefone', naoInf) + linha('Endereço', naoInf) + linha('Contato de emergência', cn.cont ? '<span style="font-weight: 500; text-align: right">' + esc(cn.cont) + '</span>' : naoInf)
+      : linha('E-mail', '<span style="font-weight: 500; text-align: right">' + p.email + '</span>') +
+        linha('Telefone', '<span style="font-weight: 500; text-align: right">' + p.telefone + '</span>') +
+        linha('Endereço', '<span style="font-weight: 500; text-align: right">' + p.endereco + '</span>') +
+        linha('Contato de emergência', '<span style="display: flex; flex-direction: column; gap: 2px; text-align: right"><span style="font-weight: 500">' + p.contato.nome + ' · ' + p.contato.relacao + '</span><span style="font-weight: 500">' + p.contato.telefone + '</span></span>')) +
   '</div>' +
 
   '<div style="padding: 24px 24px 24px; display: flex; flex-direction: column; gap: 10px">' +
     '<div class="sec"><span class="lbl">03 · PRIVACIDADE E ACESSOS</span></div>' +
     '<a href="#/emergencia" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A"><span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 600; font-size: 15px">Carteira de emergência</span>' +
-      (S.carteira.ativa
+      (vazio && !S.carteiraNova
+        ? '<span style="font-size: 13px; color: #8F5C00">Ainda não montada</span>'
+        : S.carteira.ativa
         ? '<span style="font-size: 13px; color: #1E7A4C">Ativa · ' + nCarteira + (nCarteira === 1 ? ' informação' : ' informações') + '</span>'
         : '<span style="font-size: 13px; color: #52636B">Desativada</span>') +
     '</span><span style="font-size: 20px" aria-hidden="true">›</span></a>' +
@@ -1494,16 +1570,13 @@
   ACOES.trocarFoto = function () { toast('Em breve'); };
 
   /* ------------------- 15 · Carteira de emergência + SOS ----------------- */
-  TELAS.carteira = function () {
-    var u = ui('/emergencia', { sos: 'idle' });
-    var cart = S.carteira;
-    var vis = D.carteira.filter(function (d) { return cart.on[d.k]; });
-
+  /** Botão SOS e seus estados (confirmação, alerta ativo). ct = contato de emergência */
+  function sosBloco(u, ct) {
     var sos;
     if (u.sos === 'confirm') {
       sos = '<div class="revela" role="alertdialog" aria-labelledby="sos-titulo" aria-describedby="sos-desc" style="background: #FDECEA; border: 1px solid #BE3329; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px">' +
         '<span id="sos-titulo" style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 24px; line-height: 1.1">Chamar ajuda agora?</span>' +
-        '<span id="sos-desc" style="font-size: 14px; line-height: 1.5">Vamos ligar para o SAMU 192 e compartilhar sua localização em tempo real com João Exemplo.</span>' +
+        '<span id="sos-desc" style="font-size: 14px; line-height: 1.5">Vamos ligar para o SAMU 192 e compartilhar sua localização em tempo real com ' + esc(ct.nome) + '.</span>' +
                 '<div style="display: flex; gap: 8px">' +
           '<button type="button" data-act="sos" data-arg="ativo" style="flex: 1; border: none; background: #BE3329; color: #FFFFFF; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 600">Sim, chamar</button>' +
           '<button type="button" data-act="sos" data-arg="idle" style="flex: 1; border: 1px solid #7D8E92; background: #FFFFFF; color: #13232A; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 500">Cancelar</button>' +
@@ -1515,7 +1588,7 @@
         '<span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 26px; line-height: 1.05">Ajuda a caminho.</span>' +
         '<div style="display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.3)">' +
           '<div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.2)"><span style="font-weight: 600; font-size: 15px">Ligando para o SAMU 192</span><span style="font-size: 13px; color: #FDECEA">Seus dados do cartão ficam abertos na tela</span></div>' +
-          '<div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.2)"><span style="font-weight: 600; font-size: 15px">Localização em tempo real com João</span><span style="font-size: 13px; color: #FDECEA">João Exemplo · (11) 90000-0000 · por SMS e no app</span></div>' +
+          '<div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.2)"><span style="font-weight: 600; font-size: 15px">Localização em tempo real com ' + esc(ct.curto) + '</span><span style="font-size: 13px; color: #FDECEA">' + esc(ct.nome) + (ct.tel ? ' · ' + esc(ct.tel) : '') + ' · por SMS e no app</span></div>' +
         '</div>' +
         '<button type="button" data-act="sos" data-arg="idle" style="border: none; background: #FFFFFF; color: #BE3329; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 600">Estou bem, encerrar alerta</button>' +
         '<span style="font-size: 13px; line-height: 1.45; color: #FDECEA">Se a ligação não completar, ligue 192 de qualquer telefone.</span>' +
@@ -1523,9 +1596,20 @@
     } else {
       sos = '<button type="button" data-act="sos" data-arg="confirm" style="display: flex; align-items: center; gap: 14px; width: 100%; border: none; background: #BE3329; color: #FFFFFF; border-radius: 20px; padding: 18px; font-family: inherit; text-align: left">' +
         '<span style="flex-shrink: 0; width: 56px; height: 56px; border-radius: 999px; background: #FFFFFF; color: #BE3329; display: flex; align-items: center; justify-content: center; font-family: var(--f-ui); font-weight: 500; font-size: 15px; letter-spacing: 0.06em" aria-hidden="true">SOS</span>' +
-        '<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600; font-size: 18px">Pedir ajuda agora</span><span style="font-size: 13px; line-height: 1.4; color: #FDECEA">Chama uma ambulância e envia sua localização em tempo real ao João</span></span>' +
+        '<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600; font-size: 18px">Pedir ajuda agora</span><span style="font-size: 13px; line-height: 1.4; color: #FDECEA">Chama uma ambulância e envia sua localização em tempo real ' + esc(ct.ao) + '</span></span>' +
       '</button>';
     }
+
+    return sos;
+  }
+
+  TELAS.carteira = function () {
+    if (S.seed === 'vazio') return carteiraNova();
+    var u = ui('/emergencia', { sos: 'idle' });
+    var cart = S.carteira;
+    var vis = D.carteira.filter(function (d) { return cart.on[d.k]; });
+
+    var sos = sosBloco(u, { nome: 'João Exemplo', curto: 'João', ao: 'ao João', tel: '(11) 90000-0000' });
 
     return '' +
 '<div class="screen">' +
@@ -1592,6 +1676,127 @@
     toast(S.carteira.ativa ? 'Carteira ativada' : 'Carteira desativada');
   };
 
+
+  /* ------------------------ 17 · Primeiros passos (R1.9) ------------------ */
+  var PASSOS = [
+    { k: 'carteira', titulo: 'Monte sua carteira de emergência', texto: 'Alergias, remédios de uso contínuo e um contato. É o que importa se você não puder falar.', acao: 'Montar carteira', href: '#/emergencia', act: '', ver: '#/emergencia' },
+    { k: 'documento', titulo: 'Adicione o primeiro documento', texto: 'Uma foto da última receita ou pedido de exame. A gente sugere os dados, você confere.', acao: 'Adicionar documento', href: '#/consulta/nova', act: 'novaConsulta', arg: 'foto', ver: '#/consulta' },
+    { k: 'checkup', titulo: 'Pré-agende um check-up', texto: 'Escolha uma data para a próxima consulta de rotina. O Open Health te lembra.', acao: 'Pré-agendar', href: '#/consulta/nova', act: 'preCheckup', ver: '#/painel' }
+  ];
+  function barraProgresso(n, escuro) {
+    return '<div style="display: flex; flex-direction: column; gap: 8px">' +
+      '<div role="progressbar" aria-label="Primeiros passos" aria-valuemin="0" aria-valuemax="3" aria-valuenow="' + n + '" aria-valuetext="' + n + ' de 3 concluídos" style="height: 8px; border-radius: 999px; background: ' + (escuro ? 'rgba(255,255,255,0.18)' : '#E3EAE9') + '; overflow: hidden"><span style="display: block; height: 100%; width: ' + Math.round(n / 3 * 100) + '%; background: ' + (n === 3 ? '#1E7A4C' : '#F26A4B') + '; border-radius: 999px; transition: width 300ms ease"></span></div>' +
+    '</div>';
+  }
+  /** Card resumido no painel vazio, enquanto os passos não terminam */
+  function cardPassos() {
+    var n = passosFeitos();
+    var prox = PASSOS.filter(function (p) { return !S.passos[p.k]; })[0];
+    return '<a href="#/primeiros-passos" style="display: flex; flex-direction: column; gap: 12px; background: #0E4D5A; color: #FFFFFF; border-radius: 20px; padding: 18px; text-decoration: none; margin-bottom: 14px">' +
+      '<span style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 22px; line-height: 1.1">3 passos para começar</span><span style="font-size: 13px; font-weight: 600; color: #C9D8DA; white-space: nowrap">' + n + ' de 3</span></span>' +
+      barraProgresso(n, true) +
+      '<span style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px"><span style="color: #C9D8DA">Próximo: ' + prox.titulo.toLowerCase().replace(/^\S+/, function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }) + '</span><span aria-hidden="true" style="font-size: 20px; line-height: 1">›</span></span>' +
+    '</a>';
+  }
+  TELAS.primeirosPassos = function () {
+    var n = passosFeitos();
+    var pronto = n === 3;
+    return '' +
+'<div class="screen">' +
+  '<div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 18px">' +
+    topoPainel(true) +
+    '<div style="display: flex; flex-direction: column; gap: 6px">' +
+      '<span class="lbl">PRIMEIROS PASSOS</span>' +
+      '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 34px; line-height: 1.05">Boas-vindas, ' + esc(primeiroNome()) + '.</h1>' +
+      '<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #52636B">3 passos para começar o seu caderno de saúde.</p>' +
+    '</div>' +
+    '<div style="display: flex; flex-direction: column; gap: 8px">' +
+      '<span aria-live="polite" style="display: flex; justify-content: space-between; font-size: 14px"><b>' + n + ' de 3 concluídos</b><span style="color: #52636B">' + (pronto ? 'Tudo pronto' : 'Leva uns 3 minutos') + '</span></span>' +
+      barraProgresso(n) +
+    '</div>' +
+  '</div>' +
+  '<ol style="list-style: none; margin: 0; padding: 22px 24px 0; display: flex; flex-direction: column; gap: 12px">' +
+    cada(PASSOS, function (p, i) {
+      var feito = !!S.passos[p.k];
+      return '<li style="background: #FFFFFF; border: 1px solid ' + (feito ? '#D7DFDE' : '#13232A') + '; border-radius: 18px; padding: 16px; display: flex; gap: 14px; align-items: flex-start">' +
+        '<span aria-hidden="true" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; ' + (feito ? 'background: #E3F0E9; color: #1E7A4C' : 'border: 2px solid #0E4D5A; color: #13232A') + '">' + (feito ? '✓' : (i + 1)) + '</span>' +
+        '<span style="flex-grow: 1; display: flex; flex-direction: column; gap: 6px">' +
+          '<span style="font-weight: 600; font-size: 16px' + (feito ? '; color: #52636B' : '') + '">' + p.titulo + (feito ? '<span class="sr-only"> (concluído)</span>' : '') + '</span>' +
+          (feito
+            ? '<span style="font-size: 13px; color: #1E7A4C; font-weight: 500">Concluído · <a href="' + p.ver + '" style="color: #0E4D5A">ver</a></span>'
+            : '<span style="font-size: 14px; line-height: 1.45; color: #52636B">' + p.texto + '</span>' +
+              '<a href="' + p.href + '"' + (p.act ? ' data-act="' + p.act + '" data-arg="' + (p.arg || '') + '"' : '') + ' class="btn-primario" style="font-size: 15px; padding: 12px; margin-top: 4px">' + p.acao + '</a>') +
+        '</span>' +
+      '</li>';
+    }) +
+  '</ol>' +
+  (pronto
+    ? '<div class="revela" role="status" style="margin: 18px 24px 0; background: #E3F0E9; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px">' +
+        '<span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 24px; line-height: 1.1; color: #13232A">Tudo pronto, ' + esc(primeiroNome()) + '.</span>' +
+        '<span style="font-size: 14px; line-height: 1.5">Seu caderno de saúde começou. A cada consulta, é só tirar uma foto da receita.</span>' +
+        '<a href="#/painel" class="btn-primario" style="font-size: 15px; padding: 13px">Ir para o painel</a>' +
+      '</div>'
+    : '<div style="padding: 16px 24px 0; text-align: center"><a href="#/painel" style="font-size: 14px; font-weight: 500; text-decoration: none">Fazer depois</a></div>') +
+  '<div style="margin-top: auto; padding: 20px 24px 24px; font-size: 12px; line-height: 1.55; color: #52636B">Seus dados são seus: nada é compartilhado sem a sua escolha. O Open Health não substitui orientação profissional. Em emergência, ligue 192.</div>' +
+  tabbar('/painel') +
+'</div>';
+  };
+
+  /** Carteira de quem começou do zero: monta em vez de mostrar dados prontos */
+  function carteiraNova() {
+    var u = ui('/emergencia', { sos: 'idle' });
+    var c = S.carteiraNova;
+    var editando = !c || u.editar;
+    var campo = 'font-family: inherit; font-size: 16px; padding: 12px; border: 1px solid #7D8E92; border-radius: 12px; background: #FFFFFF; color: #13232A';
+    var rot = 'display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500';
+    var v = c || { al: '', med: '', sang: '', cont: '' };
+    var ni = function (x) { return x ? esc(x) : '<span style="font-style: italic; font-weight: 400; color: #C9D8DA">Não informado</span>'; };
+    var contatoNome = (c && c.cont) ? c.cont.split(/[·,(]/)[0].trim() : '';
+    var corpo;
+    if (editando) {
+      corpo = '<form aria-label="Montar carteira de emergência" style="padding: 20px 24px 0; display: flex; flex-direction: column; gap: 14px">' +
+        '<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #52636B">Preencha o que souber. O que ficar em branco aparece como "Não informado", nunca como "não tenho".</p>' +
+        '<label style="' + rot + '">Alergias<input type="text" data-cart="al" value="' + esc(v.al) + '" placeholder="Ex.: dipirona, camarão" style="' + campo + '"></label>' +
+        '<label style="' + rot + '">Medicamentos de uso contínuo<input type="text" data-cart="med" value="' + esc(v.med) + '" placeholder="Nome e dose" style="' + campo + '"></label>' +
+        '<label style="' + rot + '">Tipo sanguíneo<select data-cart="sang" style="' + campo + '">' + cada(['', 'A+', 'A−', 'B+', 'B−', 'AB+', 'AB−', 'O+', 'O−'], function (t) { return '<option value="' + t + '"' + (v.sang === t ? ' selected' : '') + '>' + (t || 'Não sei') + '</option>'; }) + '</select></label>' +
+        '<label style="' + rot + '">Contato de emergência<input type="text" data-cart="cont" value="' + esc(v.cont) + '" placeholder="Nome e telefone" style="' + campo + '"></label>' +
+        '<button type="button" class="btn-primario" data-act="salvarCarteira">Salvar carteira</button>' +
+      '</form>';
+    } else {
+      corpo = '<div style="padding: 18px 24px 0; display: flex; flex-direction: column">' + sosBloco(u, { nome: contatoNome || 'seu contato de emergência', curto: contatoNome || 'seu contato', ao: contatoNome ? 'a ' + contatoNome : 'ao seu contato', tel: '' }) + '</div>' +
+        '<div style="padding: 20px 24px 0">' +
+          '<div style="background: #0E4D5A; color: #FFFFFF; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px" aria-label="Prévia do cartão de emergência">' +
+            '<span style="display: flex; align-items: center; gap: 8px">' + logo({ tema: 'escuro', simbolo: 22 }) + '<span style="font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em">EMERGÊNCIA</span></span>' +
+            '<span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 26px; line-height: 1.05">' + esc(nomeConta()) + '</span>' +
+            '<div style="display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.22)">' +
+              cada([['Alergias', v.al], ['Medicamento contínuo', v.med], ['Tipo sanguíneo', v.sang], ['Contato de emergência', v.cont]], function (l) {
+                return '<div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 13px"><span style="color: #C9D8DA">' + l[0] + '</span><span style="font-weight: 600; text-align: right">' + ni(l[1]) + '</span></div>';
+              }) +
+            '</div>' +
+          '</div>' +
+          '<button type="button" class="btn-contorno" data-act="editarCarteira" style="margin-top: 14px">Editar carteira</button>' +
+        '</div>';
+    }
+    return '' +
+'<div class="screen">' +
+  topoVoltar(S.conta && passosFeitos() < 3 ? '#/primeiros-passos' : '#/painel') +
+  '<div style="padding: 4px 24px 0; display: flex; flex-direction: column; gap: 6px">' +
+    '<span class="lbl">CARTEIRA DE EMERGÊNCIA</span>' +
+    '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 32px; line-height: 1.05">' + (editando ? 'Monte o essencial, para quando você não puder falar.' : 'O essencial, para quando você não puder falar.') + '</h1>' +
+  '</div>' +
+  corpo +
+  '<div style="margin-top: auto; padding: 20px 24px 24px; font-size: 12px; color: #BE3329; font-weight: 600">Em emergência, ligue 192.</div>' +
+'</div>';
+  }
+  ACOES.salvarCarteira = function () {
+    var val = {};
+    ['al', 'med', 'sang', 'cont'].forEach(function (k) { var el = viewEl.querySelector('[data-cart="' + k + '"]'); val[k] = el ? el.value.trim().slice(0, 120) : ''; });
+    ui('/emergencia').editar = false;
+    S.carteiraNova = val;
+    if (!S.passos.carteira) { concluirPasso('carteira', 'Carteira salva'); return; }
+    mudar(function () {}); toast('Carteira salva');
+  };
+  ACOES.editarCarteira = function () { mudarUI('/emergencia', function (u) { u.editar = true; }); };
 
   /* ======================== Área do profissional ======================== */
   function proShell(ativo, miolo) {
@@ -1879,6 +2084,7 @@
     '/exame':            { tela: 'exame',       titulo: 'Detalhe do exame — Open Health',              layout: 'phone', area: 'paciente' },
     '/perfil':           { tela: 'perfil',      titulo: 'Perfil do paciente — Open Health',            layout: 'phone', area: 'paciente' },
     '/crescimento':      { tela: 'crescimento', titulo: 'Curva de crescimento — Open Health',          layout: 'phone', area: 'paciente' },
+    '/primeiros-passos': { tela: 'primeirosPassos', titulo: 'Primeiros passos — Open Health',          layout: 'phone', area: 'paciente' },
     '/emergencia':       { tela: 'carteira',    titulo: 'Carteira de emergência — Open Health',        layout: 'phone', area: 'paciente' },
     '/pro':              { tela: 'proPainel',   titulo: 'Painel do profissional — Open Health',        layout: 'full',  area: 'pro' },
     '/pro/consulta':     { tela: 'proConsulta', titulo: 'Consulta do profissional — Open Health',      layout: 'full',  area: 'pro' },

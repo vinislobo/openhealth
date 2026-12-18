@@ -50,6 +50,7 @@ Você precisa de internet só para as fontes (Google Fonts). Sem internet, o pro
 | `#/exame` | 09 Detalhe do exame (TSH) | Funcional |
 | `#/perfil` | 10 Perfil do paciente | Navegável |
 | `#/crescimento` | 16 Curva de crescimento do Theo (dependente) | Funcional |
+| `#/primeiros-passos` | 17 Primeiros passos (conta nova) | Funcional |
 | `#/emergencia` | 15 Carteira de emergência + SOS | Funcional (SOS sem acionamento real) |
 | `#/pro` | 11 Painel do profissional | Navegável |
 | `#/pro/consulta` | 12 Consulta (profissional) | Funcional |
@@ -65,7 +66,7 @@ Fica fixa e discreta: acima do celular nas telas do paciente e no canto inferior
 - atalhos para **Paciente**, **Profissional** e **Site**;
 - o botão **Reiniciar**, com dois pontos de partida:
   - **Histórico preenchido:** Marina com tratamento, consultas e exames;
-  - **Primeiro uso (vazio):** o painel e o histórico mostram o estado vazio e o restante continua navegável.
+  - **Primeiro uso (vazio):** o painel mostra os primeiros passos e o estado vazio; a carteira começa para ser montada.
 
 ## Estado compartilhado (o que conecta a jornada)
 
@@ -78,6 +79,7 @@ O estado fica no `localStorage` do navegador, na chave `openhealth-estado`. Se o
 5. **Carteira:** o que você liga ou desliga e a opção de ativar ou desativar ficam salvos, e o perfil mostra o resumo. O SOS percorre o fluxo completo (confirmação, alerta ativo, encerrar), sem acionar nada de verdade.
 6. **Perfil exibido (dependente):** o seletor no topo do painel troca entre a Marina e o filho dela, **Theo** (2 anos). O painel do Theo mostra a puericultura mensal com a Dra. Paula Nogueira (pediatra), a próxima consulta, a caderneta de vacinas e a **curva de crescimento** (`#/crescimento`): peso e comprimento mês a mês sobre as curvas da OMS (P3 a P97), com percentil aproximado em cada ponto e os eventos de 10–11 meses (bronquiolite) e 15 meses (recuperação). Os meses 17 a 23 da curva de comprimento da OMS são interpolados entre 16 e 24 meses.
 7. **Saúde mental privada por padrão:** as sessões de Psicologia da Marina (Dra. Renata Alves) aparecem no histórico com cadeado e selo "Privado". Elas nunca aparecem para a profissional nem na carteira. No compartilhamento (detalhe da consulta), a linha "Saúde mental · privado por padrão" começa desligada; se a Marina ligar e liberar o acesso, a Dra. Helena passa a ver as datas da psicologia (sem conteúdo). Revogar desliga de novo. No acompanhante, mensagens que indiquem crise mostram o CVV 188 e o 192 e não entram na lista da consulta.
+8. **Cadastro e primeiros passos:** "Criar minha conta" (na landing ou em `#/entrar`) usa o nome digitado, começa uma conta vazia e abre `#/primeiros-passos` com 3 passos: montar a carteira de emergência, adicionar o primeiro documento e pré-agendar um check-up (nova consulta em modo manual). Cada passo concluído avança a barra (0/3 → 3/3) e, no fim, aparece a mensagem de tudo pronto. Enquanto faltar passo, o painel vazio mostra o card de primeiros passos. "Explorar com a conta da Marina" volta ao histórico preenchido.
 
 ## Roteiro sugerido para a apresentação (cerca de 5 minutos)
 
