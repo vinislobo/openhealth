@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Open Health — dados fictícios da demo
-   Caso: Marina Exemplo (paciente) e Dra. Helena Prado (endocrinologista).
-   Nenhum dado é real. Nada aqui é enviado para fora do navegador.
+   Open Health — dados do caso de apresentação
+   Caso: Marina (paciente) e Dra. Helena Prado (endocrinologista).
+   Nada aqui é enviado para fora do navegador.
    ========================================================================== */
 window.OH_DATA = {
   hoje: { curto: 'QUINTA, 18 DE DEZEMBRO' },
@@ -26,12 +26,12 @@ window.OH_DATA = {
     primeiroNome: 'Dra. Helena',
     iniciais: 'HP',
     especialidade: 'Endocrinologia',
-    registro: 'CRM 000000-SP (fictício)',
+    registro: 'CRM 000000-SP',
     clinica: 'Clínica Aurora',
     endereco: 'Rua das Acácias, 120 · São Paulo'
   },
 
-  /* Token e QR do vínculo (simulados) */
+  /* Token e QR do vínculo (fixos) */
   token: 'OH-7K2-94Q',
   qrConsulta: '1110101110110110101001011111010000101101110110011010011010111011',
   qrCarteira: '111011101001100110011101100101110111',
@@ -74,12 +74,12 @@ window.OH_DATA = {
     { mes: 'NOV', longo: 'NOVEMBRO/2026', v: '2,8', x: 316, y: 150, arq: '2026-11' }
   ],
 
-  /* Revisão da leitura simulada da receita */
+  /* Revisão: o que a leitura da receita sugere */
   camposLidos: [
     { label: 'Especialidade', valor: 'Endocrinologia' },
     { label: 'Tipo de profissional', valor: 'Médica' },
     { label: 'Profissional', valor: 'Dra. Helena Prado' },
-    { label: 'Registro', valor: 'CRM 000000-SP (fictício)' },
+    { label: 'Registro', valor: 'CRM 000000-SP' },
     { label: 'Clínica', valor: 'Clínica Aurora' },
     { label: 'Endereço', valor: 'Rua das Acácias, 120 · São Paulo' }
   ],
@@ -90,7 +90,7 @@ window.OH_DATA = {
     { k: 'med', tipo: 'MEDICAÇÃO', nome: 'Levotiroxina 75 mcg · manter', destino: 'Atualiza seu tratamento atual' }
   ],
 
-  /* Acompanhante: perguntas roteirizadas */
+  /* Acompanhante: perguntas sugeridas */
   perguntas: [
     { base: 'POR CAUSA DO PARECER', texto: 'O ganho de peso, a queda de cabelo e a fadiga podem ter a ver com a tireoide, ou vale investigar outra coisa?' },
     { base: 'POR CAUSA DOS SEUS 4 RESULTADOS', texto: 'Meu TSH caiu de 6,8 para 2,8. Em que faixa a senhora quer que ele fique para mim?' },
@@ -99,7 +99,7 @@ window.OH_DATA = {
   ],
   perguntaDose: 'Com o cansaço que ainda sinto, faz sentido ajustar a dose?',
 
-  /* Anotação de exemplo que a médica escreve na demo */
+  /* Anotação que a médica escreve no roteiro */
   anotacaoPadrao: 'Manter a dose atual. Repetir TSH e T4 livre em 8 semanas. Agendar a nutrição antes do próximo retorno.',
 
   /* Carteira de emergência */
@@ -114,11 +114,11 @@ window.OH_DATA = {
 
   /* Profissional: agenda do dia */
   agendaHoje: [
-    { hora: '08h30', nome: 'Paulo Fictício', motivo: 'Primeira consulta', tipo: 'PARTICULAR' },
-    { hora: '10h00', nome: 'Ana Modelo', motivo: 'Retorno · resultados', tipo: 'CONVÊNIO' },
-    { hora: '14h00', nome: 'Teleconsulta · Carlos Exemplo', motivo: 'Acompanhamento', tipo: 'REMOTO' },
+    { hora: '08h30', nome: 'Paulo Siqueira', motivo: 'Primeira consulta', tipo: 'PARTICULAR' },
+    { hora: '10h00', nome: 'Ana Ribeiro', motivo: 'Retorno · resultados', tipo: 'CONVÊNIO' },
+    { hora: '14h00', nome: 'Teleconsulta · Carlos Mendes', motivo: 'Acompanhamento', tipo: 'REMOTO' },
     { hora: '16h00', nome: 'Marina Exemplo', motivo: 'Retorno · hipotireoidismo', tipo: 'CONVÊNIO', marina: true },
-    { hora: '17h30', nome: 'Júlia Teste', motivo: 'Primeira consulta', tipo: 'PARTICULAR' }
+    { hora: '17h30', nome: 'Júlia Campos', motivo: 'Primeira consulta', tipo: 'PARTICULAR' }
   ],
   proximosDias: [
     { dia: 'SEX 19', n: '4', sub: 'consultas · 1 remota' },
@@ -127,19 +127,19 @@ window.OH_DATA = {
   ],
   examesAndamento: [
     { nome: 'Marina Exemplo', exame: 'TSH e T4 livre', status: 'Aguardando coleta · pedido 18/12', cor: '#8F5C00', marina: true },
-    { nome: 'Ana Modelo', exame: 'Hemograma completo', status: 'Resultado novo · revisar', cor: '#BE3329' },
-    { nome: 'Carlos Exemplo', exame: 'Ultrassom de tireoide', status: 'Laudo anexado · revisar', cor: '#BE3329' },
-    { nome: 'Paulo Fictício', exame: 'Glicemia em jejum', status: 'Aguardando coleta', cor: '#8F5C00' }
+    { nome: 'Ana Ribeiro', exame: 'Hemograma completo', status: 'Resultado novo · revisar', cor: '#BE3329' },
+    { nome: 'Carlos Mendes', exame: 'Ultrassom de tireoide', status: 'Laudo anexado · revisar', cor: '#BE3329' },
+    { nome: 'Paulo Siqueira', exame: 'Glicemia em jejum', status: 'Aguardando coleta', cor: '#8F5C00' }
   ],
 
-  /* Financeiro (valores fictícios) */
+  /* Financeiro */
   consultasMes: [
     { mes: 'JUL', n: 38, h: 121 }, { mes: 'AGO', n: 41, h: 131 }, { mes: 'SET', n: 44, h: 140 },
     { mes: 'OUT', n: 40, h: 128 }, { mes: 'NOV', n: 47, h: 150 }, { mes: 'DEZ', n: 52, h: 166 }
   ],
   aReceber: [
     { fonte: 'Convênio Alfa', tipo: 'Convênio', valor: 'R$ 4.120', ate: 'até 10/01' },
-    { fonte: 'Saúde Exemplo', tipo: 'Convênio', valor: 'R$ 2.880', ate: 'até 15/01' },
+    { fonte: 'Saúde Vida', tipo: 'Convênio', valor: 'R$ 2.880', ate: 'até 15/01' },
     { fonte: 'Particular · PIX', tipo: 'Particular', valor: 'R$ 1.350', ate: 'até 20/12' }
   ],
 

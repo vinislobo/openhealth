@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Open Health — estilos do protótipo
+   Open Health — estilos
    Tokens da identidade aprovada (D28 · Direção D "Fio + Caderno"),
    com a tipografia v2 (D41): Funnel Display (títulos e números de destaque)
    + Funnel Sans (interface, texto e rótulos). Sem serifa e sem mono.
    As telas usam bastante estilo inline, copiado das telas aprovadas
    (design-source/*.dc.html) para manter a fidelidade visual. Aqui ficam
    tokens, layout (moldura de celular / página larga), padrões repetidos,
-   barra de demo, toast, foco e movimento.
+   barra de apresentação, toast, foco e movimento.
    ========================================================================== */
 
 :root {
@@ -107,7 +107,7 @@ a:focus-visible, button:focus-visible {
     width: 100%; height: auto; border-radius: 0; box-shadow: none; overflow: visible;
   }
   .layout-phone #view { min-height: 100vh; min-height: 100dvh; }
-  body { padding-bottom: 64px; } /* espaço para a barra de demo recolhida */
+  body { padding-bottom: 64px; } /* espaço para a barra de apresentação recolhida */
 }
 
 /* Raiz de cada tela do paciente */
@@ -214,8 +214,6 @@ button.btn-primario:hover:not(:disabled) { background: #0B3F4A; }
   padding: 24px 20px; display: flex; flex-direction: column; gap: 14px;
 }
 
-/* Links internos que não existem na demo */
-.nota-demo { font-family: var(--f-ui); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--texto-2); }
 
 /* Página do profissional: em telas estreitas o menu vira faixa no topo */
 .pro-root { min-height: 100vh; }
@@ -227,63 +225,64 @@ button.btn-primario:hover:not(:disabled) { background: #0B3F4A; }
 }
 
 /* --------------------------------------------------------------------------
-   Barra de demo
+   Barra de apresentação: discreta e recolhível (fora das telas do produto)
    -------------------------------------------------------------------------- */
-.demo-bar {
+.apres-bar {
   position: fixed; right: 16px; bottom: 16px; z-index: 50;
   font-family: var(--f-ui); font-size: 13px; color: #FFFFFF;
 }
-.demo-bar-inner {
-  display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
-  background: var(--texto); border-radius: 999px; padding: 6px 6px 6px 14px;
-  box-shadow: 0 10px 30px -10px rgba(19, 35, 42, 0.5);
+.apres-bar-inner {
+  display: flex; align-items: center; gap: 2px;
+  background: rgba(19, 35, 42, 0.86); border-radius: 999px; padding: 4px;
+  box-shadow: 0 8px 24px -12px rgba(19, 35, 42, 0.5);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
-.demo-selo {
-  font-family: var(--f-ui); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--claro-sobre-petroleo); margin-right: 6px; white-space: nowrap;
-}
-.demo-bar a, .demo-bar button {
+.apres-bar a, .apres-bar button {
   color: #FFFFFF; background: transparent; border: none; font: inherit; text-decoration: none;
-  padding: 8px 10px; border-radius: 999px; white-space: nowrap;
+  padding: 8px 11px; border-radius: 999px; white-space: nowrap; min-height: 36px;
 }
-.demo-bar a:hover, .demo-bar button:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
-.demo-bar a[aria-current="true"] { background: rgba(255, 255, 255, 0.16); font-weight: 600; }
-.demo-bar .demo-sep { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.25); margin: 0 4px; }
-.demo-bar .demo-reset { border: 1px solid rgba(255, 255, 255, 0.35); }
-.demo-toggle { display: none; }
-.demo-colapsavel { display: contents; }
-.demo-menu {
+.apres-bar a:hover, .apres-bar button:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+.apres-bar a[aria-current="true"] { background: rgba(255, 255, 255, 0.16); font-weight: 600; }
+.apres-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px !important; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--claro-sobre-petroleo) !important;
+}
+.apres-ponto { width: 6px; height: 6px; border-radius: 999px; background: var(--coral); }
+.apres-colapsavel { display: none; align-items: center; gap: 2px; }
+.apres-bar.aberta .apres-colapsavel { display: flex; }
+.apres-sep { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.25); margin: 0 4px; }
+.apres-bar .apres-reset { border: 1px solid rgba(255, 255, 255, 0.3); }
+.apres-menu {
   position: absolute; right: 0; bottom: calc(100% + 8px); width: 280px;
   background: #FFFFFF; color: var(--texto); border: 1px solid var(--borda); border-radius: 16px;
   padding: 14px; box-shadow: 0 16px 40px -12px rgba(19, 35, 42, 0.35);
   display: flex; flex-direction: column; gap: 8px;
 }
-.demo-menu[hidden] { display: none; }
-.demo-menu p { margin: 0 0 4px; font-size: 13px; color: var(--texto-2); line-height: 1.45; }
-.demo-bar .demo-menu button {
+.apres-menu[hidden] { display: none; }
+.apres-menu p { margin: 0 0 4px; font-size: 13px; color: var(--texto-2); line-height: 1.45; }
+.apres-bar .apres-menu button {
   color: var(--texto); text-align: left; border: 1px solid var(--borda); border-radius: 12px;
   padding: 10px 12px; white-space: normal; display: flex; flex-direction: column; gap: 2px;
 }
-.demo-bar .demo-menu button:hover { background: var(--fundo); color: var(--texto); }
-.demo-menu button b { font-size: 14px; }
-.demo-menu button span { font-size: 12px; color: var(--texto-2); }
+.apres-bar .apres-menu button:hover { background: var(--fundo); color: var(--texto); }
+.apres-menu button b { font-size: 14px; }
+.apres-menu button span { font-size: 12px; color: var(--texto-2); }
 
 /* Moldura de celular no desktop: a barra fica centralizada acima do aparelho */
 @media (min-width: 700px) {
   body[data-layout="phone"] .layout-phone .stage { padding-top: 80px; padding-bottom: 32px; }
   body[data-layout="phone"] .layout-phone .device { height: min(844px, calc(100vh - 112px)); }
-  body[data-layout="phone"] .demo-bar { top: 18px; bottom: auto; right: auto; left: 50%; transform: translateX(-50%); }
-  body[data-layout="phone"] .demo-menu { top: calc(100% + 8px); bottom: auto; right: 0; }
+  body[data-layout="phone"] .apres-bar { top: 18px; bottom: auto; right: auto; left: 50%; transform: translateX(-50%); }
+  body[data-layout="phone"] .apres-menu { top: calc(100% + 8px); bottom: auto; right: 0; }
 }
 
 @media (max-width: 699px) {
-  .demo-bar { right: 10px; bottom: 10px; left: auto; }
-  .demo-toggle { display: inline-flex; }
-  .demo-bar .demo-bar-inner { padding: 4px; }
-  .demo-bar:not(.aberta) .demo-colapsavel { display: none; }
-  .demo-bar.aberta .demo-bar-inner { border-radius: 18px; padding: 8px; max-width: calc(100vw - 20px); }
-  .demo-bar .demo-sep { display: none; }
-  body[data-layout="phone"] .demo-bar { bottom: 96px; }
+  .apres-bar { right: 10px; bottom: 10px; left: auto; }
+  .apres-bar.aberta .apres-bar-inner { border-radius: 18px; flex-wrap: wrap; max-width: calc(100vw - 20px); }
+  .apres-bar.aberta .apres-colapsavel { flex-wrap: wrap; }
+  .apres-sep { display: none; }
+  body[data-layout="phone"] .apres-bar { bottom: 96px; }
 }
 
 /* --------------------------------------------------------------------------

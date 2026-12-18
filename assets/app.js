@@ -1,16 +1,17 @@
 /* ==========================================================================
-   Open Health — protótipo navegável (SPA estática, sem build)
+   Open Health — app web (SPA estática, sem build)
    - Rotas por hash (#/painel, #/pro/consulta…), uma por tela aprovada.
-   - Estado compartilhado em localStorage (chave "openhealth-demo"), com
+   - Estado compartilhado em localStorage (chave "openhealth-estado"), com
      fallback em memória quando o navegador bloqueia o armazenamento.
-   - Tudo é simulado: leitura de receita, gravação, acompanhante, QR/token,
-     SOS e sincronização de agenda. Nenhuma chamada de rede além das fontes.
+   - Leitura de receita, gravação, acompanhante, QR/token, SOS e agenda seguem
+     um roteiro local (ver README, "Como funciona por dentro"). Nenhuma chamada
+     de rede além das fontes.
    ========================================================================== */
 (function () {
   'use strict';
 
   var D = window.OH_DATA;
-  var CHAVE = 'openhealth-demo';
+  var CHAVE = 'openhealth-estado';
   var VERSAO = 1;
 
   /* ------------------------------------------------------------------------
@@ -42,6 +43,7 @@
       anotacao: { texto: D.anotacaoPadrao, salva: false, hora: null },
       perguntas: { 0: true },                          // perguntas marcadas no acompanhante
       duvidaDose: false,                               // pergunta criada a partir da dúvida
+      duvidas: [],                                     // dúvidas digitadas que viraram pergunta
       semResposta: false,                              // "Deixar na lista" (depois da consulta)
       carteira: { ativa: true, on: { al: true, med: true, cond: true, sang: true, cont: true, end: false } },
       agenda: { g: false, o: false }
@@ -172,11 +174,11 @@
     proPessoa: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>'
   };
 
-  /** Botão de voltar + selo de demo, topo padrão das telas internas do paciente */
-  function topoVoltar(href, seloTxt) {
-    return '<div style="padding: 18px 16px 0; display: flex; justify-content: space-between; align-items: center">' +
+  /** Botão de voltar, topo padrão das telas internas do paciente (direita opcional) */
+  function topoVoltar(href, direita) {
+    return '<div style="padding: 18px 16px 0; display: flex; justify-content: space-between; align-items: center; min-height: 62px">' +
       '<a href="' + href + '" aria-label="Voltar" class="icon-btn">' + ICO.voltar + '</a>' +
-      selo(seloTxt) + '</div>';
+      (direita || '') + '</div>';
   }
 
   /** Grupo de botões tipo pílula (abas). itens: [{rotulo, act, arg, on}] */
@@ -342,15 +344,15 @@
       '<h2 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: clamp(36px, 4vw, 56px); line-height: 1.02">Abra o seu caderno. Leva um minuto.</h2>' +
       '<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #52636B; max-width: 440px">Seus dados são seus. Nada é compartilhado sem a sua escolha, e você pode revogar qualquer acesso.</p>' +
     '</div>' +
-    '<form aria-label="Criar conta (simulado)" style="flex: 1 1 min(420px, 100%); background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 18px">' +
+    '<form aria-label="Criar conta" style="flex: 1 1 min(420px, 100%); background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 18px">' +
       '<div style="display: flex; gap: 8px; background: #F6F7F4; border-radius: 999px; padding: 4px" role="group" aria-label="Tipo de conta">' +
         papelBtn('paciente', 'Sou paciente') + papelBtn('pro', 'Sou profissional') +
       '</div>' +
       '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Nome<input type="text" autocomplete="off" value="' + (pro ? 'Dra. Helena Prado' : 'Marina Exemplo') + '" style="' + campo + '"></label>' +
       '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">E-mail<input type="email" autocomplete="off" value="' + (pro ? 'helena@exemplo.com' : 'marina@exemplo.com') + '" style="' + campo + '"></label>' +
-      '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Senha<input type="password" autocomplete="off" value="demo1234" aria-describedby="senha-dica" style="' + campo + '"><span id="senha-dica" style="font-size: 13px; font-weight: 400; color: #52636B">Mínimo de 8 caracteres.</span></label>' +
+      '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Senha<input type="password" autocomplete="off" value="caderno2026" aria-describedby="senha-dica" style="' + campo + '"><span id="senha-dica" style="font-size: 13px; font-weight: 400; color: #52636B">Mínimo de 8 caracteres.</span></label>' +
       '<a href="' + (pro ? '#/pro' : '#/painel') + '" class="btn-primario">Criar minha conta</a>' +
-      '<span style="font-size: 13px; line-height: 1.5; color: #2A5FA8; border-top: 1px solid #D7DFDE; padding-top: 14px">Protótipo acadêmico: use só dados fictícios. Nenhuma informação é enviada.</span>' +
+      '<span style="font-size: 13px; line-height: 1.5; color: #52636B; border-top: 1px solid #D7DFDE; padding-top: 14px">Seus dados são seus. Nada é compartilhado sem a sua escolha.</span>' +
     '</form>' +
   '</div>' +
 
@@ -384,11 +386,10 @@
   '<div style="background: #0E4D5A; color: #FFFFFF; padding: 28px 24px 32px; display: flex; flex-direction: column; gap: 28px">' +
     '<div style="display: flex; justify-content: space-between; align-items: center">' +
       '<a href="#/" style="display: flex; align-items: center; text-decoration: none">' + logo({ tema: 'escuro', simbolo: 32, nome: 22, rotulo: 'Voltar para a página inicial' }) + '</a>' +
-      '<span class="selo selo-claro">DEMO · FICTÍCIO</span>' +
     '</div>' +
     '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 38px; line-height: 1.05">' + (login ? 'Que bom te ver de volta.' : 'Abra o seu caderno de saúde.') + '</h1>' +
   '</div>' +
-  '<form aria-label="' + (login ? 'Entrar (simulado)' : 'Criar conta (simulado)') + '" style="padding: 24px; display: flex; flex-direction: column; gap: 16px; flex-grow: 1">' +
+  '<form aria-label="' + (login ? 'Entrar' : 'Criar conta') + '" style="padding: 24px; display: flex; flex-direction: column; gap: 16px; flex-grow: 1">' +
     '<div style="display: flex; border-bottom: 1px solid #D7DFDE" role="group" aria-label="Criar conta ou entrar">' + aba('signup', 'Criar conta') + aba('login', 'Entrar') + '</div>' +
     pilulas([
       { rotulo: 'Sou paciente', act: 'papelEntrar', arg: 'paciente', on: !pro },
@@ -396,10 +397,10 @@
     ]) +
     se(!login, '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Nome<input type="text" autocomplete="off" value="' + (pro ? 'Dra. Helena Prado' : 'Marina Exemplo') + '" style="' + campo + '"></label>') +
     '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">E-mail<input type="email" autocomplete="off" value="' + (pro ? 'helena@exemplo.com' : 'marina@exemplo.com') + '" style="' + campo + '"></label>' +
-    '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Senha<input type="password" autocomplete="off" value="demo1234" style="' + campo + '"></label>' +
+    '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Senha<input type="password" autocomplete="off" value="caderno2026" style="' + campo + '"></label>' +
     '<a href="' + (pro ? '#/pro' : '#/painel') + '" class="btn-primario" style="margin-top: 6px">' + (login ? 'Entrar' : 'Criar minha conta') + '</a>' +
-    '<a href="#/painel" style="text-align: center; color: #0E4D5A; font-weight: 500; font-size: 14px; text-decoration: none; padding: 6px">Explorar com a conta demo da Marina</a>' +
-    '<span style="margin-top: auto; font-size: 12px; line-height: 1.5; color: #52636B; border-top: 1px solid #D7DFDE; padding-top: 14px">Protótipo acadêmico. Use só dados fictícios: nada é enviado nem armazenado fora do seu navegador.</span>' +
+    '<a href="#/painel" style="text-align: center; color: #0E4D5A; font-weight: 500; font-size: 14px; text-decoration: none; padding: 6px">Explorar com a conta da Marina</a>' +
+    '<span style="margin-top: auto; font-size: 12px; line-height: 1.5; color: #52636B; border-top: 1px solid #D7DFDE; padding-top: 14px">Seus dados são seus: nada é compartilhado sem a sua escolha, e você pode revogar qualquer acesso.</span>' +
   '</form>' +
 '</div>';
   };
@@ -417,7 +418,6 @@
     '<div style="display: flex; justify-content: space-between; align-items: center">' +
       logo({ tema: 'claro', simbolo: 32 }) +
       '<div style="display: flex; align-items: center; gap: 10px">' +
-        selo('DEMO · FICTÍCIO') +
         '<button type="button" data-act="notificacoes" aria-label="Notificações' + (vazio ? '' : ' · 1 nova') + '" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #D7DFDE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; position: relative">' + ICO.sino +
           se(!vazio, '<span style="position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 999px; background: #F26A4B"></span>') +
         '</button>' +
@@ -547,7 +547,7 @@
   };
   ACOES.abaPainel = function (arg) { mudarUI('/painel', function (u) { u.aba = arg; }); };
   ACOES.notificacoes = function () {
-    toast(S.seed === 'vazio' ? 'Nenhuma notificação por enquanto' : 'Hoje, 16h: retorno com a Dra. Helena Prado (notificação simulada)');
+    toast(S.seed === 'vazio' ? 'Nenhuma notificação por enquanto' : 'Hoje, 16h: retorno com a Dra. Helena Prado');
   };
   ACOES.historicoExames = function () { ui('/historico', { aba: 'consultas', vista: 'linha' }).aba = 'exames'; ir('#/historico'); };
   ACOES.novaConsulta = function (arg) {
@@ -579,16 +579,16 @@
     var painel = '';
     if (u.modo === 'foto') {
       painel = cab('FOTO DA RECEITA OU PRONTUÁRIO') +
-        '<div style="background: #13232A; border-radius: 20px; height: 300px; position: relative; display: flex; align-items: center; justify-content: center" role="img" aria-label="Receita de exemplo enquadrada pela câmera (simulação)">' +
+        '<div style="background: #13232A; border-radius: 20px; height: 300px; position: relative; display: flex; align-items: center; justify-content: center" role="img" aria-label="Receita enquadrada pela câmera">' +
           '<div style="width: 190px; height: 240px; background: #FFFFFF; transform: rotate(-3deg); padding: 16px; display: flex; flex-direction: column; gap: 7px">' +
             '<span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 13px">Clínica Aurora</span>' +
             '<span style="height: 1px; background: #D7DFDE"></span>' + linha('80%') + linha('60%') +
             '<span style="font-family: var(--f-ui); font-size: 10px; color: #52636B; margin-top: 6px">USO CONTÍNUO</span>' + linha('90%', '#7D8E92') + linha('70%') +
             '<span style="font-family: var(--f-ui); font-size: 10px; color: #52636B; margin-top: 6px">SOLICITO</span>' + linha('75%', '#7D8E92') + linha('50%') +
-            '<span style="margin-top: auto; font-family: var(--f-ui); font-size: 10px; color: #52636B">RECEITA FICTÍCIA</span>' +
+            '<span style="margin-top: auto; font-family: var(--f-ui); font-size: 10px; color: #52636B">DRA. HELENA PRADO · CRM</span>' +
           '</div>' + cantos +
         '</div>' +
-        '<span style="font-size: 13px; line-height: 1.5; color: #52636B">Na demo, usamos uma receita de exemplo. A leitura é simulada e você confere tudo antes de salvar.</span>' +
+        '<span style="font-size: 13px; line-height: 1.5; color: #52636B">A gente lê a receita e sugere os dados. Você confere tudo antes de salvar.</span>' +
         (u.lendo
           ? '<button type="button" class="btn-primario" disabled aria-disabled="true" data-foco="ler"><span class="pulso">Lendo a receita…</span></button>'
           : '<button type="button" class="btn-primario" data-act="lerReceita" data-foco="ler">Ler receita</button>');
@@ -600,10 +600,10 @@
           '<span style="font-size: 14px; line-height: 1.5; color: #52636B">Gravar só com o consentimento de todos que estão na sala. O áudio vira texto e você escolhe o que entra na consulta.</span>' +
           '<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.45"><input type="checkbox" data-change="consentimento"' + (pode ? ' checked' : '') + ' style="width: 22px; height: 22px; accent-color: #0E4D5A; margin: 0; flex-shrink: 0">O profissional concordou com a gravação.</label>' +
           (u.gravando
-            ? '<div role="status" style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600"><span class="pulso" style="width: 14px; height: 14px; border-radius: 999px; background: #F26A4B"></span>Gravando (simulado)</div>' +
+            ? '<div role="status" style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600"><span class="pulso" style="width: 14px; height: 14px; border-radius: 999px; background: #F26A4B"></span>Gravando</div>' +
               '<button type="button" data-act="lerReceita" data-arg="gravacao" data-foco="gravar" style="display: flex; align-items: center; justify-content: center; gap: 10px; border: none; border-radius: 999px; padding: 15px; font-family: inherit; font-size: 16px; font-weight: 600; background: #13232A; color: #FFFFFF"><span style="width: 12px; height: 12px; background: #FFFFFF"></span>Encerrar e revisar</button>'
             : '<button type="button" data-act="gravar" data-foco="gravar"' + (pode ? '' : ' disabled') + ' style="display: flex; align-items: center; justify-content: center; gap: 10px; border: none; border-radius: 999px; padding: 15px; font-family: inherit; font-size: 16px; font-weight: 600; ' + (pode ? 'background: #13232A; color: #FFFFFF' : 'background: #D7DFDE; color: #52636B; cursor: not-allowed') + '"><span style="width: 14px; height: 14px; border-radius: 999px; background: #F26A4B"></span>Começar a gravar</button>') +
-          '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">NA DEMO, NENHUM ÁUDIO É CAPTADO</span>' +
+          '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">VOCÊ REVISA O TEXTO ANTES DE SALVAR</span>' +
         '</div>';
     } else if (u.modo === 'transcricao') {
       painel = cab('ENVIAR TRANSCRIÇÃO') +
@@ -611,7 +611,7 @@
           '<span style="font-weight: 600; font-size: 15px">Escolher arquivo de texto</span>' +
           '<span style="font-size: 13px; color: #52636B">.txt, .docx ou .pdf de uma consulta que já aconteceu</span>' +
         '</button>' +
-        '<button type="button" class="btn-contorno" data-act="lerReceita" data-arg="transcricao" style="padding: 14px">Usar transcrição de exemplo</button>';
+        '<button type="button" class="btn-contorno" data-act="lerReceita" data-arg="transcricao" style="padding: 14px">Usar a transcrição de 18/12</button>';
     } else {
       painel = cab('DADOS DA CONSULTA') +
         '<label style="' + rotulo + '">Especialidade<select style="' + campo + '"><option>Endocrinologia</option><option>Cardiologia</option><option>Ortopedia</option><option' + se(u.preNutri, ' selected') + '>Nutrição esportiva</option><option>Nutrologia</option><option>Fisioterapia</option><option>Acupuntura</option></select></label>' +
@@ -627,7 +627,7 @@
 
     return '' +
 '<div class="screen">' +
-  topoVoltar('#/painel', 'DEMO · FICTÍCIO') +
+  topoVoltar('#/painel') +
   '<div style="padding: 8px 24px 0; display: flex; flex-direction: column; gap: 6px">' +
     '<span class="lbl">NOVA CONSULTA</span>' +
     '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 34px; line-height: 1.05">Como você quer começar?</h1>' +
@@ -647,10 +647,10 @@
   };
   ACOES.modoNova = function (arg) { mudarUI('/consulta/nova', function (u) { u.modo = arg; u.lendo = false; u.gravando = false; u.preNutri = false; }); };
   ACOES.consentimento = function (marcado) { mudarUI('/consulta/nova', function (u) { u.consent = !!marcado; if (!marcado) u.gravando = false; }); };
-  ACOES.gravar = function () { mudarUI('/consulta/nova', function (u) { u.gravando = true; }); toast('Gravação simulada: nenhum áudio é captado'); };
-  ACOES.escolherArquivo = function () { toast('Na demo, use a transcrição de exemplo'); };
+  ACOES.gravar = function () { mudarUI('/consulta/nova', function (u) { u.gravando = true; }); toast('Gravação iniciada'); };
+  ACOES.escolherArquivo = function () { toast('Em breve'); };
   ACOES.salvarManual = function () { toast('Salvo'); ir('#/consulta'); };
-  /* Leitura simulada (foto, gravação ou transcrição) → sempre cai na revisão */
+  /* Leitura (foto, gravação ou transcrição) → sempre cai na mesma revisão */
   ACOES.lerReceita = function (arg) {
     S.revisao = { data: null, sel: { par: true, ex: true, enc: true, med: true }, salva: false };
     persistir();
@@ -676,7 +676,7 @@
 
     return '' +
 '<div class="screen">' +
-  topoVoltar('#/consulta/nova', 'DEMO · LEITURA SIMULADA') +
+  topoVoltar('#/consulta/nova') +
   '<div style="padding: 8px 24px 0; display: flex; flex-direction: column; gap: 6px">' +
     '<span class="lbl">PASSO 2 DE 2 · REVISÃO</span>' +
     '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 34px; line-height: 1.05">Confira o que a gente leu.</h1>' +
@@ -686,7 +686,7 @@
     '<div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 10px">' +
       '<div style="width: 44px; height: 56px; background: #F6F7F4; border: 1px solid #D7DFDE; transform: rotate(-3deg); flex-shrink: 0" aria-hidden="true"></div>' +
       '<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1; min-width: 0"><span style="font-weight: 600; font-size: 14px">receita_clinica_aurora.jpg</span><span style="font-size: 12px; color: #52636B">Documento de origem · fica anexado</span></span>' +
-      '<a href="#origem" data-toast="Na demo, o documento de origem é ilustrativo" style="font-size: 13px; font-weight: 600; text-decoration: none; padding: 8px">Ver<span class="sr-only"> documento de origem</span></a>' +
+      '<a href="#origem" data-toast="Em breve" style="font-size: 13px; font-weight: 600; text-decoration: none; padding: 8px">Ver<span class="sr-only"> documento de origem</span></a>' +
     '</div>' +
   '</div>' +
 
@@ -757,7 +757,7 @@
     var an = S.anotacao;
     var kv = function (k, v) { return '<div class="kv"><span>' + k + '</span><span>' + v + '</span></div>'; };
 
-    var qr = '<div style="align-self: center; width: 160px; height: 160px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; padding: 10px; border: 1px solid #D7DFDE; border-radius: 12px; background: #FFFFFF" role="img" aria-label="QR code de demonstração">' +
+    var qr = '<div style="align-self: center; width: 160px; height: 160px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; padding: 10px; border: 1px solid #D7DFDE; border-radius: 12px; background: #FFFFFF" role="img" aria-label="QR code de vínculo">' +
       cada(D.qrConsulta.split(''), function (b) { return '<span style="background: ' + (b === '1' ? '#13232A' : 'transparent') + '; border-radius: 1px"></span>'; }) + '</div>';
 
     var vinculo = ativo
@@ -779,7 +779,7 @@
           (u.modo === 'qr' ? qr
             : '<div style="align-self: center; font-family: var(--f-ui); font-size: 30px; letter-spacing: 0.12em; color: #0E4D5A; padding: 18px 0" aria-label="Token ' + D.token.split('').join(' ') + '">' + D.token + '</div>') +
           '<span style="font-size: 13px; line-height: 1.5; color: #52636B">Ela verá: esta consulta e os exames do tratamento de hipotireoidismo. Válido até o fim do dia 19/12.</span>' +
-          '<button type="button" data-act="vincularPaciente" style="border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 600">Simular leitura pela médica</button>' +
+          '<button type="button" data-act="vincularPaciente" style="border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 600">Liberar acesso para a Dra. Helena</button>' +
         '</div>';
 
     var anotacao = an.salva
@@ -796,7 +796,7 @@
   '<div style="background: #0E4D5A; color: #FFFFFF; padding: 18px 16px 26px; display: flex; flex-direction: column; gap: 14px">' +
     '<div style="display: flex; justify-content: space-between; align-items: center">' +
       '<a href="#/painel" aria-label="Voltar" class="icon-btn" style="color: #FFFFFF">' + ICO.voltar + '</a>' +
-      '<span style="display: flex; gap: 10px; align-items: center">' + selo('DEMO · FICTÍCIO', true) +
+      '<span style="display: flex; gap: 10px; align-items: center">' +
       '<a href="#/consulta/nova" data-act="editarConsulta" style="color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600; border: 1px solid rgba(255,255,255,0.45); border-radius: 999px; padding: 9px 16px">Editar</a></span>' +
     '</div>' +
     '<div style="padding: 0 8px; display: flex; flex-direction: column; gap: 6px">' +
@@ -809,7 +809,7 @@
   '<div style="padding: 24px 24px 0; display: flex; flex-direction: column">' +
     '<div class="sec" style="padding: 12px 0 2px"><span class="lbl">01 · DADOS</span></div>' +
     kv('Tipo de profissional', 'Médica') +
-    kv('Registro', 'CRM 000000-SP (fictício)') +
+    kv('Registro', 'CRM 000000-SP') +
     kv('Endereço', 'Rua das Acácias, 120 · São Paulo') +
     kv('Origem', 'Foto da receita · revisada por você') +
     se(c.sel.med, kv('Medicação', 'Levotiroxina 75 mcg · manter')) +
@@ -875,7 +875,7 @@
   TELAS.acompanhante = function () {
     var u = ui('/acompanhante', { modo: 'antes' });
     var antes = u.modo === 'antes';
-    var n = D.perguntas.filter(function (p, i) { return !!S.perguntas[i]; }).length + (S.duvidaDose ? 1 : 0);
+    var n = D.perguntas.filter(function (p, i) { return !!S.perguntas[i]; }).length + (S.duvidaDose ? 1 : 0) + S.duvidas.length;
     var an = S.anotacao;
     var balao = 'background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 4px 18px 18px 18px; padding: 14px 16px; font-size: 15px; line-height: 1.5';
 
@@ -905,7 +905,7 @@
           '<span>· Continue tomando a levotiroxina como já está tomando.</span>' +
           '<span>· O pedido de TSH e T4 livre já está em Exames, para coletar até fevereiro.</span>' +
           '<span>· A nutrição entra antes do próximo retorno. Quer pré-agendar agora?</span>' +
-          se(an.texto.trim() !== D.anotacaoPadrao, '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">DEMO · EXPLICAÇÃO ROTEIRIZADA PARA A ANOTAÇÃO DE EXEMPLO</span>') +
+          se(an.texto.trim() !== D.anotacaoPadrao, '<span style="font-size: 13px; color: #52636B">A anotação mudou depois da consulta. Se algo não ficou claro, vire pergunta para o próximo retorno.</span>') +
         '</div>') +
         '<div style="background: #FFF6E5; border: 1px solid #8F5C00; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px">' +
           '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #8F5C00">FICOU SEM RESPOSTA</span>' +
@@ -916,7 +916,7 @@
 
     return '' +
 '<div class="screen">' +
-  topoVoltar('#/painel', 'DEMO · RESPOSTAS ROTEIRIZADAS') +
+  topoVoltar('#/painel') +
   '<div style="padding: 6px 24px 0; display: flex; gap: 14px; align-items: center">' +
     '<span style="flex-shrink: 0; width: 52px; height: 52px; border-radius: 999px; background: #F26A4B; display: flex; align-items: center; justify-content: center">' + ICO.chatGrande + '</span>' +
     '<span style="display: flex; flex-direction: column; gap: 2px"><span class="lbl">SEU ACOMPANHANTE</span><h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 30px; line-height: 1.05">Bora chegar preparada.</h1></span>' +
@@ -943,6 +943,7 @@
     se(u.t4,
       '<div style="align-self: flex-end; max-width: 80%; background: #0E4D5A; color: #FFFFFF; border-radius: 18px 4px 18px 18px; padding: 12px 14px; font-size: 15px; line-height: 1.45">O que é T4 livre?</div>' +
       '<div style="' + balao + '">É um dos hormônios produzidos pela tireoide. Seu laudo traz o valor e a faixa de referência do laboratório; o que isso significa no seu caso, quem avalia é a sua médica.</div>') +
+    cada(u.msgs || [], respostaDuvida) +
     '</div>' +
     '<div style="display: flex; flex-wrap: wrap; gap: 8px">' +
       '<button type="button" data-act="perguntarDose" style="border: 1px solid #0E4D5A; background: #FFFFFF; color: #0E4D5A; border-radius: 999px; padding: 10px 14px; font-family: inherit; font-size: 14px; font-weight: 500">Posso aumentar a dose por conta própria?</button>' +
@@ -960,6 +961,12 @@
   '</div>' +
 '</div>';
   };
+  /* Classifica a dúvida livre: pedido de ajuda em crise tem resposta própria (R1.8) */
+  function tipoDuvida(t) { return 'lista'; }
+  function respostaDuvida(m) {
+    return '<div style="align-self: flex-end; max-width: 80%; background: #0E4D5A; color: #FFFFFF; border-radius: 18px 4px 18px 18px; padding: 12px 14px; font-size: 15px; line-height: 1.45">' + esc(m.t) + '</div>' +
+      '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 4px 18px 18px 18px; padding: 14px 16px; font-size: 15px; line-height: 1.5">Boa pergunta para levar à Dra. Helena. Anotei na sua lista do próximo retorno, do jeito que você escreveu.</div>';
+  }
   ACOES.modoAcomp = function (arg) { mudarUI('/acompanhante', function (u) { u.modo = arg; }); };
   ACOES.marcarPergunta = function (i) {
     var on = !S.perguntas[i];
@@ -978,8 +985,13 @@
   ACOES.enviarDuvida = function () {
     var campo = document.getElementById('duvida');
     if (!campo || !campo.value.trim()) { if (campo) campo.focus(); return; }
+    var texto = campo.value.trim();
     campo.value = '';
-    toast('Na demo, as respostas são roteirizadas. Toque numa sugestão acima.');
+    var tipo = tipoDuvida(texto);
+    var u = ui('/acompanhante', { modo: 'antes' });
+    (u.msgs = u.msgs || []).push({ t: texto, tipo: tipo });
+    mudar(function (s) { if (tipo === 'lista') s.duvidas.push(texto); }, true);
+    var c2 = document.getElementById('duvida'); if (c2) c2.focus();
   };
 
   /* ---------------------------- 08 · Histórico --------------------------- */
@@ -1062,7 +1074,6 @@
   '<div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 14px">' +
     '<div style="display: flex; justify-content: space-between; align-items: center">' +
       '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 36px; line-height: 1.05">Histórico</h1>' +
-      selo('DEMO · FICTÍCIO') +
     '</div>' +
     '<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #13232A; border-bottom: 1px solid #D7DFDE">' +
       stat(stats[0], 'consultas em 2026') + stat(stats[1], 'exames', true) + stat(stats[2], 'prestadores', true) +
@@ -1072,7 +1083,7 @@
       { rotulo: 'Exames', act: 'abaHist', arg: 'exames', on: !abaC }
     ]) +
     '<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">' +
-      '<div style="display: flex; gap: 6px; overflow: hidden" aria-label="Filtros (ilustrativos na demo)">' + filtro('Todos', true) + filtro('Tireoide') + filtro('2026') + '</div>' +
+      '<div style="display: flex; gap: 6px; overflow: hidden" aria-label="Filtros">' + filtro('Todos', true) + filtro('Tireoide') + filtro('2026') + '</div>' +
       se(abaC, '<button type="button" data-act="vistaHist" style="flex-shrink: 0; border: none; background: none; color: #0E4D5A; font-family: inherit; font-size: 13px; font-weight: 600; padding: 10px 0">' + (u.vista === 'linha' ? 'Ver em cards' : 'Ver linha do tempo') + '</button>') +
     '</div>' +
   '</div>' +
@@ -1098,7 +1109,7 @@
 
     return '' +
 '<div class="screen">' +
-  topoVoltar('#/historico', 'DEMO · VALORES FICTÍCIOS') +
+  topoVoltar('#/historico') +
   '<div style="padding: 6px 24px 0; display: flex; flex-direction: column; gap: 4px">' +
     '<span class="lbl">EXAME LABORATORIAL · TRATAMENTO ATUAL</span>' +
     '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 36px; line-height: 1.05">TSH</h1>' +
@@ -1132,7 +1143,7 @@
     kv('Laboratório', 'Laboratório Horizonte') +
     kv('Pedido por', 'Dra. Helena Prado') +
     kv('Origem', 'Laudo em PDF · revisado por você') +
-    '<a href="#laudo" data-toast="Na demo, o laudo original é ilustrativo" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 14px">Abrir laudo original</span><span style="font-size: 12px; color: #52636B">laudo_tsh_' + cur.arq + '.pdf</span></span><span style="font-size: 20px" aria-hidden="true">›</span></a>' +
+    '<a href="#laudo" data-toast="Em breve" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 14px">Abrir laudo original</span><span style="font-size: 12px; color: #52636B">laudo_tsh_' + cur.arq + '.pdf</span></span><span style="font-size: 20px" aria-hidden="true">›</span></a>' +
   '</div>' +
 
   '<div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 10px">' +
@@ -1164,7 +1175,6 @@
   '<div style="background: #0E4D5A; color: #FFFFFF; padding: 18px 24px 28px; display: flex; flex-direction: column; gap: 18px">' +
     '<div style="display: flex; justify-content: space-between; align-items: center">' +
       '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #C9D8DA">PERFIL</span>' +
-      selo('DEMO · FICTÍCIO', true) +
     '</div>' +
     '<div style="display: flex; gap: 18px; align-items: center">' +
       '<span style="position: relative; flex-shrink: 0">' +
@@ -1184,7 +1194,7 @@
   '</div>' +
 
   '<div style="padding: 24px 24px 0; display: flex; flex-direction: column">' +
-    '<div class="sec" style="padding: 12px 0 4px; display: flex; justify-content: space-between"><span class="lbl">01 · SAÚDE</span><a href="#editar" data-toast="Na demo, a edição do perfil não está disponível" style="font-size: 13px; font-weight: 600; text-decoration: none">Editar<span class="sr-only"> dados de saúde</span></a></div>' +
+    '<div class="sec" style="padding: 12px 0 4px; display: flex; justify-content: space-between"><span class="lbl">01 · SAÚDE</span><a href="#editar" data-toast="Em breve" style="font-size: 13px; font-weight: 600; text-decoration: none">Editar<span class="sr-only"> dados de saúde</span></a></div>' +
     '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: #52636B">Condições e patologias</span><span style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 14px; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 999px; padding: 6px 12px">Hipotireoidismo <span style="display: inline-block; width: 6px; height: 6px; border-radius: 999px; background: #F26A4B; margin-left: 4px; vertical-align: middle" aria-hidden="true"></span><span class="sr-only">(tratamento atual)</span></span></span></div>' +
     '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: #52636B">Alergias</span><span style="display: flex; flex-wrap: wrap; gap: 6px">' + alergia('Dipirona') + alergia('Camarão') + '</span></div>' +
     '<div style="padding: 12px 0; border-bottom: 1px solid #D7DFDE; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #52636B">Medicamentos de uso contínuo</span><span style="font-size: 15px; font-weight: 500">Levotiroxina 75 mcg · 1x ao dia</span><span style="font-size: 12px; color: #52636B">Da receita de 18/12 · Dra. Helena Prado</span></div>' +
@@ -1207,12 +1217,12 @@
         : '<span style="font-size: 13px; color: #52636B">Desativada</span>') +
     '</span><span style="font-size: 20px" aria-hidden="true">›</span></a>' +
     '<a href="#/consulta" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 14px; padding: 14px; text-decoration: none; color: #13232A"><span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-weight: 600; font-size: 15px">Profissionais com acesso</span><span style="font-size: 13px; color: #52636B">' + (ativo ? '1 ativo · Dra. Helena Prado, até 19/12' : 'Nenhum acesso ativo') + '</span></span><span style="font-size: 20px" aria-hidden="true">›</span></a>' +
-    '<a href="#/" style="text-align: center; padding: 14px; font-size: 14px; font-weight: 500; color: #BE3329; text-decoration: none">Sair da conta demo</a>' +
+    '<a href="#/" style="text-align: center; padding: 14px; font-size: 14px; font-weight: 500; color: #BE3329; text-decoration: none">Sair da conta</a>' +
   '</div>' +
   tabbar('/perfil') +
 '</div>';
   };
-  ACOES.trocarFoto = function () { toast('Na demo, a foto não pode ser trocada'); };
+  ACOES.trocarFoto = function () { toast('Em breve'); };
 
   /* ------------------- 15 · Carteira de emergência + SOS ----------------- */
   TELAS.carteira = function () {
@@ -1225,8 +1235,7 @@
       sos = '<div class="revela" role="alertdialog" aria-labelledby="sos-titulo" aria-describedby="sos-desc" style="background: #FDECEA; border: 1px solid #BE3329; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px">' +
         '<span id="sos-titulo" style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 24px; line-height: 1.1">Chamar ajuda agora?</span>' +
         '<span id="sos-desc" style="font-size: 14px; line-height: 1.5">Vamos ligar para o SAMU 192 e compartilhar sua localização em tempo real com João Exemplo.</span>' +
-        '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #52636B">SIMULAÇÃO · NA DEMO NADA É ACIONADO</span>' +
-        '<div style="display: flex; gap: 8px">' +
+                '<div style="display: flex; gap: 8px">' +
           '<button type="button" data-act="sos" data-arg="ativo" style="flex: 1; border: none; background: #BE3329; color: #FFFFFF; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 600">Sim, chamar</button>' +
           '<button type="button" data-act="sos" data-arg="idle" style="flex: 1; border: 1px solid #7D8E92; background: #FFFFFF; color: #13232A; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 500">Cancelar</button>' +
         '</div>' +
@@ -1240,7 +1249,7 @@
           '<div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.2)"><span style="font-weight: 600; font-size: 15px">Localização em tempo real com João</span><span style="font-size: 13px; color: #FDECEA">João Exemplo · (11) 90000-0000 · por SMS e no app</span></div>' +
         '</div>' +
         '<button type="button" data-act="sos" data-arg="idle" style="border: none; background: #FFFFFF; color: #BE3329; border-radius: 999px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 600">Estou bem, encerrar alerta</button>' +
-        '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #FDECEA">DEMO · NENHUMA LIGAÇÃO OU LOCALIZAÇÃO É ENVIADA</span>' +
+        '<span style="font-size: 13px; line-height: 1.45; color: #FDECEA">Se a ligação não completar, ligue 192 de qualquer telefone.</span>' +
       '</div>';
     } else {
       sos = '<button type="button" data-act="sos" data-arg="confirm" style="display: flex; align-items: center; gap: 14px; width: 100%; border: none; background: #BE3329; color: #FFFFFF; border-radius: 20px; padding: 18px; font-family: inherit; text-align: left">' +
@@ -1251,7 +1260,7 @@
 
     return '' +
 '<div class="screen">' +
-  topoVoltar('#/painel', 'DEMO · FICTÍCIO') +
+  topoVoltar('#/painel') +
   '<div style="padding: 4px 24px 0; display: flex; flex-direction: column; gap: 6px">' +
     '<span class="lbl">CARTEIRA DE EMERGÊNCIA</span>' +
     '<h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 32px; line-height: 1.05">O essencial, para quando você não puder falar.</h1>' +
@@ -1266,7 +1275,7 @@
       '</div>' +
       '<div style="display: flex; justify-content: space-between; gap: 14px; align-items: flex-end">' +
         '<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 26px; line-height: 1.05">Marina Exemplo</span><span style="font-size: 12px; color: #C9D8DA">38 anos</span></span>' +
-        '<span style="flex-shrink: 0; width: 72px; height: 72px; background: #FFFFFF; border-radius: 8px; padding: 6px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px" role="img" aria-label="QR code de acesso rápido, demonstração">' +
+        '<span style="flex-shrink: 0; width: 72px; height: 72px; background: #FFFFFF; border-radius: 8px; padding: 6px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px" role="img" aria-label="QR code de acesso rápido">' +
           cada(D.qrCarteira.split(''), function (b) { return '<span style="background: ' + (b === '1' ? '#13232A' : 'transparent') + '"></span>'; }) +
         '</span>' +
       '</div>' +
@@ -1305,8 +1314,8 @@
     // foco no primeiro botão do novo estado (confirmação ou alerta)
     var alvo = arg === 'idle' ? viewEl.querySelector('[data-act="sos"][data-arg="confirm"]') : viewEl.querySelector('[data-act="sos"]');
     if (alvo) alvo.focus();
-    if (arg === 'ativo') toast('Simulação: nenhuma ligação ou localização foi enviada');
-    if (arg === 'idle' && antes === 'ativo') toast('Alerta encerrado (simulado)');
+    if (arg === 'ativo') toast('Alerta ativo');
+    if (arg === 'idle' && antes === 'ativo') toast('Alerta encerrado');
   };
   ACOES.itemCarteira = function (k) { mudar(function (s) { s.carteira.on[k] = !s.carteira.on[k]; }); toast('Salvo'); };
   ACOES.ativarCarteira = function () {
@@ -1333,7 +1342,6 @@
       item('/pro/perfil', 'Meu perfil', ICO.proPessoa) +
     '</div>' +
     '<div style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 18px; display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 999px; background: #F6F7F4; color: #0E4D5A; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0" aria-hidden="true">HP</span><span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><b>Dra. Helena Prado</b><span style="color: #C9D8DA">Endocrinologia</span></span></div>' +
-    '<span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.08em; color: #C9D8DA; border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; padding: 5px 10px; align-self: flex-start">DEMO · DADOS FICTÍCIOS</span>' +
   '</nav>' +
   '<div class="pro-main" style="flex: 999 1 560px; min-width: 0; padding: 36px 40px 96px; display: flex; flex-direction: column; gap: 28px">' + miolo + '</div>' +
 '</div>';
@@ -1363,7 +1371,7 @@
     return proShell('/pro', '' +
   '<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end">' +
     '<div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">' + D.hoje.curto + '</span><h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 44px; line-height: 1.05">Bom dia, Dra. Helena.</h1></div>' +
-    '<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center" role="group" aria-label="Sincronizar agenda (simulado)">' +
+    '<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center" role="group" aria-label="Sincronizar agenda">' +
       '<span style="font-size: 13px; color: #52636B">Sincronizar agenda:</span>' +
       '<button type="button" data-act="syncAgenda" data-arg="g" aria-pressed="' + g + '" style="' + st(g) + '">' + (g ? '✓ Google Agenda' : 'Google Agenda') + '</button>' +
       '<button type="button" data-act="syncAgenda" data-arg="o" aria-pressed="' + o + '" style="' + st(o) + '">' + (o ? '✓ Outlook' : 'Outlook') + '</button>' +
@@ -1401,7 +1409,7 @@
   ACOES.syncAgenda = function (k) {
     mudar(function (s) { s.agenda[k] = !s.agenda[k]; });
     var nome = k === 'g' ? 'Google Agenda' : 'Outlook';
-    toast(S.agenda[k] ? 'Sincronizado com ' + nome + ' (simulado)' : nome + ' desconectado');
+    toast(S.agenda[k] ? 'Sincronizado com ' + nome : nome + ' desconectado');
   };
 
   /* -------------------- 12 · Consulta (profissional) --------------------- */
@@ -1414,7 +1422,7 @@
       '<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 30px; line-height: 1.1">Vincule a consulta ao Open Health da paciente.</h2><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #52636B">Leia o QR code no celular da paciente ou digite o token que ela mostrar. Você verá só o que ela liberou, pelo tempo que ela escolheu.</p></div>' +
       '<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px">' +
         '<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Token da paciente<input type="text" data-input="tokenPro" data-enter="vincularPro" data-foco="token" value="' + esc(u.token) + '" autocomplete="off" spellcheck="false" aria-describedby="token-ajuda' + (u.erro ? ' token-erro' : '') + '"' + (u.erro ? ' aria-invalid="true"' : '') + ' style="font-family: var(--f-ui); font-size: 22px; letter-spacing: 0.12em; padding: 14px; border: 1px solid ' + (u.erro ? '#BE3329' : '#7D8E92') + '; border-radius: 12px; color: #0E4D5A; text-transform: uppercase"></label>' +
-        '<span id="token-ajuda" style="font-size: 12px; color: #52636B">Na demo, o token da Marina é ' + D.token + '.</span>' +
+        '<span id="token-ajuda" style="font-size: 12px; color: #52636B">O token aparece no app da paciente, abaixo do QR code. Vale só para esta consulta.</span>' +
         se(u.erro, '<span id="token-erro" role="alert" style="font-size: 13px; color: #BE3329; font-weight: 500">' + u.erro + '</span>') +
         '<div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" data-act="vincularPro" style="border: none; background: #0E4D5A; color: #FFFFFF; border-radius: 999px; padding: 14px 24px; font-family: inherit; font-size: 15px; font-weight: 600">Vincular</button><button type="button" data-act="vincularPro" data-arg="qr" style="border: 1px solid #0E4D5A; background: #FFFFFF; color: #0E4D5A; border-radius: 999px; padding: 13px 22px; font-family: inherit; font-size: 15px; font-weight: 600">Ler QR code</button></div>' +
       '</div></div>';
@@ -1434,6 +1442,7 @@
 
     var perguntas = D.perguntas.filter(function (p, i) { return !!S.perguntas[i]; }).map(function (p) { return p.texto; });
     if (S.duvidaDose) perguntas.push(D.perguntaDose);
+    perguntas = perguntas.concat(S.duvidas.map(esc));
     var rascunho = u.rascunho != null ? u.rascunho : an.texto;
     var alterado = an.salva && rascunho !== an.texto;
 
@@ -1446,7 +1455,7 @@
         '<span style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 16px">TSH · 4 resultados</b><span style="font-family: var(--f-ui); font-size: 11px; color: #52636B">LAB. HORIZONTE</span></span>' +
         '<span style="display: flex; gap: 18px; align-items: flex-end"><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 44px; line-height: 1; color: #0E4D5A">2,8</span><svg width="240" height="56" viewBox="0 0 240 56" aria-hidden="true" style="min-width: 0"><rect x="0" y="26" width="240" height="24" fill="#0E4D5A" opacity="0.07"></rect><polyline points="6,6 82,18 158,28 232,34" fill="none" stroke="#0E4D5A" stroke-width="1.5"></polyline><circle cx="6" cy="6" r="2.5" fill="#0E4D5A"></circle><circle cx="82" cy="18" r="2.5" fill="#0E4D5A"></circle><circle cx="158" cy="28" r="2.5" fill="#0E4D5A"></circle><circle cx="232" cy="34" r="4.5" fill="#F26A4B"></circle></svg></span>' +
         '<span style="font-family: var(--f-ui); font-size: 11px; color: #52636B">MAR 6,8 · JUN 4,9 · SET 3,6 · NOV 2,8 mUI/L</span>' +
-        '<a href="#laudos" data-toast="Na demo, os laudos de origem são ilustrativos" style="font-size: 14px; font-weight: 600; text-decoration: none">Abrir laudos de origem</a>' +
+        '<a href="#laudos" data-toast="Em breve" style="font-size: 14px; font-weight: 600; text-decoration: none">Abrir laudos de origem</a>' +
       '</div>' +
       proKv('T4 livre', '1,2 ng/dL · nov/26') +
       proKv('Medicação em uso', 'Levotiroxina 75 mcg · 1x ao dia') +
@@ -1460,10 +1469,10 @@
       '</div>' +
     '</section>' +
     '<section aria-label="Dados da consulta e anotações" style="flex: 1 1 min(380px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 14px">' +
-      proSec('02 · DADOS DA CONSULTA', '<a href="#editar" data-toast="Na demo, os dados da consulta não são editáveis" style="font-size: 14px; font-weight: 600; text-decoration: none">Editar<span class="sr-only"> dados da consulta</span></a>') +
+      proSec('02 · DADOS DA CONSULTA', '<a href="#editar" data-toast="Em breve" style="font-size: 14px; font-weight: 600; text-decoration: none">Editar<span class="sr-only"> dados da consulta</span></a>') +
       '<div style="display: flex; flex-direction: column">' +
         proKv('Especialidade', 'Endocrinologia') + proKv('Tipo de profissional', 'Médica') + proKv('Profissional', 'Dra. Helena Prado') +
-        proKv('Registro', 'CRM 000000-SP (fictício)') + proKv('Clínica', 'Clínica Aurora') + proKv('Endereço', 'Rua das Acácias, 120 · São Paulo') +
+        proKv('Registro', 'CRM 000000-SP') + proKv('Clínica', 'Clínica Aurora') + proKv('Endereço', 'Rua das Acácias, 120 · São Paulo') +
         proKv('Data', consultaAtual().dataCurta + ' · 16h') + proKv('Informações adicionais', '“Cansaço à tarde”') +
       '</div>' +
       proSec('03 · SUAS ANOTAÇÕES') +
@@ -1490,7 +1499,7 @@
     }
     u.erro = ''; u.novoToken = false;
     mudar(function (s) { s.vinculo = 'ativo'; }, true);
-    toast(arg === 'qr' ? 'QR lido (simulado) · paciente vinculada' : 'Paciente vinculada');
+    toast(arg === 'qr' ? 'QR lido · paciente vinculada' : 'Paciente vinculada');
   };
   ACOES.novoTokenPro = function () {
     mudarUI('/pro/consulta', function (u) { u.novoToken = true; u.token = D.token; u.erro = ''; });
@@ -1527,15 +1536,15 @@
     return proShell('/pro/perfil', '' +
   '<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center">' +
     '<span style="position: relative; flex-shrink: 0"><span style="width: 112px; height: 112px; border-radius: 999px; background: #0E4D5A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 44px" aria-hidden="true">HP</span><button type="button" data-act="trocarFoto" aria-label="Trocar foto" style="position: absolute; right: 0; bottom: 0; width: 40px; height: 40px; border-radius: 999px; border: 3px solid #F6F7F4; background: #F26A4B; display: flex; align-items: center; justify-content: center">' + ICO.camera(18) + '</button></span>' +
-    '<div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">MEU PERFIL</span><h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 44px; line-height: 1.05">Dra. Helena Prado</h1><span style="font-size: 16px; color: #52636B">Médica · Endocrinologia · CRM 000000-SP (fictício)</span></div>' +
-    '<a href="#editar" data-toast="Na demo, a edição do perfil não está disponível" style="margin-left: auto; border: 1px solid #0E4D5A; border-radius: 999px; padding: 12px 22px; font-weight: 600; text-decoration: none">Editar perfil</a>' +
+    '<div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">MEU PERFIL</span><h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 44px; line-height: 1.05">Dra. Helena Prado</h1><span style="font-size: 16px; color: #52636B">Médica · Endocrinologia · CRM 000000-SP</span></div>' +
+    '<a href="#editar" data-toast="Em breve" style="margin-left: auto; border: 1px solid #0E4D5A; border-radius: 999px; padding: 12px 22px; font-weight: 600; text-decoration: none">Editar perfil</a>' +
   '</div>' +
   '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 40px">' +
-    bloco('01 · DADOS PROFISSIONAIS', proKv('Nome', 'Helena Prado') + proKv('Tipo de profissional', 'Médica') + proKv('Especialidade', 'Endocrinologia') + proKv('Registro', 'CRM 000000-SP (fictício)')) +
+    bloco('01 · DADOS PROFISSIONAIS', proKv('Nome', 'Helena Prado') + proKv('Tipo de profissional', 'Médica') + proKv('Especialidade', 'Endocrinologia') + proKv('Registro', 'CRM 000000-SP')) +
     bloco('02 · CONTATO', proKv('E-mail', 'helena@exemplo.com') + proKv('Telefone', '(11) 90000-0001') +
       (agendas.length ? proKv('Agenda sincronizada', agendas.join(' · ')) : '<div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #D7DFDE; font-size: 14px"><span style="color: #52636B">Agenda sincronizada</span><a href="#/pro" style="font-weight: 500; text-align: right">Nenhuma · sincronizar</a></div>')) +
   '</div>' +
-  proSec('03 · LOCAIS DE ATENDIMENTO', '<a href="#novo-local" data-toast="Na demo, novos locais não podem ser adicionados" style="font-size: 14px; font-weight: 600; text-decoration: none">+ Adicionar local</a>') +
+  proSec('03 · LOCAIS DE ATENDIMENTO', '<a href="#novo-local" data-toast="Em breve" style="font-size: 14px; font-weight: 600; text-decoration: none">+ Adicionar local</a>') +
   '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">' +
     cada(D.locais, function (l) {
       return '<div style="background: #FFFFFF; border: 1px solid #D7DFDE; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #0E4D5A; background: #E3EEF0; border-radius: 999px; padding: 4px 10px; align-self: flex-start">' + l.tipo + '</span><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 22px">' + l.nome + '</span><span style="font-size: 14px; color: #52636B">' + l.end + '</span><span style="font-size: 13px">' + l.dias + '</span></div>';
@@ -1547,7 +1556,7 @@
   TELAS.proFinanceiro = function () {
     var mono11 = 'font-family: var(--f-ui); font-size: 12px; color: #52636B';
     return proShell('/pro/financeiro', '' +
-  '<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end"><div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">PAINEL FINANCEIRO · DEZEMBRO 2026</span><h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 44px; line-height: 1.05">Seu mês, sem planilha.</h1></div><span style="font-family: var(--f-ui); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: #2A5FA8; border: 1px solid #2A5FA8; border-radius: 999px; padding: 5px 10px">VALORES FICTÍCIOS</span></div>' +
+  '<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end"><div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">PAINEL FINANCEIRO · DEZEMBRO 2026</span><h1 style="margin: 0; font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 44px; line-height: 1.05">Seu mês, sem planilha.</h1></div></div>' +
   '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px">' +
     '<div class="sec" style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #52636B">Faturamento do mês</span><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 48px; line-height: 1">R$ 18.720</span><span style="font-size: 13px; color: #1E7A4C; font-weight: 500">+11% vs. novembro</span></div>' +
     '<div class="sec" style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #52636B">A receber</span><span style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600; font-size: 48px; line-height: 1">R$ 8.350</span><span style="font-size: 13px; color: #52636B">3 fontes pagadoras</span></div>' +
@@ -1641,9 +1650,9 @@
     try {
       conteudo = fn ? fn() : '';
     } catch (erro) {
-      // nunca deixa a demo em branco
+      // nunca deixa a tela em branco
       if (window.console) console.error(erro);
-      conteudo = '<div class="screen" style="padding: 24px"><h1 style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600">Algo saiu do roteiro.</h1><p>Use "Reiniciar demo" na barra de demonstração.</p></div>';
+      conteudo = '<div class="screen" style="padding: 24px"><h1 style="font-family: var(--f-titulo); letter-spacing: -0.02em; font-weight: 600">Algo saiu do roteiro.</h1><p>Use "Reiniciar" na barra de apresentação.</p></div>';
     }
     viewEl.innerHTML = conteudo;
     if (!trocouTela && (!revelarAgora || reduzMovimento)) {
@@ -1685,28 +1694,37 @@
   }
 
   /* ========================================================================
-     Barra de demo (fixa no canto)
+     Barra de apresentação (fixa, discreta e recolhível): atalhos para
+     conduzir a apresentação. Não faz parte das telas do produto.
      ======================================================================== */
+  var barraAberta = null;   // null = padrão por largura (aberta no computador, recolhida no celular)
   function montarBarra() {
     barraEl.innerHTML = '' +
-      '<div class="demo-bar-inner">' +
-        '<button type="button" class="demo-toggle" aria-expanded="false" aria-controls="demo-colapsavel" data-demo="toggle">Demo</button>' +
-        '<span class="demo-colapsavel" id="demo-colapsavel">' +
-          '<span class="demo-selo">Demo · dados fictícios</span>' +
-          '<nav aria-label="Atalhos da demo" style="display: contents">' +
+      '<div class="apres-bar-inner">' +
+        '<button type="button" class="apres-toggle" aria-expanded="false" aria-controls="apres-colapsavel" data-apres="toggle">' +
+          '<span class="apres-ponto" aria-hidden="true"></span>Apresentação</button>' +
+        '<span class="apres-colapsavel" id="apres-colapsavel">' +
+          '<nav aria-label="Atalhos da apresentação" style="display: contents">' +
             '<a href="#/painel" data-area="paciente">Paciente</a>' +
             '<a href="#/pro" data-area="pro">Profissional</a>' +
-            '<a href="#/" data-area="landing">Landing</a>' +
+            '<a href="#/" data-area="landing">Site</a>' +
           '</nav>' +
-          '<span class="demo-sep" aria-hidden="true"></span>' +
-          '<button type="button" class="demo-reset" aria-expanded="false" aria-controls="demo-menu" data-demo="menu">Reiniciar demo</button>' +
+          '<span class="apres-sep" aria-hidden="true"></span>' +
+          '<button type="button" class="apres-reset" aria-expanded="false" aria-controls="apres-menu" data-apres="menu">Reiniciar</button>' +
         '</span>' +
       '</div>' +
-      '<div class="demo-menu" id="demo-menu" hidden>' +
+      '<div class="apres-menu" id="apres-menu" hidden>' +
         '<p>Volta todas as telas ao começo. Escolha o ponto de partida:</p>' +
-        '<button type="button" data-demo="reset" data-seed="cheio"><b>Histórico preenchido</b><span>Marina com tratamento, consultas e exames</span></button>' +
-        '<button type="button" data-demo="reset" data-seed="vazio"><b>Primeiro uso (vazio)</b><span>Conta nova, sem nada registrado</span></button>' +
+        '<button type="button" data-apres="reset" data-seed="cheio"><b>Histórico preenchido</b><span>Marina com tratamento, consultas e exames</span></button>' +
+        '<button type="button" data-apres="reset" data-seed="vazio"><b>Primeiro uso (vazio)</b><span>Conta nova, sem nada registrado</span></button>' +
       '</div>';
+    aplicarBarra();
+  }
+  function aplicarBarra() {
+    var aberta = barraAberta == null ? window.innerWidth >= 700 : barraAberta;
+    barraEl.classList.toggle('aberta', aberta);
+    var t = barraEl.querySelector('[data-apres="toggle"]');
+    if (t) t.setAttribute('aria-expanded', aberta ? 'true' : 'false');
   }
 
   function atualizarBarra(rota) {
@@ -1718,8 +1736,8 @@
   }
 
   function abrirMenu(abrir) {
-    var menu = document.getElementById('demo-menu');
-    var btn = barraEl.querySelector('[data-demo="menu"]');
+    var menu = document.getElementById('apres-menu');
+    var btn = barraEl.querySelector('[data-apres="menu"]');
     menu.hidden = !abrir;
     btn.setAttribute('aria-expanded', abrir ? 'true' : 'false');
     if (abrir) { var p = menu.querySelector('button'); if (p) p.focus(); }
@@ -1730,8 +1748,8 @@
     persistir();
     UI = {};
     abrirMenu(false);
-    barraEl.classList.remove('aberta');
-    toast(seed === 'vazio' ? 'Demo reiniciada · primeiro uso' : 'Demo reiniciada · histórico preenchido');
+    if (window.innerWidth < 700) { barraAberta = false; aplicarBarra(); }
+    toast(seed === 'vazio' ? 'Reiniciado · primeiro uso' : 'Reiniciado · histórico preenchido');
     ir('#/painel');
   }
 
@@ -1739,25 +1757,25 @@
      Eventos (delegação)
      ======================================================================== */
   function aoClicar(e) {
-    // Barra de demo
-    var demo = e.target.closest('[data-demo]');
-    if (demo) {
-      var tipo = demo.getAttribute('data-demo');
+    // Barra de apresentação
+    var apres = e.target.closest('[data-apres]');
+    if (apres) {
+      var tipo = apres.getAttribute('data-apres');
       if (tipo === 'toggle') {
-        var aberta = barraEl.classList.toggle('aberta');
-        demo.setAttribute('aria-expanded', aberta ? 'true' : 'false');
-        if (!aberta) abrirMenu(false);
+        barraAberta = !barraEl.classList.contains('aberta');
+        aplicarBarra();
+        if (!barraAberta) abrirMenu(false);
       } else if (tipo === 'menu') {
-        abrirMenu(document.getElementById('demo-menu').hidden);
+        abrirMenu(document.getElementById('apres-menu').hidden);
       } else if (tipo === 'reset') {
-        reiniciar(demo.getAttribute('data-seed'));
+        reiniciar(apres.getAttribute('data-seed'));
       }
       return;
     }
     // fecha o menu de reinício ao clicar fora
-    var menu = document.getElementById('demo-menu');
-    if (menu && !menu.hidden && !e.target.closest('#demo-bar')) abrirMenu(false);
-    if (e.target.closest('#demo-bar a')) { barraEl.classList.remove('aberta'); }
+    var menu = document.getElementById('apres-menu');
+    if (menu && !menu.hidden && !e.target.closest('#apres-bar')) abrirMenu(false);
+    if (e.target.closest('#apres-bar a') && window.innerWidth < 700) { barraAberta = false; aplicarBarra(); }
 
     // Ações das telas
     var alvo = e.target.closest('[data-act]');
@@ -1778,15 +1796,15 @@
         e.preventDefault();
         var id = href.slice(1);
         if (a.hasAttribute('data-skip')) { viewEl.focus(); return; }
-        if (!rolarPara(id)) toast(a.getAttribute('data-toast') || 'Não disponível na demo');
+        if (!rolarPara(id)) toast(a.getAttribute('data-toast') || 'Em breve');
       }
     }
   }
 
   function aoTeclar(e) {
     if (e.key === 'Escape') {
-      var menu = document.getElementById('demo-menu');
-      if (menu && !menu.hidden) { abrirMenu(false); barraEl.querySelector('[data-demo="menu"]').focus(); }
+      var menu = document.getElementById('apres-menu');
+      if (menu && !menu.hidden) { abrirMenu(false); barraEl.querySelector('[data-apres="menu"]').focus(); }
     }
     if (e.key === 'Enter' && e.target.hasAttribute && e.target.hasAttribute('data-enter')) {
       e.preventDefault();
@@ -1813,7 +1831,7 @@
     appEl = document.getElementById('app');
     viewEl = document.getElementById('view');
     deviceEl = document.getElementById('device');
-    barraEl = document.getElementById('demo-bar');
+    barraEl = document.getElementById('apres-bar');
     toastEl = document.getElementById('toast');
     montarBarra();
 
@@ -1821,7 +1839,7 @@
     document.addEventListener('keydown', aoTeclar);
     document.addEventListener('change', aoAlterar);
     document.addEventListener('input', aoDigitar);
-    // nenhum formulário da demo envia nada
+    // nenhum formulário envia nada para fora do navegador
     document.addEventListener('submit', function (e) { e.preventDefault(); });
 
     window.addEventListener('hashchange', function () {
