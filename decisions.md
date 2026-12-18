@@ -22,3 +22,4 @@ Decisões D01–D16 estão no Product Plan v0.2 (`docs/`). Novas decisões a par
 | D32 | 2026-12-18 | 🔒 Lote 3 aprovado: acompanhante inteligente, histórico, detalhe do exame | 2 | Fundador |
 | D33 | 2026-12-18 | 🔒 Lote 4 aprovado: perfil (com telefone, adicionado pelo fundador) e carteira de emergência | 2 | Fundador |
 | D34 | 2026-12-18 | Botão SOS na carteira (fundador): compartilha localização com o contato e aciona ambulância — **simulado**; apresentar como hipótese de produto. Riscos: não há integração pública com o SAMU 192; localização em tempo real exige consentimento e base legal (LGPD); acionamento acidental mitigado com confirmação | 2 | Fundador |
+| D35 | 2026-12-18 | 🔒 Lote 5 aprovado: área do profissional (painel, consulta, perfil, financeiro). Fase 2 (telas) concluída: 15 telas na prancha "Open Health — Telas" | 2 | Fundador |
