@@ -16,3 +16,4 @@ Decisões D01–D16 estão no Product Plan v0.2 (`docs/`). Novas decisões a par
 | D26 | 2026-12-18 | 🔒 Gate 0 aprovado: escopo v1 (15 telas) | 0 | Fundador |
 | D27 | 2026-12-18 | Diretriz de design: tipografia incomum em protótipos de IA (evitar Inter, Roboto, Poppins, Montserrat, Space Grotesk, DM Sans etc.), identidade original | 1 | Fundador |
 | D28 | 2026-12-18 | 🔒 Gate 1 aprovado: identidade visual Direção D "Fio + Caderno" — logo e paleta da A (petróleo #0E4D5A, coral #F26A4B, neutros), tipografia e elementos da B (Gloock títulos/números, Schibsted Grotesk UI, Spline Sans Mono dados, fita do tratamento atual), estética editorial (linhas finas, seções numeradas, coral só como assinatura). Familjen Grotesk só no logo | 1 | Fundador |
+| D29 | 2026-12-18 | Fase 2: telas desenhadas na prancha "Open Health — Telas" em lotes com gate por lote; se o prazo apertar, telas restantes vão direto para o HTML | 2 | Fundador |
