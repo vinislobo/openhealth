@@ -466,7 +466,7 @@
   /** Linha do topo do painel: logo (leva ao site), notificações e perfil */
   function topoPainel(vazio) {
     return '<div style="display: flex; justify-content: space-between; align-items: center">' +
-      '<a href="#/" aria-label="Ir para o site Open Health" class="icon-btn" style="margin-left: -6px">' + logo({ tema: 'claro', simbolo: 32 }) + '</a>' +
+      '<a href="#/" aria-label="Ir para o site Open Health" style="display: flex; align-items: center; min-height: 44px; text-decoration: none">' + logo({ tema: 'claro', simbolo: 36, nome: 26 }) + '</a>' +
       '<div style="display: flex; align-items: center; gap: 10px">' +
         '<button type="button" data-act="notificacoes" aria-label="Notificações' + (vazio ? '' : ' · 1 nova') + '" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #D7DFDE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; position: relative">' + ICO.sino +
           se(!vazio, '<span style="position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 999px; background: #F26A4B"></span>') +
